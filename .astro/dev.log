@@ -1,0 +1,68 @@
+{"message":"Missing pages directory: src/pages","label":null,"level":"warn"}
+{"message":"connected.","label":"vite","level":"info"}
+{"message":"Generated 0ms","label":"types","level":"info"}
+{"message":"connected.","label":"vite","level":"info"}
+{"message":"Failed to resolve dependency: astro > aria-query, present in client 'optimizeDeps.include'","label":"vite","level":"warn"}
+{"message":"Failed to resolve dependency: astro > axobject-query, present in client 'optimizeDeps.include'","label":"vite","level":"warn"}
+{"message":"Failed to resolve dependency: astro > html-escaper, present in client 'optimizeDeps.include'","label":"vite","level":"warn"}
+{"message":"Failed to resolve dependency: astro/runtime/client/dev-toolbar/entrypoint.js, present in client 'optimizeDeps.include'","label":"vite","level":"warn"}
+{"message":" astro  v7.3.5 ready in 75 ms\n┃ Local    http://localhost:4321/\n┃ Network  http://10.100.13.144:4321/","label":"SKIP_FORMAT","level":"info"}
+{"message":"watching for file changes...","label":null,"level":"info"}
+{"message":"Failed to create the dev server app: Cannot find module 'astro/app/manifest' imported from '\u0000virtual:astro:manifest'","label":null,"level":"error"}
+{"message":"\n update  ▶ New version of Astro available: 7.4.10\n  Run npx @astrojs/upgrade to update\n","label":"SKIP_FORMAT","level":"warn"}
+{"message":"trustpoint-labs/dist/engineering-integration/index.html","label":"watch","level":"info"}
+{"message":"trustpoint-labs/dist/imprint/index.html","label":"watch","level":"info"}
+{"message":"trustpoint-labs/dist/index.html","label":"watch","level":"info"}
+{"message":"trustpoint-labs/dist/privacy/index.html","label":"watch","level":"info"}
+{"message":"trustpoint-labs/dist/success/index.html","label":"watch","level":"info"}
+{"message":"trustpoint-labs/dist/support/index.html","label":"watch","level":"info"}
+{"message":"trustpoint-labs/dist/use-cases/index.html","label":"watch","level":"info"}
+{"message":"trustpoint-labs/dist/engineering-integration/index.html","label":"watch","level":"info"}
+{"message":"trustpoint-labs/dist/imprint/index.html","label":"watch","level":"info"}
+{"message":"trustpoint-labs/dist/privacy/index.html","label":"watch","level":"info"}
+{"message":"trustpoint-labs/dist/success/index.html","label":"watch","level":"info"}
+{"message":"trustpoint-labs/dist/support/index.html","label":"watch","level":"info"}
+{"message":"trustpoint-labs/dist/use-cases/index.html","label":"watch","level":"info"}
+{"message":"trustpoint-labs/dist/index.html","label":"watch","level":"info"}
+{"message":"trustpoint-labs/dist/engineering-integration/index.html","label":"watch","level":"info"}
+{"message":"trustpoint-labs/dist/imprint/index.html","label":"watch","level":"info"}
+{"message":"trustpoint-labs/dist/index.html","label":"watch","level":"info"}
+{"message":"trustpoint-labs/dist/privacy/index.html","label":"watch","level":"info"}
+{"message":"trustpoint-labs/dist/success/index.html","label":"watch","level":"info"}
+{"message":"trustpoint-labs/dist/support/index.html","label":"watch","level":"info"}
+{"message":"trustpoint-labs/dist/use-cases/index.html","label":"watch","level":"info"}
+{"message":"trustpoint-labs/dist/engineering-integration/index.html","label":"watch","level":"info"}
+{"message":"trustpoint-labs/dist/imprint/index.html","label":"watch","level":"info"}
+{"message":"trustpoint-labs/dist/privacy/index.html","label":"watch","level":"info"}
+{"message":"trustpoint-labs/dist/success/index.html","label":"watch","level":"info"}
+{"message":"trustpoint-labs/dist/support/index.html","label":"watch","level":"info"}
+{"message":"trustpoint-labs/dist/use-cases/index.html","label":"watch","level":"info"}
+{"message":"trustpoint-labs/dist/index.html","label":"watch","level":"info"}
+{"message":"trustpoint-labs/dist/engineering-integration/index.html","label":"watch","level":"info"}
+{"message":"trustpoint-labs/dist/imprint/index.html","label":"watch","level":"info"}
+{"message":"trustpoint-labs/dist/index.html","label":"watch","level":"info"}
+{"message":"trustpoint-labs/dist/privacy/index.html","label":"watch","level":"info"}
+{"message":"trustpoint-labs/dist/success/index.html","label":"watch","level":"info"}
+{"message":"trustpoint-labs/dist/support/index.html","label":"watch","level":"info"}
+{"message":"trustpoint-labs/dist/use-cases/index.html","label":"watch","level":"info"}
+{"message":"trustpoint-labs/dist/engineering-integration/index.html","label":"watch","level":"info"}
+{"message":"trustpoint-labs/dist/imprint/index.html","label":"watch","level":"info"}
+{"message":"trustpoint-labs/dist/privacy/index.html","label":"watch","level":"info"}
+{"message":"trustpoint-labs/dist/success/index.html","label":"watch","level":"info"}
+{"message":"trustpoint-labs/dist/support/index.html","label":"watch","level":"info"}
+{"message":"trustpoint-labs/dist/use-cases/index.html","label":"watch","level":"info"}
+{"message":"trustpoint-labs/dist/index.html","label":"watch","level":"info"}
+{"message":"trustpoint-labs/dist/engineering-integration/index.html","label":"watch","level":"info"}
+{"message":"trustpoint-labs/dist/imprint/index.html","label":"watch","level":"info"}
+{"message":"trustpoint-labs/dist/index.html","label":"watch","level":"info"}
+{"message":"trustpoint-labs/dist/privacy/index.html","label":"watch","level":"info"}
+{"message":"trustpoint-labs/dist/success/index.html","label":"watch","level":"info"}
+{"message":"trustpoint-labs/dist/support/index.html","label":"watch","level":"info"}
+{"message":"trustpoint-labs/dist/use-cases/index.html","label":"watch","level":"info"}
+{"message":"trustpoint-labs/dist/engineering-integration/index.html","label":"watch","level":"info"}
+{"message":"trustpoint-labs/dist/imprint/index.html","label":"watch","level":"info"}
+{"message":"trustpoint-labs/dist/privacy/index.html","label":"watch","level":"info"}
+{"message":"trustpoint-labs/dist/success/index.html","label":"watch","level":"info"}
+{"message":"trustpoint-labs/dist/support/index.html","label":"watch","level":"info"}
+{"message":"trustpoint-labs/dist/use-cases/index.html","label":"watch","level":"info"}
+{"message":"trustpoint-labs/dist/index.html","label":"watch","level":"info"}

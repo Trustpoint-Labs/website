@@ -374,6 +374,9 @@ const securityEmail = "security@trustpoint-labs.com";
             Certificate issuance failures, renewal errors and interrupted PKI workflows can affect industrial operations. Trustpoint Labs provides professional break/fix support for organizations running official Trustpoint releases in production and business-critical environments, under an active support agreement.
           </p>
           <p>
+            Support is structured as service packages and coverage models. The package level defines the service profile and expected handling priority, while the coverage model defines whether support is provided for a serial deployment or an individual deployment.
+          </p>
+          <p>
             Need industrial PKI architecture, integration, custom engineering or consulting instead?
             Explore our <a href="/engineering-integration/">Engineering &amp; Integration services</a>.
           </p>
@@ -389,19 +392,19 @@ const securityEmail = "security@trustpoint-labs.com";
               <small>Europe/Berlin, excluding public holidays in Baden-Württemberg, Germany</small>
             </article>
             <article>
-              <span>SEVERITY 1</span>
-              <strong>4 business hours</strong>
-              <small>Target initial response</small>
+              <span>ESSENTIAL</span>
+              <strong>8h / 16h / 24h</strong>
+              <small>Severity 1 / 2 / 3 initial response</small>
             </article>
             <article>
-              <span>SEVERITY 2</span>
-              <strong>1 business day</strong>
-              <small>Target initial response</small>
+              <span>STANDARD</span>
+              <strong>6h / 8h / 16h</strong>
+              <small>Severity 1 / 2 / 3 initial response</small>
             </article>
             <article>
-              <span>SEVERITY 3</span>
-              <strong>2 business days</strong>
-              <small>Target initial response</small>
+              <span>PRIORITY</span>
+              <strong>4h / 8h / 8h</strong>
+              <small>Severity 1 / 2 / 3 initial response</small>
             </article>
           </div>
         </div>
@@ -412,6 +415,7 @@ const securityEmail = "security@trustpoint-labs.com";
           <aside class="support-index" aria-label="Support handbook index">
             <p>SUPPORT HANDBOOK</p>
             <a href="#general-information">General information</a>
+            <a href="#packages">Support packages</a>
             <a href="#scope">Support scope</a>
             <a href="#supported">What is supported</a>
             <a href="#not-supported">What is not supported</a>
@@ -439,6 +443,55 @@ const securityEmail = "security@trustpoint-labs.com";
               <div class="support-callout">
                 <p>Trustpoint Labs Support helps restore documented Trustpoint functionality.</p>
               </div>
+            </section>
+
+            <section class="support-section" id="packages">
+              <div class="section-label"><span class="square"></span>SUPPORT PACKAGES &amp; COVERAGE</div>
+              <h2>Support packages and coverage models define the service arrangement.</h2>
+              <p>
+                Trustpoint Labs support is available under distinct support packages, including Essential, Standard and Priority. These packages define the service profile and the expected handling priority for support requests in the context of an active agreement.
+              </p>
+              <p>
+                Coverage is then defined by the applicable support model. <strong>Serial Deployment Support</strong> applies where support is tied to a series, product line or repeated deployment model. <strong>Individual Deployment Support</strong> applies where support is scoped to a single deployment or defined installation.
+              </p>
+              <p>
+                The package level and the coverage model together determine how support is provided, what is covered and how service requests are handled. They do not change the underlying support scope for documented Trustpoint functionality or the separate engineering and integration services outside the support agreement.
+              </p>
+
+              <p>
+                  All packages provide the same break/fix support scope; they differ in response targets and service level. Severity describes the operational impact, and the package sets the applicable initial-response target. Standard adds prioritized escalation and a quarterly support review. Priority adds highest-priority escalation during support hours, a monthly review and a named technical contact.
+              </p>
+
+              <table class="response-table">
+                <thead>
+                  <tr>
+                    <th>Support package</th>
+                    <th>Package service level</th>
+                    <th>Included package features</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td data-label="Support package">Essential</td>
+                    <td data-label="Package service level">Reactive break/fix</td>
+                    <td data-label="Included package features">Regular escalation; no scheduled review or named technical contact.</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Support package">Standard</td>
+                    <td data-label="Package service level">Extended coverage and escalation</td>
+                    <td data-label="Included package features">Prioritized escalation and quarterly support review; no named technical contact.</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Support package">Priority</td>
+                    <td data-label="Package service level">Priority support</td>
+                    <td data-label="Included package features">Highest-priority escalation during support hours, monthly support review and a named technical contact.</td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <p>
+                  In short: <strong>severity tells us how urgent the fault is</strong>; <strong>the package determines the initial-response target and service level</strong>.
+              </p>
             </section>
 
             <section class="support-section" id="scope">
@@ -597,7 +650,6 @@ const securityEmail = "security@trustpoint-labs.com";
                   <p>
                     A critical production system is unavailable or essential Trustpoint functionality is unusable, with significant operational impact and no reasonable workaround.
                   </p>
-                  <p class="target">Target initial response: 4 business hours</p>
                 </article>
 
                 <article class="severity-card">
@@ -606,7 +658,6 @@ const securityEmail = "security@trustpoint-labs.com";
                   <p>
                     Important Trustpoint functionality is significantly impaired, but the system remains partially usable or a reasonable workaround is available.
                   </p>
-                  <p class="target">Target initial response: 1 business day</p>
                 </article>
 
                 <article class="severity-card">
@@ -615,7 +666,6 @@ const securityEmail = "security@trustpoint-labs.com";
                   <p>
                     A non-critical defect, configuration problem or technical question relating to supported Trustpoint functionality with limited operational impact.
                   </p>
-                  <p class="target">Target initial response: 2 business days</p>
                 </article>
               </div>
               <p>
@@ -627,28 +677,36 @@ const securityEmail = "security@trustpoint-labs.com";
               <div class="section-label"><span class="square"></span>RESPONSE TARGETS</div>
               <h2>Initial response, not guaranteed resolution time.</h2>
               <p>
-                Response targets are measured from the time a support request is received during support hours. Requests received outside support hours start accruing response time at the beginning of the next support period. The applicable target is determined by the assessed severity level.
+                Targets below are for a substantive initial response, not resolution. The response clock accumulates only during support hours. One business day equals 8 accumulated support hours; two business days equal 16. Requests received outside support hours start accruing response time at the beginning of the next support period.
               </p>
 
               <table class="response-table">
                 <thead>
                   <tr>
                     <th>Severity</th>
-                    <th>Target initial response</th>
+                    <th>Essential</th>
+                    <th>Standard</th>
+                    <th>Priority</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
                     <td data-label="Severity">Severity 1 — Critical</td>
-                    <td data-label="Target initial response">4 business hours</td>
+                    <td data-label="Essential">8 support hours (1 business day)</td>
+                    <td data-label="Standard">6 support hours</td>
+                    <td data-label="Priority">4 support hours</td>
                   </tr>
                   <tr>
                     <td data-label="Severity">Severity 2 — Major</td>
-                    <td data-label="Target initial response">1 business day</td>
+                    <td data-label="Essential">16 support hours (2 business days)</td>
+                    <td data-label="Standard">8 support hours (1 business day)</td>
+                    <td data-label="Priority">8 support hours (1 business day)</td>
                   </tr>
                   <tr>
                     <td data-label="Severity">Severity 3 — Standard</td>
-                    <td data-label="Target initial response">2 business days</td>
+                    <td data-label="Essential">24 support hours (3 business days)</td>
+                    <td data-label="Standard">16 support hours (2 business days)</td>
+                    <td data-label="Priority">8 support hours (1 business day)</td>
                   </tr>
                 </tbody>
               </table>
