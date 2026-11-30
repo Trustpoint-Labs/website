@@ -223,6 +223,45 @@ nav .github {
   font-size: 13px;
 }
 
+.awards {
+  background: #f0f5fc;
+  border-bottom: 1px solid var(--line);
+}
+
+.awards-inner {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  align-items: center;
+  gap: 28px;
+  padding-block: 32px;
+}
+
+.awards h2 {
+  color: var(--trustpoint-blue);
+  font-size: 22px;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+}
+
+.awards span {
+  display: block;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: normal;
+}
+
+.awards strong {
+  color: var(--trustpoint-blue);
+  font-size: 18px;
+}
+
+.awards a:hover strong,
+.awards a:focus-visible strong {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
 /* =========================================
    SHARED CONTENT
 ========================================= */
