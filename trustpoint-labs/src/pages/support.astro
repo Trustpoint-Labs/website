@@ -340,6 +340,81 @@ const securityEmail = "security@trustpoint-labs.com";
           margin-top: 12px;
         }
       }
+    
+      /* Diagrams use the same palette and typography as the service pages. */
+      .support-content { container-type: inline-size; }
+      .support-diagram {
+        margin: 28px 0;
+        padding: 22px;
+        border: 1px solid var(--line, #D9DCE1);
+        background: var(--white, #fff);
+        min-width: 0;
+      }
+      .support-diagram-label {
+        color: var(--trustpoint-blue, #004AAD);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: .07em;
+        margin-bottom: 20px;
+      }
+      .support-diagram figcaption { margin-top: 18px; font-size: 13px; line-height: 1.6; color: var(--muted, #5D6168); }
+      .support-model-grid, .support-clock-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; }
+      .support-node { display: flex; flex-direction: column; gap: 7px; padding: 14px; min-width: 0; border: 1px solid var(--line, #D9DCE1); background: #F7F7F7; overflow-wrap: anywhere; }
+      .support-node small { color: var(--muted, #5D6168); font-size: 10px; font-weight: 700; letter-spacing: .04em; line-height: 1.4; }
+      .support-node strong { color: var(--black, #111); font-size: 16px; line-height: 1.3; }
+      .support-node span { font-size: 13px; line-height: 1.5; color: var(--muted, #5D6168); }
+      .support-node-emphasis, .support-clock-active { border-color: var(--trustpoint-blue, #004AAD); border-top: 3px solid var(--trustpoint-blue, #004AAD); background: #fff; }
+      .support-model-merge { display: flex; flex-direction: column; align-items: center; }
+      .support-model-merge > span { width: calc(66.6667% + 4px); height: 24px; border-left: 1px solid var(--trustpoint-blue, #004AAD); border-right: 1px solid var(--trustpoint-blue, #004AAD); border-bottom: 1px solid var(--trustpoint-blue, #004AAD); position: relative; }
+      .support-model-merge > span::before { content: ''; position: absolute; left: 50%; top: 0; height: 43px; border-left: 1px solid var(--trustpoint-blue, #004AAD); }
+      .support-model-merge > .support-node { margin-top: 19px; text-align: center; width: min(100%, 340px); }
+      .support-clock-paused { border-style: dashed; background: #F7F7F7; }
+      .support-clock-result { border-left: 3px solid var(--trustpoint-blue, #004AAD); margin-top: 14px; padding: 10px 14px; background: #F7F7F7; display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: baseline; }
+      .support-clock-result strong { color: var(--trustpoint-blue, #004AAD); font-size: 16px; }
+      .support-clock-result span { font-size: 13px; color: var(--muted, #5D6168); }
+      .support-case-flow { display: grid; grid-template-columns: minmax(0,1fr) 18px minmax(0,1fr) 18px minmax(0,1fr) 18px minmax(0,1fr); align-items: stretch; }
+      .support-flow-arrow, .support-wait-link { color: var(--trustpoint-blue, #004AAD); display: grid; place-items: center; font-size: 19px; line-height: 1; }
+      .support-wait-branch { grid-column: 2 / 5; grid-row: 2; display: flex; flex-direction: column; align-items: stretch; }
+      .support-wait-link { height: 27px; }
+      .support-wait-branch .support-node { text-align: center; }
+      @container (max-width: 680px) {
+        .support-case-flow { grid-template-columns: minmax(0,1fr); }
+        .support-case-flow > .support-node:nth-child(1) { grid-row: 1; }
+        .support-case-flow > .support-flow-arrow:nth-child(2) { grid-row: 2; }
+        .support-case-flow > .support-node:nth-child(3) { grid-row: 3; }
+        .support-case-flow > .support-flow-arrow:nth-child(4) { grid-row: 5; }
+        .support-case-flow > .support-node:nth-child(5) { grid-row: 6; }
+        .support-case-flow > .support-flow-arrow:nth-child(6) { grid-row: 7; }
+        .support-case-flow > .support-node:nth-child(7) { grid-row: 8; }
+        .support-case-flow > .support-flow-arrow { height: 24px; transform: none; font-size: 0; justify-items: start; padding-left: 6px; }
+        .support-case-flow > .support-flow-arrow::after { content: "↓"; font-size: 19px; }
+        .support-wait-branch { grid-column: 1; grid-row: 4; flex-direction: row; align-items: center; gap: 8px; margin-left: 14px; padding: 8px 0; border-left: 1px solid var(--trustpoint-blue, #004AAD); }
+        .support-wait-link { transform: rotate(90deg); flex: 0 0 20px; }
+        .support-wait-branch .support-node { flex: 1; text-align: left; }
+      }
+      @container (max-width: 520px) {
+        .support-model-grid, .support-clock-grid { grid-template-columns: minmax(0,1fr); }
+        .support-model-grid { border-left: 1px solid var(--trustpoint-blue, #004AAD); padding-left: 10px; }
+        .support-model-grid > .support-node { position: relative; }
+        .support-model-grid > .support-node::before { content: ""; position: absolute; top: 50%; left: -12px; width: 11px; border-top: 1px solid var(--trustpoint-blue, #004AAD); }
+        .support-model-merge { align-items: stretch; }
+        .support-model-merge > span { height: 18px; width: 0; border: 0; border-left: 1px solid var(--trustpoint-blue, #004AAD); }
+        .support-model-merge > span::before { display: none; }
+        .support-model-merge > .support-node { margin-top: 0; width: 100%; }
+      }
+      .support-section, .support-content, .support-email { overflow-wrap: anywhere; }
+      .response-table { table-layout: fixed; }
+      @media (max-width: 1100px) and (min-width: 901px) {
+        .support-layout { grid-template-columns: minmax(0,200px) minmax(0,1fr); gap: 32px; }
+        .response-table th, .response-table td { padding: 12px; }
+      }
+      @media (max-width: 720px) {
+        .support-diagram { padding: 14px; }
+        .support-hero h1 { font-size: clamp(42px, 9vw, 56px); overflow-wrap: anywhere; }
+        .support-cta { padding: 22px; }
+        .response-table td { box-sizing: border-box; }
+        .severity-card, .at-a-glance article { min-height: 0; }
+      }
     </style>
   </head>
 
@@ -355,19 +430,17 @@ const securityEmail = "security@trustpoint-labs.com";
           </div>
 
           <h1>
-            Trustpoint support &amp; maintenance.<br />
-            <span class="hero-accent">Defined expectations.</span>
+            Trustpoint support &amp; maintenance.
           </h1>
 
           <p>
-            Certificate issuance failures, renewal errors and interrupted PKI workflows can affect industrial operations. Trustpoint Labs provides professional break/fix support for organizations running official Trustpoint releases in production and business-critical environments, under an active support agreement.
+            Trustpoint Labs provides technical support for organizations running official Trustpoint releases in production and business-critical environments. Under an active support agreement, we help diagnose certificate issuance failures, renewal errors and other faults in documented Trustpoint functionality.
           </p>
           <p>
-            Support is structured as service packages and coverage models. The package level defines the service profile and expected handling priority, while the coverage model defines whether support is provided for a serial deployment or an individual deployment.
+            Choose a support package for the required response targets and service level, and agree coverage for your serial or individual deployment.
           </p>
           <p>
-            Need industrial PKI architecture, integration, custom engineering or consulting instead?
-            Explore our <a href="/engineering-integration/">Engineering &amp; Integration services</a>.
+            For PKI architecture, integration, custom development or consulting, see our <a href="/engineering-integration/">Engineering &amp; Integration services</a>.
           </p>
 
           <div class="at-a-glance" aria-label="Support at a glance">
@@ -416,39 +489,45 @@ const securityEmail = "security@trustpoint-labs.com";
             <a href="#case-lifecycle">Support case lifecycle</a>
             <a href="#responsibilities">Customer responsibilities</a>
             <a href="#security">Security vulnerabilities</a>
-            <a href="#professional-services">Professional Services</a>
+            <a href="#professional-services">Professional services</a>
           </aside>
 
           <div class="support-content">
             <section class="support-section" id="general-information">
               <div class="section-label"><span class="square"></span>GENERAL INFORMATION</div>
-              <h2>Professional Trustpoint support for industrial PKI operations.</h2>
+              <h2>Break/fix support for Trustpoint</h2>
               <p>
-                When certificate issuance, renewal, revocation or documented Trustpoint workflows stop working as expected, technical teams need a clear route to diagnosis. Trustpoint Labs offers commercial break/fix support for customers operating official Trustpoint releases in production and business-critical environments under an active support agreement.
+                Commercial support is available under an active agreement for official Trustpoint releases used in production and business-critical environments. It focuses on diagnosing and restoring documented functionality, including issuance, renewal and revocation.
               </p>
               <p>
-                Commercial support follows a break/fix model. It does not include consulting, system design, integration projects, custom development, training or other professional services. These can be discussed separately through our <a href="/engineering-integration/">industrial PKI engineering and integration services</a>.
+                Consulting, system design, integration, custom development and training are not included. These services can be agreed separately through our <a href="/engineering-integration/">industrial PKI engineering and integration services</a>.
               </p>
-              <div class="support-callout">
-                <p>Trustpoint Labs Support helps restore documented Trustpoint functionality.</p>
-              </div>
+              
             </section>
 
             <section class="support-section" id="packages">
               <div class="section-label"><span class="square"></span>SUPPORT PACKAGES &amp; COVERAGE</div>
-              <h2>Support packages and coverage models define the service arrangement.</h2>
+              <h2>Support packages and deployment coverage</h2>
               <p>
-                Trustpoint Labs support is available under distinct support packages, including Essential, Standard and Priority. These packages define the service profile and the expected handling priority for support requests in the context of an active agreement.
+                Essential, Standard and Priority all cover the same break/fix activities. They differ in response targets, escalation priority and additional service features.
               </p>
               <p>
-                Coverage is then defined by the applicable support model. <strong>Serial Deployment Support</strong> applies where support is tied to a series, product line or repeated deployment model. <strong>Individual Deployment Support</strong> applies where support is scoped to a single deployment or defined installation.
+                The coverage model defines which deployments are included. Serial Deployment Support covers the agreed series, product line or repeated deployment model. Individual Deployment Support covers a defined installation.
               </p>
-              <p>
-                The package level and the coverage model together determine how support is provided, what is covered and how service requests are handled. They do not change the underlying support scope for documented Trustpoint functionality or the separate engineering and integration services outside the support agreement.
-              </p>
+              <p>The support agreement records the package and coverage. Engineering and integration remain outside the standard break/fix scope.</p>
+              <figure class="support-diagram" aria-labelledby="support-model-caption">
+                <div class="support-diagram-label">SUPPORT MODEL</div>
+                <div class="support-model-grid">
+                  <div class="support-node"><small>AGREEMENT</small><strong>Support package</strong><span>Essential / Standard / Priority</span><span>Response targets and service features</span></div>
+                  <div class="support-node"><small>AGREEMENT</small><strong>Coverage model</strong><span>Serial / Individual deployment</span><span>Which deployments are covered</span></div>
+                  <div class="support-node"><small>PER CASE</small><strong>Severity</strong><span>Critical / Major / Standard</span><span>Technical and operational impact</span></div>
+                </div>
+                <div class="support-model-merge"><span aria-hidden="true"></span><div class="support-node support-node-emphasis"><strong>Handling of a covered case</strong><span>Initial-response target and escalation under the agreement</span></div></div>
+                <figcaption id="support-model-caption">Coverage determines eligibility. The package and incident severity determine the applicable initial-response target.</figcaption>
+              </figure>
 
               <p>
-                  All packages provide the same break/fix support scope; they differ in response targets and service level. Severity describes the operational impact, and the package sets the applicable initial-response target. Standard adds prioritized escalation and a quarterly support review. Priority adds highest-priority escalation during support hours, a monthly review and a named technical contact.
+                  The following table compares the package features. Initial-response targets are listed in the <a href="#response">response matrix</a> below.
               </p>
 
               <table class="response-table">
@@ -479,73 +558,73 @@ const securityEmail = "security@trustpoint-labs.com";
               </table>
 
               <p>
-                  In short: <strong>severity tells us how urgent the fault is</strong>; <strong>the package determines the initial-response target and service level</strong>.
+                  Incident severity is assessed separately from the selected support package.
               </p>
             </section>
 
             <section class="support-section" id="scope">
               <div class="section-label"><span class="square"></span>SUPPORT SCOPE</div>
-              <h2>Technical troubleshooting for documented Trustpoint functionality.</h2>
+              <h2>Scope of technical support</h2>
               <p>
-                Support covers technical problems affecting official Trustpoint releases where the software does not operate as documented or expected. Our support engineers assist with problem determination, troubleshooting and defect analysis related to Trustpoint itself.
+                Support covers diagnosis, troubleshooting and defect analysis when an eligible official Trustpoint release does not work as documented or expected.
               </p>
               <p>
-                Where appropriate, Trustpoint Labs may request that a customer update to a newer supported Trustpoint release before further troubleshooting. Support does not include the design, implementation or modification of customer environments.
+                Trustpoint Labs may ask customers to update to a newer supported release before continuing diagnosis. Designing, implementing or modifying customer environments is outside the support scope.
               </p>
             </section>
 
             <section class="support-section" id="supported">
               <div class="section-label"><span class="square"></span>WHAT IS SUPPORTED</div>
-              <h2>What Trustpoint technical support covers.</h2>
+              <h2>Included support activities</h2>
 
               <h3>Product functionality</h3>
-              <p>Problems where Trustpoint does not behave according to its documentation or expected product functionality.</p>
+              <p>Faults in documented or expected Trustpoint functionality, including:</p>
               <ul>
                 <li>Trustpoint services failing unexpectedly</li>
-                <li>Certificate lifecycle operations not completing correctly</li>
+                <li>Incomplete certificate lifecycle operations</li>
                 <li>Certificate issuance, renewal or revocation failures</li>
-                <li>CA or RA functionality not behaving as documented</li>
+                <li>Faults in CA or RA functionality</li>
                 <li>Errors in Trustpoint workflows or the user interface</li>
-                <li>Documented API functionality not operating correctly</li>
+                <li>Faults in documented API operations</li>
               </ul>
 
               <h3>Installation troubleshooting</h3>
               <p>
-                Support includes troubleshooting installation problems where the customer has followed the official Trustpoint installation documentation. Support does not include performing a new installation or designing the deployment architecture.
+                We troubleshoot installation problems after the customer has followed the official installation documentation. Performing a new installation or designing the deployment is separate engineering work.
               </p>
 
               <h3>Configuration troubleshooting</h3>
               <p>
-                Support includes identifying errors within documented Trustpoint configuration options and determining whether a problem originates from Trustpoint or from the surrounding environment.
+                We identify errors in documented configuration options and help determine whether the fault is in Trustpoint or the surrounding environment.
               </p>
 
               <h3>Updates and upgrades</h3>
               <p>
-                Support includes troubleshooting problems occurring during or after an officially documented Trustpoint update or upgrade.
+                We troubleshoot problems during or after an officially documented update or upgrade.
               </p>
 
               <h3>Protocols and interfaces</h3>
               <p>
-                Support includes troubleshooting Trustpoint implementations of officially supported interfaces and protocols when they do not behave as documented. Depending on the Trustpoint release, this may include EST, CMP, REST APIs, OPC UA GDS functionality, and certificate or trust-store management interfaces.
+                We diagnose faults in Trustpoint’s implementation of supported protocols and interfaces. Depending on the release, this may include EST, CMP, REST APIs, OPC UA GDS Push functionality and certificate or trust-store management interfaces.
               </p>
               <p>
-                Support covers the Trustpoint side of these interfaces. Configuration, implementation or troubleshooting of third-party systems is outside the standard support scope.
+                Coverage ends at the Trustpoint side of the interface. Configuration, implementation and troubleshooting of third-party systems are outside standard support.
               </p>
 
               <h3>Defect reports</h3>
               <p>
-                Reproducible defects in supported Trustpoint releases may be escalated to Trustpoint engineering. Where a software change is required, Trustpoint Labs may provide a workaround, recommend an update, or make a correction available through a future Trustpoint release.
+                Reproducible defects in supported releases may be escalated to Trustpoint engineering. If a software change is needed, Trustpoint Labs may offer a workaround, recommend an update or provide a correction in a future release.
               </p>
 
               <h3>Log and error analysis</h3>
               <p>
-                Trustpoint Labs Support may analyze relevant Trustpoint logs, error messages and diagnostic information to identify the cause of a reported problem.
+                Support may examine relevant Trustpoint logs, error messages and diagnostic data to identify the cause of a fault.
               </p>
             </section>
 
             <section class="support-section" id="not-supported">
               <div class="section-label"><span class="square"></span>WHAT IS NOT SUPPORTED</div>
-              <h2>When professional PKI engineering is needed instead.</h2>
+              <h2>Activities outside standard support</h2>
 
               <h3>Installation and implementation services</h3>
               <ul>
@@ -573,12 +652,12 @@ const securityEmail = "security@trustpoint-labs.com";
                 <li>Creation of customer-specific deployment workflows</li>
               </ul>
               <p>
-                Support may assist in determining whether Trustpoint itself is functioning correctly at an integration boundary. Projects to integrate Trustpoint with third-party systems can be scoped separately through our <a href="/engineering-integration/">Engineering &amp; Integration services</a>.
+                Support can help determine whether Trustpoint works correctly at an integration boundary. Third-party integration projects can be scoped separately through our <a href="/engineering-integration/">Engineering &amp; Integration services</a>.
               </p>
 
               <h3>Third-party products and infrastructure</h3>
               <p>
-                Trustpoint Labs does not provide standard support for third-party software, hardware or infrastructure, including operating systems, hypervisors, container platforms, unsupported databases, firewalls, switches, routers, HSM administration, external PKI products, OPC UA servers or clients, industrial controllers and other connected devices.
+                Standard support excludes third-party software, hardware and infrastructure. This includes operating systems, hypervisors, container platforms, unsupported databases, network equipment (firewalls, switches and routers), HSM administration, external PKI, OPC UA servers and clients, industrial controllers and other connected devices.
               </p>
 
               <h3>Device integration</h3>
@@ -595,7 +674,7 @@ const securityEmail = "security@trustpoint-labs.com";
                 <li>New Trustpoint features</li>
                 <li>Custom software or scripts</li>
                 <li>Customer-specific code, APIs or extensions</li>
-                <li>Bespoke workflows</li>
+                <li>Customer-specific workflows</li>
               </ul>
 
               <h3>Modified versions and forks</h3>
@@ -616,21 +695,21 @@ const securityEmail = "security@trustpoint-labs.com";
 
             <section class="support-section" id="versions">
               <div class="section-label"><span class="square"></span>SUPPORTED VERSIONS</div>
-              <h2>Official Trustpoint releases from v1.0.0 onward.</h2>
+              <h2>Official releases from v1.0.0 onward</h2>
               <p>
-                Commercial Trustpoint Labs Support is available for official Trustpoint releases from version 1.0.0 onward. Support applies only to official releases published by the Trustpoint project.
+                All official releases published by the Trustpoint project from version 1.0.0 onward are eligible for standard break/fix support.
               </p>
               <p>
                 Development branches, unofficial builds, forks and modified Trustpoint versions are outside the standard support scope unless explicitly included in a separate agreement.
               </p>
               <p>
-                All official Trustpoint releases from v1.0.0 onward remain eligible for standard break/fix support. Trustpoint Labs may recommend a newer release as a fix or workaround. Support for an older release does not imply a commitment to develop or backport fixes or security patches for that release.
+                Trustpoint Labs may recommend a newer release as a fix or workaround. Eligibility of an older release does not imply a commitment to develop or backport fixes or security patches for it.
               </p>
             </section>
 
             <section class="support-section" id="severity">
               <div class="section-label"><span class="square"></span>SEVERITY LEVELS</div>
-              <h2>Severity reflects technical and operational impact.</h2>
+              <h2>Incident severity</h2>
 
               <div class="severity-grid">
                 <article class="severity-card">
@@ -658,15 +737,15 @@ const securityEmail = "security@trustpoint-labs.com";
                 </article>
               </div>
               <p>
-                Customers may propose a severity level when submitting a support request. Trustpoint Labs may review and adjust the proposed severity based on the actual technical and operational impact and the definitions above. Any adjustment will be communicated to the customer. The original receipt time remains unchanged.
+                Customers may propose a severity when opening a case. Trustpoint Labs may adjust it based on the actual technical and operational impact and will communicate any change. The original receipt time remains unchanged.
               </p>
             </section>
 
             <section class="support-section" id="response">
               <div class="section-label"><span class="square"></span>RESPONSE TARGETS</div>
-              <h2>Initial response, not guaranteed resolution time.</h2>
+              <h2>Initial-response targets</h2>
               <p>
-                Targets below are for a substantive initial response, not resolution. The response clock accumulates only during support hours. One business day equals 8 accumulated support hours; two business days equal 16. Requests received outside support hours start accruing response time at the beginning of the next support period.
+                Targets apply to a substantive initial response, not a guaranteed resolution. Only support hours count: one business day is 8 accumulated support hours; two business days are 16. For requests received outside support hours, the clock starts at the next support period.
               </p>
 
               <table class="response-table">
@@ -700,29 +779,37 @@ const securityEmail = "security@trustpoint-labs.com";
                 </tbody>
               </table>
 
+              <figure class="support-diagram" aria-labelledby="support-clock-caption">
+                <div class="support-diagram-label">EXAMPLE: FOUR SUPPORT HOURS</div>
+                <div class="support-clock-grid">
+                  <div class="support-node support-clock-active"><small>FRIDAY · 15:00–17:00</small><strong>2 hours</strong><span>Case received at 15:00; clock runs until 17:00.</span></div>
+                  <div class="support-node support-clock-paused"><small>FRIDAY 17:00 – MONDAY 09:00</small><strong>0 hours</strong><span>Outside support hours; clock does not accrue.</span></div>
+                  <div class="support-node support-clock-active"><small>MONDAY · 09:00–11:00</small><strong>2 hours</strong><span>Clock resumes at 09:00; target reached at 11:00.</span></div>
+                </div>
+                <div class="support-clock-result"><strong>4 accumulated support hours</strong><span>Example initial-response target: Monday, 11:00</span></div>
+                <figcaption id="support-clock-caption">Illustrative Priority / Severity 1 case, Europe/Berlin, assuming neither weekday is a public holiday in Baden-Württemberg. This is a response target, not a resolution deadline.</figcaption>
+              </figure>
+              <p>An initial response is a case-specific reply from Trustpoint Labs Support. An automated acknowledgement does not count. Missing diagnostics may delay troubleshooting but do not reset the response clock.</p>
               <p>
-                An initial response must be a case-specific reply from Trustpoint Labs Support. An automated acknowledgement does not count as an initial response. Missing diagnostic information may delay troubleshooting but does not change the start of the response time.
-              </p>
-              <p>
-                Resolution time depends on factors including problem complexity, reproducibility, availability of diagnostic information, customer response times, required software changes and dependencies on third-party systems.
+                Resolution time depends on the complexity and reproducibility of the fault, available diagnostics, customer response times, required software changes and third-party dependencies.
               </p>
             </section>
 
             <section class="support-section" id="hours">
               <div class="section-label"><span class="square"></span>SUPPORT HOURS</div>
-              <h2>Business-hours support in Europe/Berlin.</h2>
+              <h2>Business-hours support</h2>
               <p><strong>Monday–Friday, 09:00–17:00 Europe/Berlin</strong></p>
               <p>
-                Public holidays in Baden-Württemberg, Germany, are excluded. Response targets are measured only during these support hours. A case submitted outside support hours begins accruing response time at the start of the next support period.
+                Public holidays in Baden-Württemberg, Germany, are excluded. The response clock runs only during these support hours; for a case received outside them, it starts at the next support period.
               </p>
               <p>Trustpoint Labs does not currently provide standard 24/7 support.</p>
             </section>
 
             <section class="support-section" id="case">
               <div class="section-label"><span class="square"></span>OPENING A SUPPORT CASE</div>
-              <h2>Send complete technical information from the start.</h2>
+              <h2>Open a support case by email</h2>
               <p>
-                Customers with an active Trustpoint Labs support agreement can open a support case by email:
+                Customers with an active support agreement can use the following email address:
               </p>
               <a class="support-email" href={`mailto:${supportEmail}`}>{supportEmail} ↗︎</a>
 
@@ -742,24 +829,39 @@ const securityEmail = "security@trustpoint-labs.com";
               </ul>
 
               <div class="support-callout">
-                <p>Please do not send passwords, private keys or other secrets by email.</p>
+                <p>Do not send passwords, private keys or other secrets by email.</p>
               </div>
             </section>
 
             <section class="support-section" id="case-lifecycle">
               <div class="section-label"><span class="square"></span>SUPPORT CASE LIFECYCLE</div>
-              <h2>Clear progress from submission to closure.</h2>
+              <h2>Support case status and closure</h2>
+              <p>Support tracks cases using the statuses shown below. A case may be marked Waiting for Customer when additional information or action is needed. This does not retrospectively change the initial-response target.</p>
+              <figure class="support-diagram" aria-labelledby="support-case-caption">
+                <div class="support-diagram-label">TYPICAL CASE FLOW</div>
+                <div class="support-case-flow">
+                  <div class="support-node"><strong>Open</strong><span>Case submitted</span></div>
+                  <div class="support-flow-arrow" aria-hidden="true">→</div>
+                  <div class="support-node support-node-emphasis"><strong>In Progress</strong><span>Technical diagnosis</span></div>
+                  <div class="support-flow-arrow" aria-hidden="true">→</div>
+                  <div class="support-node"><strong>Resolved</strong><span>Solution, workaround or assessment</span></div>
+                  <div class="support-flow-arrow" aria-hidden="true">→</div>
+                  <div class="support-node"><strong>Closed</strong><span>Confirmation or no further response</span></div>
+                  <div class="support-wait-branch">
+                    <span class="support-wait-link" aria-hidden="true">↕</span>
+                    <div class="support-node support-clock-paused"><small>OPTIONAL DURING DIAGNOSIS</small><strong>Waiting for Customer</strong><span>Additional information or action</span></div>
+                  </div>
+                </div>
+                <figcaption id="support-case-caption">A case can return to In Progress when the requested information or action is available. Closed cases may be reopened if the same issue recurs.</figcaption>
+              </figure>
               <p>
-                Support cases are tracked through Open, In Progress, Waiting for Customer, Resolved and Closed. A case may be placed in Waiting for Customer when additional information or action is required from the customer. This does not retrospectively change the initial response target.
-              </p>
-              <p>
-                A case may be considered resolved when a solution, reasonable workaround or final technical assessment has been provided. Cases may be closed following customer confirmation or after a reasonable period without further response. Closed cases may be reopened if the same issue recurs.
+                A case may be marked Resolved once support has provided a solution, reasonable workaround or final technical assessment. Closure may follow customer confirmation or a reasonable period without further response. If the same issue recurs, the case may be reopened.
               </p>
             </section>
 
             <section class="support-section" id="responsibilities">
               <div class="section-label"><span class="square"></span>CUSTOMER RESPONSIBILITIES</div>
-              <h2>Effective support requires cooperation.</h2>
+              <h2>Customer responsibilities</h2>
               <p>Customers are expected to:</p>
               <ul>
                 <li>Provide a technically competent contact person</li>
@@ -772,40 +874,38 @@ const securityEmail = "security@trustpoint-labs.com";
                 <li>Maintain the security of their systems and credentials</li>
               </ul>
               <p>
-                Remote access to customer systems is not included by default and must be separately agreed where required. The customer remains responsible for operating and administering its infrastructure.
+                Remote access requires separate agreement. The customer remains responsible for operating and administering its infrastructure.
               </p>
             </section>
 
             <section class="support-section" id="security">
               <div class="section-label"><span class="square"></span>SECURITY VULNERABILITIES</div>
-              <h2>Report suspected vulnerabilities privately.</h2>
+              <h2>Private vulnerability reporting</h2>
               <p>
-                Suspected security vulnerabilities in Trustpoint should not be submitted as normal support cases or published through public GitHub issues.
+                Report suspected vulnerabilities through the security contact, not as ordinary support cases or public GitHub issues.
               </p>
               <a class="support-email" href={`mailto:${securityEmail}`}>{securityEmail} ↗︎</a>
               <p>
                 This includes suspected authentication or authorization bypasses, privilege escalation, unintended disclosure of sensitive information, cryptographic implementation weaknesses, or vulnerabilities affecting the confidentiality, integrity or availability of Trustpoint.
               </p>
               <p>
-                Please provide sufficient technical information to reproduce and evaluate the issue. Do not send private keys, passwords, production credentials or other sensitive information in unencrypted emails. Contact us first if a secure transfer method is required. Additional security contact information is available in our <a href="/.well-known/security.txt">security.txt</a>.
+                Provide enough technical information to reproduce and assess the issue. Do not send private keys, passwords, production credentials or other sensitive information in unencrypted email. Contact us first if secure transfer is needed. Further contact information is available in <a href="/.well-known/security.txt">security.txt</a>.
               </p>
             </section>
 
             <section class="support-section" id="professional-services">
               <div class="section-label"><span class="square"></span>PROFESSIONAL SERVICES</div>
-              <h2>Industrial PKI integration, engineering and consulting beyond support.</h2>
+              <h2>Engineering and consulting beyond support</h2>
               <p>
-                Requests outside the standard support scope can be handled separately through Trustpoint Labs Professional Services. This may include deployment, industrial PKI architecture and consulting, integration engineering, device integration, custom automation, Web-UI Automation profiles, custom development, workshops and training.
+                We can scope work outside standard support separately: deployment, PKI architecture and consulting, device and PKI integration, custom automation and development, Web-UI Automation profiles, workshops and training.
               </p>
               <p>
-                Learn more about our <a href="/engineering-integration/">Engineering &amp; Integration services</a>
-                for vendor-independent industrial PKI deployment and integration projects, or explore <a href="/use-cases/">industrial PKI and machine identity use cases</a>
-                to see where certificate lifecycle management is applied.
+                See our <a href="/engineering-integration/">Engineering &amp; Integration services</a> for vendor-independent PKI projects and our <a href="/use-cases/">industrial PKI and machine identity use cases</a> for example deployments.
               </p>
               <div class="support-cta">
-                <h3>Discuss a Trustpoint support agreement.</h3>
+                <h3>Discuss a support agreement</h3>
                 <p>
-                  Trustpoint Labs commercial support is available under an individual support agreement. Contact us to discuss your requirements.
+                  Commercial support requires an individual agreement. Contact us to discuss the package, deployment coverage and technical contacts for your environment.
                 </p>
                 <a class="support-email" href={`mailto:${supportEmail}`}>{supportEmail} ↗︎</a>
               </div>
