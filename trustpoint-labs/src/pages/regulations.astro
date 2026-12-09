@@ -1,0 +1,353 @@
+---
+import SiteHeader from "../components/SiteHeader.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import trustpointFavicon from "../img/trustpoint_favicon.png?url";
+
+import "@fontsource/open-sauce-one/400.css";
+import "@fontsource/open-sauce-one/500.css";
+import "@fontsource/open-sauce-one/600.css";
+import "@fontsource/open-sauce-one/700.css";
+import "../styles/global.css";
+
+const canonical = "https://trustpoint-labs.com/regulations/";
+const title = "CRA, Machinery Regulation & NIS2 | Industrial PKI | Trustpoint Labs";
+const description = "How industrial PKI and machine identities can support selected cybersecurity requirements of the Cyber Resilience Act, EU Machinery Regulation and NIS2. Explore practical Trustpoint integrations.";
+const inquiry = "mailto:contact@trustpoint-labs.com?subject=Industrial%20PKI%20and%20regulatory%20requirements";
+const sources = {
+  cra: "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32024R2847",
+  machinery: "https://eur-lex.europa.eu/eli/reg/2023/1230/en",
+  nis2: "https://eur-lex.europa.eu/eli/dir/2022/2555/en",
+  bsig: "https://www.gesetze-im-internet.de/bsig_2025/__30.html",
+  bsigScope: "https://www.gesetze-im-internet.de/bsig_2025/__28.html",
+  bsigAnnex: "https://www.gesetze-im-internet.de/bsig_2025/anlage_2.html",
+  germanImplementation: "https://www.bundesregierung.de/breg-de/bundesregierung/bundeskanzleramt/nis-2-richtlinie-deutschland-2373174",
+};
+---
+
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/png" href={trustpointFavicon} />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#004aad" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content="Trustpoint Labs" />
+    <meta property="og:image" content="https://trustpoint-labs.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Trustpoint Labs – Industrial PKI and EU cybersecurity requirements" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content="https://trustpoint-labs.com/og-image.png" />
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      name: title,
+      description,
+      url: canonical,
+      inLanguage: "en",
+      publisher: { "@type": "Organization", name: "Trustpoint Labs GmbH", url: "https://trustpoint-labs.com/" }
+    })} />
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: "https://trustpoint-labs.com/" },
+        { "@type": "ListItem", position: 2, name: "Regulations", item: canonical }
+      ]
+    })} />
+  </head>
+  <body>
+    <SiteHeader />
+    <main class="regulations-page">
+      <nav class="breadcrumb shell" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><span aria-current="page">Regulations</span></li></ol></nav>
+      <section class="hero">
+        <div class="hero-content shell">
+          <div class="kicker"><span class="square"></span> CRA · MACHINERY REGULATION · NIS2</div>
+          <h1>CRA, Machinery Regulation and NIS2.<br /><span class="hero-accent">Industrial PKI for cybersecurity requirements.</span></h1>
+          <p class="hero-description">Give devices individual identities, protect machine interfaces and automate certificate renewal across OT networks. Trustpoint provides an open-source PKI foundation. Trustpoint Labs integrates certificate-based security measures and validates them against your product or operational requirements.</p>
+          <div class="actions">
+            <a class="button button-primary" href="#contact">Discuss your PKI requirements <span aria-hidden="true">→︎</span></a>
+            <a class="button button-secondary" href="#regulatory-scope">Explore the regulations <span aria-hidden="true">↓︎</span></a>
+          </div>
+          <div class="hero-note">Product security · Machinery safety-related cybersecurity · OT risk management</div>
+        </div>
+      </section>
+
+      <section class="section shell" id="regulatory-scope">
+        <div class="section-label"><span class="square"></span> REGULATORY SCOPE</div>
+        <h2>Which requirements apply to your business?</h2>
+        <p class="lede">The CRA addresses products with digital elements, the Machinery Regulation addresses machinery safety, and NIS2 addresses cybersecurity risk management at organization level. A manufacturer or operator may fall within more than one framework. Applicability depends on the product, activity, entity and relevant legal provisions.</p>
+        <figure class="reg-figure" aria-labelledby="reg-scope-caption">
+          <div class="reg-figure-label">WHERE THE REQUIREMENTS APPLY</div>
+          <div class="reg-scope-grid">
+            <a class="reg-scope-card" href="#cra"><span class="reg-eyebrow">PRODUCT</span><strong>CRA</strong><span>Cyber Resilience Act</span><svg viewBox="0 0 240 102" role="img" aria-label="Product containing software and device identity" xmlns="http://www.w3.org/2000/svg"><rect x="14" y="7" width="212" height="88" fill="#F7F7F7" stroke="#D9DCE1"/><rect x="30" y="19" width="180" height="28" fill="#FFFFFF" stroke="#D9DCE1"/><text x="120" y="37" font-size="12" text-anchor="middle" fill="#111111">Device / software</text><rect x="30" y="55" width="180" height="28" fill="#EAF1FA" stroke="#004AAD"/><text x="120" y="73" font-size="12" text-anchor="middle" fill="#004AAD" font-weight="600">Product identity</text></svg><small>Product cybersecurity and vulnerability handling</small></a>
+            <a class="reg-scope-card" href="#machinery"><span class="reg-eyebrow">MACHINE</span><strong>MVO</strong><span>EU Machinery Regulation</span><svg viewBox="0 0 240 102" role="img" aria-label="Machine boundary containing a controller and engineering interface" xmlns="http://www.w3.org/2000/svg"><rect x="14" y="7" width="212" height="88" fill="#F7F7F7" stroke="#D9DCE1"/><rect x="26" y="18" width="188" height="30" fill="#FFFFFF" stroke="#D9DCE1"/><text x="120" y="37" font-size="12" text-anchor="middle" fill="#111111">Control system</text><rect x="26" y="56" width="188" height="28" fill="#EAF1FA" stroke="#004AAD"/><text x="120" y="74" font-size="12" text-anchor="middle" fill="#004AAD" font-weight="600">Authenticated interface</text></svg><small>Cyber-related risks that can affect machinery safety</small></a>
+            <a class="reg-scope-card" href="#nis2"><span class="reg-eyebrow">ORGANIZATION</span><strong>NIS2</strong><span>Network and Information Systems Directive</span><svg viewBox="0 0 240 102" role="img" aria-label="Operator security policy applied to multiple operational domains" xmlns="http://www.w3.org/2000/svg"><rect x="14" y="7" width="212" height="88" fill="#F7F7F7" stroke="#D9DCE1"/><rect x="30" y="16" width="180" height="28" fill="#EAF1FA" stroke="#004AAD"/><text x="120" y="34" font-size="12" text-anchor="middle" fill="#004AAD" font-weight="600">OT trust policy</text><path d="M120 44 V54 H71 V63 M120 54 H169 V63" fill="none" stroke="#004AAD" stroke-width="1.5"/><rect x="28" y="63" width="86" height="22" fill="#FFFFFF" stroke="#D9DCE1"/><rect x="126" y="63" width="86" height="22" fill="#FFFFFF" stroke="#D9DCE1"/><text x="71" y="77" font-size="10" text-anchor="middle" fill="#111111">Site A</text><text x="169" y="77" font-size="10" text-anchor="middle" fill="#111111">Site B</text></svg><small>Organizational cybersecurity and operational risk management</small></a>
+          </div>
+          <figcaption id="reg-scope-caption">Illustrative scope comparison. These frameworks overlap; they are not successive certification stages.</figcaption>
+        </figure>
+        <div class="reg-dates" aria-label="Selected application dates">
+          <article><span class="reg-eyebrow">NIS2 · GERMANY</span><time datetime="2025-12-06">6 December 2025</time><p>German NIS2 implementation law entered into force.</p></article>
+          <article><span class="reg-eyebrow">CRA · ARTICLE 14</span><time datetime="2026-09-11">11 September 2026</time><p>Manufacturer reporting duties for actively exploited vulnerabilities and severe product-security incidents apply.</p></article>
+          <article><span class="reg-eyebrow">MACHINERY REGULATION</span><time datetime="2027-01-20">20 January 2027</time><p>General application of Regulation (EU) 2023/1230.</p></article>
+          <article><span class="reg-eyebrow">CRA · GENERAL APPLICATION</span><time datetime="2027-12-11">11 December 2027</time><p>General application of the CRA. Article 69 governs products already placed on the market.</p></article>
+        </div>
+        <p class="reg-note">NIS2 is implemented through national law. In Germany, see the <a href={sources.bsigScope}>BSI Act (BSIG), § 28</a> for entity classification and <a href={sources.bsig}>§ 30</a> for risk-management measures.</p>
+      </section>
+
+      <section class="section deployment" id="cra">
+        <div class="shell">
+          <div class="section-label"><span class="square"></span> CYBER RESILIENCE ACT · REGULATION (EU) 2024/2847</div>
+          <h2>CRA: individual device identities and secure product communication.</h2>
+          <p class="lede">Manufacturers of in-scope products with digital elements must address cybersecurity risks during design, production and maintenance. PKI can help implement authentication and secure communication, and keep the credentials needed for these measures usable throughout the product lifetime.</p>
+          <div class="reg-map" aria-label="CRA requirements and possible PKI measures">
+            <div class="reg-map-head"><span>Legal reference</span><span>How PKI can contribute</span><span>What the manufacturer must address</span></div>
+            <article><div><strong>Annex I, Part I (2)(d)</strong><small>Protection against unauthorized access</small></div><div>Provision individual device identities during manufacturing instead of sharing credentials across a product fleet. Use authenticated enrollment and certificates for mutual authentication.</div><div>Enforce authorization and verify identity on the product; implement relevant detection and reporting of unauthorized access.</div></article>
+            <article><div><strong>Annex I, Part I (2)(e)–(f)</strong><small>Confidentiality and integrity</small></div><div>Issue and renew credentials for TLS or other compatible security protocols; manage trusted issuers and revocation material.</div><div>Implement secure protocols, key protection, endpoint validation and protection of data, software and configuration.</div></article>
+            <article><div><strong>Annex I, Part I (2)(l)</strong><small>Security-related monitoring</small></div><div>Use available PKI audit records and certificate lifecycle evidence as inputs to product security documentation.</div><div>Implement required product-side monitoring, relevant event coverage and user controls.</div></article>
+          </div>
+          <div class="reg-detail-grid">
+            <article><h3>Products already on the market</h3><p>Under Article 69(2), products placed on the EU market before 11 December 2027 generally become subject to CRA requirements if substantially modified from that date. Article 69(3) makes an exception for Article 14: reporting duties apply to existing in-scope products from 11 September 2026. A product family still being sold after the transition is not exempt merely because its design is older.</p></article>
+            <article><h3>Reporting and vulnerability handling</h3><p>Article 14 requires manufacturers to report actively exploited vulnerabilities and severe incidents affecting product security. PKI records can assist investigations of credential-related incidents. Vulnerability remediation, reporting and product-wide risk assessment remain separate responsibilities.</p></article>
+          </div>
+          <div class="reg-boundary"><strong>Using Trustpoint as an OEM software component</strong><p>Article 13(5) requires due diligence when integrating third-party components, including open-source software. Annex I, Part II requires component and vulnerability documentation, including a machine-readable software bill of materials (SBOM) covering at least top-level dependencies. For an OEM integration, establish the exact Trustpoint release, verify available SBOM and security-update information, and agree responsibility for vulnerability handling and maintenance.</p><p>PKI and digital certificate issuance software appear in Annex III, Class I. Under Article 7, classification depends on the product's core functionality; incorporating such a component does not by itself make the final product Class I. Determine the applicable obligations for the particular distribution and final product. No CRA conformity status or SBOM availability is asserted for Trustpoint here.</p></div>
+          <div class="reg-links"><a href={sources.cra} target="_blank" rel="noopener noreferrer">Read the CRA (EUR-Lex), Articles 7, 13, 14, 69 and 71; Annexes I and III <span aria-hidden="true">↗︎</span></a><a href="/idevid-imprinting/">IDevID imprinting <span aria-hidden="true">→︎</span></a><a href="/embedded-pki/">Embedded PKI <span aria-hidden="true">→︎</span></a></div>
+        </div>
+      </section>
+
+      <section class="section shell" id="machinery">
+        <div class="section-label"><span class="square"></span> EU MACHINERY REGULATION · REGULATION (EU) 2023/1230</div>
+        <h2>MVO: protect interfaces that can affect machine safety.</h2>
+        <p class="lede">The Machinery Regulation (Maschinenverordnung, MVO) addresses health and safety risks, including cybersecurity-related risks that could cause hazardous situations. Certificate-based authentication can help protect access to engineering interfaces and communications, but the machine's safety architecture must remain effective when communications or credentials fail.</p>
+        <div class="reg-map" aria-label="Machinery Regulation requirements and possible PKI measures">
+          <div class="reg-map-head"><span>Legal reference</span><span>How PKI can contribute</span><span>What the manufacturer must address</span></div>
+          <article><div><strong>Annex III, 1.1.9</strong><small>Protection against corruption</small></div><div>Manage credentials for authenticated, integrity-protected communication between engineering stations and compatible safety-relevant controller interfaces.</div><div>Protect safety-relevant hardware, software and data; collect required evidence of interventions and modifications.</div></article>
+          <article><div><strong>Annex III, 1.2.1(a)</strong><small>Safety and reliability of control systems</small></div><div>Use controlled trust relationships and certificate renewal to support secure communication with relevant components.</div><div>Assess foreseeable malicious interference and validate safe behavior during failures, certificate expiration and loss of connectivity.</div></article>
+        </div>
+        <figure class="reg-figure" aria-labelledby="reg-machine-caption">
+          <div class="reg-figure-label">EXAMPLE · AUTHENTICATED MACHINE COMMUNICATION</div>
+          <div class="reg-machine">
+            <div class="reg-node reg-blue-node"><strong>Trustpoint</strong><small>Certificate management<br />Local CA or compatible upstream RA</small></div>
+            <div class="reg-arrow reg-machine-arrow"><span>Certificates &amp; trust material</span><span class="reg-arrow-symbol" aria-hidden="true">↔</span></div>
+            <div class="reg-machine-zone"><span class="reg-eyebrow">MACHINE BOUNDARY</span><div class="reg-machine-peers"><div class="reg-node"><strong>Engineering interface</strong><small>Authenticate peers</small></div><div class="reg-arrow"><span>Protected communication</span><span class="reg-arrow-symbol" aria-hidden="true">↔</span></div><div class="reg-node"><strong>Control system</strong><small>Enforce access policy</small></div></div><div class="reg-safety"><strong>Machine safety functions</strong><small>Designed and validated independently for the hazards and failure scenarios.</small></div></div>
+          </div>
+          <figcaption id="reg-machine-caption">Conceptual integration. Credential management supports communication security. Trustpoint is not a safety controller or a substitute for functional safety measures.</figcaption>
+        </figure>
+        <div class="reg-boundary"><strong>One technical measure can address both CRA and machinery requirements.</strong><p>CRA Recital 53 identifies overlap with Machinery Regulation Annex III, sections 1.1.9 and 1.2.1. Where both laws apply, manufacturers can use the same authentication design and test evidence for overlapping risks, provided they demonstrate its relevance to each requirement. This does not replace either conformity assessment or the machine safety validation.</p></div>
+        <div class="reg-links"><a href={sources.machinery} target="_blank" rel="noopener noreferrer">Read the Machinery Regulation (EUR-Lex), Annex III and Article 54 <span aria-hidden="true">↗︎</span></a><a href="/opc-ua-gds/">OPC UA certificate management <span aria-hidden="true">→︎</span></a></div>
+      </section>
+
+      <section class="section deployment" id="nis2">
+        <div class="shell">
+          <div class="section-label"><span class="square"></span> NIS2 · DIRECTIVE (EU) 2022/2555</div>
+          <h2>NIS2: manage credentials across operational networks.</h2>
+          <p class="lede">Essential and important entities must implement cybersecurity risk-management measures under applicable national NIS2 law. This can include certificate-based authentication and reliable renewal across industrial networks. NIS2 is relevant to manufacturers as well as operators: Annex II includes machinery, electrical equipment and computer, electronic and optical product manufacturing. Applicability depends on activities, size and other statutory criteria; in Germany see § 28 BSIG and Annex 2.</p>
+          <div class="reg-map" aria-label="NIS2 risk-management measures and possible PKI measures">
+            <div class="reg-map-head"><span>Legal reference</span><span>How PKI can contribute</span><span>What the organization must address</span></div>
+            <article><div><strong>Article 21(2)(h)</strong><small>Cryptography and encryption</small></div><div>Automate certificate renewal on compatible industrial devices to reduce manual handling and expiry-related communication failures. Define certificate profiles and integrate the issuing CA.</div><div>Define and enforce the cryptographic policy, algorithms, key protection and protocol settings.</div></article>
+            <article><div><strong>Article 21(2)(i)</strong><small>Access control and asset management</small></div><div>Associate managed credentials with devices and applications; distribute and replace certificates according to policy.</div><div>Maintain the asset inventory, access permissions and enforcement at endpoints.</div></article>
+            <article><div><strong>Article 21(2)(b), (c), (f)</strong><small>Incident handling, continuity and effectiveness</small></div><div>Use lifecycle records for investigation; validate certificate renewal, revocation and PKI recovery workflows.</div><div>Maintain incident response, backup and recovery plans and assess effectiveness across the organization.</div></article>
+          </div>
+          <div class="reg-boundary"><strong>Operational responsibility stays with the organization.</strong><p>Maintain the wider security management, asset inventory and incident reporting processes, including applicable registration and reporting duties. PKI is one part of the organization’s risk-management measures.</p></div>
+          <div class="reg-links"><a href={sources.nis2} target="_blank" rel="noopener noreferrer">Read NIS2 (EUR-Lex), Articles 2, 20, 21 and 23; Annex II <span aria-hidden="true">↗︎</span></a><a href={sources.bsig} target="_blank" rel="noopener noreferrer">German implementation: § 30 BSIG <span aria-hidden="true">↗︎</span></a><a href={sources.bsigScope} target="_blank" rel="noopener noreferrer">Applicability: § 28 BSIG <span aria-hidden="true">↗︎</span></a><a href={sources.bsigAnnex} target="_blank" rel="noopener noreferrer">BSIG Annex 2 <span aria-hidden="true">↗︎</span></a><a href="/use-cases/#explorer">Explore OT deployment scenarios <span aria-hidden="true">→︎</span></a></div>
+        </div>
+      </section>
+
+      <section class="section shell" id="architecture">
+        <div class="section-label"><span class="square"></span> INDUSTRIAL PKI ARCHITECTURE</div>
+        <h2>Industrial PKI with local or customer-controlled issuance.</h2>
+        <p class="lede">Trustpoint can issue certificates locally or manage supported enrollment workflows with a compatible upstream CA. The architecture depends on the issuing policy, device interfaces, network boundaries and connectivity.</p>
+        <figure class="reg-figure" aria-labelledby="reg-arch-caption">
+          <div class="reg-figure-label">EXAMPLE · ON-PREMISES CERTIFICATE LIFECYCLE</div>
+          <div class="reg-ca-flow"><div class="reg-node reg-dashed"><span class="reg-eyebrow">OPTIONAL · RA MODE</span><strong>Existing issuing CA</strong><small>Customer PKI and issuing policy</small></div><div class="reg-arrow reg-vertical-arrow"><span>Issuance requests / certificates</span><span class="reg-arrow-symbol" aria-hidden="true">↕</span></div></div>
+          <div class="reg-ot-zone"><span class="reg-eyebrow">PRODUCT OR OT NETWORK</span><div class="reg-node reg-blue-node reg-centered"><strong>Trustpoint</strong><small>Local CA or RA · Enrollment · Renewal · Revocation workflows</small></div><div class="reg-branch-label">Compatible interfaces and validated device integrations</div><div class="reg-fan" aria-hidden="true"><i></i><i></i><i></i></div><div class="reg-endpoints"><div class="reg-node"><strong>Device / gateway</strong><small>EST / CMP where supported</small></div><div class="reg-node"><strong>OPC UA server</strong><small>GDS Push where supported</small></div><div class="reg-node"><strong>Legacy equipment</strong><small>Validated device-specific workflow</small></div></div><div class="reg-safety"><strong>Endpoint responsibilities</strong><small>Protect private keys, validate certificates, enforce access rules and handle failures safely.</small></div></div>
+          <figcaption id="reg-arch-caption">Logical PKI relationships, not a network or protocol specification. Issuance and renewal require a reachable issuing CA. Device, firmware and Trustpoint release compatibility must be established for the deployment.</figcaption>
+        </figure>
+        <div class="reg-links"><a href="https://trustpoint.readthedocs.io/en/latest/features/capabilities.html" target="_blank" rel="noopener noreferrer">Trustpoint capabilities and limitations <span aria-hidden="true">↗︎</span></a><a href="https://github.com/Trustpoint-Project/trustpoint/releases" target="_blank" rel="noopener noreferrer">Published releases <span aria-hidden="true">↗︎</span></a></div>
+      </section>
+
+      <section class="highlight" id="evidence">
+        <div class="highlight-inner shell">
+          <div class="section-label section-label-light">ENGINEERING EVIDENCE</div>
+          <div class="highlight-grid"><h2>Document and test the implemented security measures.</h2><p>Map the identified requirement to a technical measure, implement the integration and test the result on representative devices. The agreed test records and architecture documentation can contribute to technical documentation and risk assessment.</p></div>
+          <figure class="reg-figure reg-evidence-figure" aria-labelledby="reg-evidence-caption">
+            <div class="reg-figure-label">EXAMPLE · REQUIREMENT TRACEABILITY</div>
+            <ol class="reg-evidence-flow">
+              <li class="reg-node"><span class="reg-eyebrow">01 · REQUIREMENT</span><strong>CRA Annex I, Part I (2)(d)</strong><small>Protection against unauthorized access</small></li>
+              <li class="reg-node"><span class="reg-eyebrow">02 · TECHNICAL MEASURE</span><strong>Device authentication</strong><small>Individual identities and mutual TLS at compatible endpoints</small></li>
+              <li class="reg-node reg-blue-node"><span class="reg-eyebrow">03 · INTEGRATION</span><strong>Trustpoint</strong><small>Authorized enrollment, renewal and revocation workflows</small></li>
+              <li class="reg-node"><span class="reg-eyebrow">04 · EVIDENCE</span><strong>Integration test records</strong><small>Accept trusted peers, reject unauthorized peers, test expiry, renewal and revocation</small></li>
+            </ol>
+            <figcaption id="reg-evidence-caption">Illustrative traceability chain. The manufacturer establishes the applicable requirement and assesses whether the evidence is sufficient.</figcaption>
+          </figure>
+          <div class="usp-grid">
+            <article class="usp-item"><span>01</span><h3>Trust architecture</h3><p>Document certificate profiles, issuing authorities, trust boundaries, key protection and lifecycle responsibilities.</p></article>
+            <article class="usp-item"><span>02</span><h3>Identity provisioning</h3><p>Verify initial trust anchors, authenticated and authorized enrollment, proof of possession of the private key and binding of the certificate to the intended identity.</p></article>
+            <article class="usp-item"><span>03</span><h3>Lifecycle tests</h3><p>Test enrollment, renewal, activation, certificate-chain and identity validation, access enforcement, and endpoint revocation handling (including CRL or other supported checks).</p></article>
+            <article class="usp-item"><span>04</span><h3>Failure and recovery</h3><p>Test relevant expiry, connectivity loss, backup restoration and trust changes. Assess safety and operational impact with the responsible teams.</p></article>
+            <article class="usp-item"><span>05</span><h3>Records and traceability</h3><p>Identify available PKI logs, certificate records and test results. Define how to retain evidence and investigate faults.</p></article>
+            <article class="usp-item"><span>06</span><h3>Operational handover</h3><p>Document the implemented integration, maintenance responsibilities and remaining limitations.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="offering section" id="services">
+        <div class="shell">
+          <div class="section-label"><span class="square"></span> TRUSTPOINT LABS SERVICES</div>
+          <div class="offering-heading"><h2>PKI engineering for manufacturers and operators.</h2><p class="lede">Trustpoint Labs scopes the architecture, integration and technical validation against your requirements. Legal advice, formal conformity assessment and regulatory reporting are outside this offering.</p></div>
+          <div class="offering-grid">
+            <article class="offering-card"><span class="offering-index">01</span><h3>Device manufacturers</h3><p>Design certificate-based device identity, manufacturing provisioning and customer enrollment for the target product.</p><ul><li>IDevID provisioning where appropriate</li><li>Embedded PKI integration</li><li>Certificate lifecycle and product-specific validation</li></ul><a href="/idevid-imprinting/" class="offering-link">Explore IDevID imprinting <span aria-hidden="true">→︎</span></a></article>
+            <article class="offering-card"><span class="offering-index">02</span><h3>Machine builders</h3><p>Integrate PKI into machine commissioning and operation. Validate certificate-based communications and recovery with the machine's engineering and safety teams.</p><ul><li>Local or customer-issued certificates</li><li>OPC UA GDS Push integration</li><li>Machine-level trust and renewal workflows</li></ul><a href="/opc-ua-gds/" class="offering-link">Explore OPC UA GDS Push <span aria-hidden="true">→︎</span></a></article>
+            <article class="offering-card"><span class="offering-index">03</span><h3>Plant operators</h3><p>Integrate certificate management with existing PKI and operational processes, including legacy devices where a validated integration is feasible.</p><ul><li>OT PKI architecture and integration</li><li>Certificate renewal and trust management</li><li>Separately agreed technical support</li></ul><a href="/engineering-integration/" class="offering-link">Explore engineering services <span aria-hidden="true">→︎</span></a></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="faq section shell" aria-labelledby="reg-faq">
+        <div class="section-label" id="reg-faq"><span class="square"></span> FREQUENTLY ASKED QUESTIONS</div>
+        <div class="faq-layout"><h2>Scope and limitations.</h2><div class="faq-list">
+          <details><summary>Do CRA, the Machinery Regulation or NIS2 require Trustpoint or certificates?<span aria-hidden="true">+</span></summary><p>No. The frameworks define legal requirements; the appropriate technical measures depend on the risks and applicable provisions. Certificate-based authentication and PKI are possible measures, not a blanket legal requirement or a mandated product choice.</p></details>
+          <details><summary>Does deploying Trustpoint make a product or organization compliant?<span aria-hidden="true">+</span></summary><p>No. Trustpoint can support selected technical measures. The responsible manufacturer or organization must determine applicability, implement the remaining measures and demonstrate compliance through the required processes.</p></details>
+          <details><summary>Can we keep our existing issuing PKI?<span aria-hidden="true">+</span></summary><p>Yes, where the upstream CA interface and certificate policies are compatible. Trustpoint can operate locally in a suitable RA configuration or provide a local issuing CA.</p></details>
+          <details><summary>Does Trustpoint handle CRA or NIS2 incident reporting?<span aria-hidden="true">+</span></summary><p>No regulatory reporting service is included in this offering. PKI logs and lifecycle records may support technical investigation. The responsible party must run the applicable reporting and vulnerability or incident handling processes.</p></details>
+          <details><summary>Can Trustpoint be used in isolated OT networks?<span aria-hidden="true">+</span></summary><p>Trustpoint can be deployed on-premises without permanent internet connectivity. A suitable issuing CA must be reachable for issuance and renewal; isolated networks may require local issuance and a validated recovery process.</p></details>
+          <details><summary>Can Trustpoint Labs conduct a compliance assessment?<span aria-hidden="true">+</span></summary><p>The offering focuses on PKI architecture, implementation and technical validation. The assessment scope and acceptance criteria are agreed for each project. Legal applicability analysis, formal certification and conformity assessment are not included.</p></details>
+        </div></div>
+      </section>
+
+      <section class="section shell" id="sources">
+        <div class="section-label"><span class="square"></span> LEGAL REFERENCES</div>
+        <h2>Official texts.</h2>
+        <ul class="reg-source-list">
+          <li><a href={sources.cra} target="_blank" rel="noopener noreferrer">Regulation (EU) 2024/2847 – Cyber Resilience Act</a></li>
+          <li><a href={sources.machinery} target="_blank" rel="noopener noreferrer">Regulation (EU) 2023/1230 – Machinery Regulation</a></li>
+          <li><a href={sources.nis2} target="_blank" rel="noopener noreferrer">Directive (EU) 2022/2555 – NIS2</a></li>
+          <li><a href={sources.bsig} target="_blank" rel="noopener noreferrer">German BSI Act (BSIG), § 30 – Risk-management measures</a></li>
+          <li><a href={sources.bsigScope} target="_blank" rel="noopener noreferrer">German BSI Act (BSIG), § 28 – Entity classification</a> and <a href={sources.bsigAnnex} target="_blank" rel="noopener noreferrer">Annex 2 – Sectors of important entities</a></li>
+          <li><a href={sources.germanImplementation} target="_blank" rel="noopener noreferrer">German Federal Government – NIS2 implementation and entry into force</a></li>
+        </ul>
+        <p class="reg-note">Legal references checked on 9 December 2026. The technical mappings are illustrative; assess the applicable provisions for each product or entity.</p>
+      </section>
+
+      <section class="contact section" id="contact">
+        <div class="shell">
+          <div class="section-label"><span class="square"></span> DISCUSS YOUR PROJECT</div>
+          <div class="contact-grid">
+            <div class="contact-copy"><h2>Turn PKI requirements into an implementation plan.</h2><p class="lede">Describe the product, machine or operational network, the security requirements already identified and the certificate workflows you need. Trustpoint Labs can scope an architecture assessment, integration or representative pilot.</p><p class="contact-email"><a href={inquiry}>contact@trustpoint-labs.com</a></p></div>
+            <div class="contact-panel"><h3>Information for an initial discussion</h3><ul class="reg-contact-list"><li>Target products, devices, software and firmware</li><li>Applicable requirements identified by your team</li><li>Existing CA, certificate policies and trust boundaries</li><li>Certificate enrollment, renewal and failure scenarios</li><li>Technical documentation and acceptance criteria</li></ul><div class="actions"><a class="button button-primary" href={inquiry}>Discuss PKI integration <span aria-hidden="true">→︎</span></a><a class="button button-secondary" href="/#contact">Use the contact form <span aria-hidden="true">→︎</span></a></div></div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <SiteFooter />
+    <style>
+      .regulations-page { --reg-blue: var(--trustpoint-blue, #004AAD); --reg-line: var(--line, #D9DCE1); --reg-muted: var(--muted, #5D6168); --reg-text: var(--black, #111111); --reg-soft: #F7F7F7; }
+      .breadcrumb { padding-top: 24px; }
+      .breadcrumb ol { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; font-size: 13px; color: var(--reg-muted); }
+      .breadcrumb li + li::before { content: "/"; margin-right: 8px; color: var(--reg-line); }
+      .breadcrumb a:hover, .breadcrumb a:focus-visible { color: var(--reg-blue); }
+      .regulations-page section[id] { scroll-margin-top: 24px; }
+      .reg-figure, .reg-map, .reg-dates, .reg-boundary { margin: 32px 0 0; }
+      .reg-figure { border: 1px solid var(--reg-line); padding: clamp(16px, 3vw, 32px); background: #fff; }
+      .reg-figure-label, .reg-eyebrow { display: block; font-size: 12px; font-weight: 700; letter-spacing: .045em; color: var(--reg-blue); line-height: 1.45; }
+      .reg-figure-label { margin-bottom: 20px; }
+      .reg-figure figcaption, .reg-note { color: var(--reg-muted); font-size: 14px; line-height: 1.6; margin: 20px 0 0; }
+      .reg-scope-grid, .reg-dates, .reg-endpoints { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+      .reg-scope-card { display: flex; flex-direction: column; min-width: 0; gap: 8px; border: 1px solid var(--reg-line); border-top: 3px solid var(--reg-blue); padding: 18px; color: var(--reg-text); text-decoration: none; }
+      .reg-scope-card:hover, .reg-scope-card:focus-visible { border-color: var(--reg-blue); }
+      .reg-scope-card > strong { font-size: 27px; line-height: 1.2; }
+      .reg-scope-card > span:not(.reg-eyebrow) { font-size: 15px; line-height: 1.45; }
+      .reg-scope-card svg { display: block; width: 100%; max-width: 280px; height: auto; margin: auto auto 0; font-family: "Open Sans", Arial, sans-serif; }
+      .reg-scope-card small, .reg-node small, .reg-safety small { color: var(--reg-muted); font-size: 13px; line-height: 1.5; }
+      .reg-dates { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .reg-dates article { min-width: 0; padding: 18px 0 0; border-top: 2px solid var(--reg-blue); }
+      .reg-dates time { display: block; font-weight: 700; font-size: clamp(18px, 2.1vw, 24px); margin: 10px 0; line-height: 1.3; }
+      .reg-dates p, .reg-boundary p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--reg-muted); }
+      .reg-map { border: 1px solid var(--reg-line); background: #fff; }
+      .reg-map-head, .reg-map article { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.1fr) minmax(0, 1.1fr); }
+      .reg-map-head { background: var(--reg-soft); font-weight: 700; font-size: 14px; }
+      .reg-map-head > span, .reg-map article > div { min-width: 0; padding: clamp(12px, 2vw, 22px); overflow-wrap: anywhere; }
+      .reg-map-head > span + span, .reg-map article > div + div { border-left: 1px solid var(--reg-line); }
+      .reg-map article { border-top: 1px solid var(--reg-line); font-size: 15px; line-height: 1.6; color: var(--reg-text); }
+      .reg-map article strong, .reg-map article small { display: block; }
+      .reg-map article strong { color: var(--reg-blue); line-height: 1.4; }
+      .reg-map article small { font-size: 13px; margin-top: 6px; color: var(--reg-muted); }
+      .reg-boundary { padding: 20px; border-left: 3px solid var(--reg-blue); background: var(--reg-soft); }
+      .reg-boundary strong { display: block; margin-bottom: 8px; }
+      .reg-detail-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin: 32px 0 0; }
+      .reg-detail-grid article { min-width: 0; border-top: 2px solid var(--reg-blue); padding-top: 16px; }
+      .reg-detail-grid h3 { margin: 0 0 10px; font-size: 21px; line-height: 1.3; }
+      .reg-detail-grid p { margin: 0; color: var(--reg-muted); font-size: 15px; line-height: 1.65; }
+      .reg-boundary p + p { margin-top: 12px; }
+      .reg-evidence-figure { color: var(--reg-text); }
+      .reg-evidence-flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 30px; margin: 0; padding: 0; list-style: none; }
+      .reg-evidence-flow > li { position: relative; justify-content: center; }
+      .reg-evidence-flow > li:not(:last-child)::after { content: "→"; position: absolute; left: 100%; top: 50%; width: 30px; transform: translateY(-50%); color: var(--reg-blue); font-size: 20px; text-align: center; }
+      @media (max-width: 900px) {
+        .reg-evidence-flow { grid-template-columns: 1fr; gap: 30px; }
+        .reg-evidence-flow > li:not(:last-child)::after { content: "↓"; left: 50%; top: 100%; width: 30px; line-height: 30px; transform: translateX(-50%); }
+      }
+      @media (max-width: 760px) { .reg-detail-grid { grid-template-columns: 1fr; } }
+      .reg-links { display: flex; flex-wrap: wrap; gap: 10px 24px; margin-top: 22px; }
+      .reg-links a, .reg-source-list a, .reg-note a { color: var(--reg-blue); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+      .reg-links a { font-size: 14px; line-height: 1.6; }
+      .reg-node { min-width: 0; display: flex; flex-direction: column; gap: 7px; padding: 16px; border: 1px solid var(--reg-line); background: #fff; text-align: center; overflow-wrap: anywhere; }
+      .reg-node strong { display: block; line-height: 1.35; font-size: 16px; }
+      .reg-blue-node { border: 1.5px solid var(--reg-blue); background: #EAF1FA; color: var(--reg-blue); }
+      .reg-blue-node strong { font-size: 20px; }
+      .reg-dashed { border-style: dashed; }
+      .reg-arrow { min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: var(--reg-blue); text-align: center; font-size: 12px; line-height: 1.4; overflow-wrap: anywhere; }
+      .reg-arrow-symbol { font-size: 25px; line-height: 1; }
+      .reg-machine { display: grid; grid-template-columns: minmax(150px, .7fr) minmax(90px, .35fr) minmax(0, 2fr); align-items: center; }
+      .reg-machine-zone, .reg-ot-zone { min-width: 0; border: 1px solid var(--reg-line); padding: 18px; background: var(--reg-soft); }
+      .reg-machine-peers { display: grid; grid-template-columns: minmax(0,1fr) minmax(80px,.5fr) minmax(0,1fr); margin: 14px 0 0; align-items: stretch; }
+      .reg-safety { border: 1px dashed var(--reg-line); padding: 14px; background: #fff; margin-top: 16px; }
+      .reg-safety strong, .reg-safety small { display: block; }
+      .reg-safety small { margin-top: 5px; }
+      .reg-ca-flow { max-width: 440px; margin: 0 auto; }
+      .reg-vertical-arrow { padding: 8px 0; }
+      .reg-centered { max-width: 440px; margin: 16px auto 0; }
+      .reg-branch-label { text-align: center; color: var(--reg-blue); font-size: 13px; margin: 12px 0 0; }
+      .reg-fan { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; height: 28px; }
+      .reg-fan::before { content: ""; position: absolute; left: 50%; top: 0; height: 14px; border-left: 1.5px solid var(--reg-blue); }
+      .reg-fan::after { content: ""; position: absolute; left: calc((100% - 32px) / 6); right: calc((100% - 32px) / 6); top: 13px; border-top: 1.5px solid var(--reg-blue); }
+      .reg-fan i { position: relative; }
+      .reg-fan i::before { content: ""; position: absolute; left: 50%; top: 13px; bottom: 0; border-left: 1.5px solid var(--reg-blue); }
+      .reg-source-list, .reg-contact-list { margin: 24px 0; padding-left: 20px; line-height: 1.65; }
+      .reg-source-list li + li, .reg-contact-list li + li { margin-top: 8px; }
+      @media (max-width: 1000px) {
+        .reg-machine { grid-template-columns: 1fr; }
+        .reg-dates { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .reg-machine-arrow { padding: 10px 0; }
+        .reg-machine-arrow .reg-arrow-symbol { transform: rotate(90deg); }
+      }
+      @media (max-width: 760px) {
+        .reg-scope-grid, .reg-dates, .reg-endpoints, .reg-machine-peers { grid-template-columns: 1fr; }
+        .reg-scope-card svg { margin: 8px auto 0; }
+        .reg-map-head { display: none; }
+        .reg-map article { grid-template-columns: 1fr; }
+        .reg-map article:first-of-type { border-top: 0; }
+        .reg-map article > div + div { border-left: 0; border-top: 1px solid var(--reg-line); }
+        .reg-map article > div:nth-child(2)::before, .reg-map article > div:nth-child(3)::before { display: block; font-size: 12px; font-weight: 700; color: var(--reg-blue); margin-bottom: 6px; }
+        .reg-map article > div:nth-child(2)::before { content: "How PKI can contribute"; }
+        .reg-map article > div:nth-child(3)::before { content: "Remaining responsibilities"; }
+        .reg-map article > div:first-child { background: var(--reg-soft); }
+        .reg-machine-peers .reg-arrow { padding: 10px 0; }
+        .reg-machine-peers .reg-arrow-symbol { transform: rotate(90deg); }
+        .reg-fan { display: none; }
+        .reg-endpoints { margin-top: 12px; }
+        .reg-machine-zone, .reg-ot-zone { padding: 12px; }
+      }
+    </style>
+  </body>
+</html>
