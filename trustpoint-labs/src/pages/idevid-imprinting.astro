@@ -78,6 +78,7 @@ const inquiry = "mailto:contact@trustpoint-labs.com?subject=IDevID%20imprinting%
           <div class="actions">
             <a class="button button-primary" href="#contact">Discuss your imprinting project <span aria-hidden="true">→︎</span></a>
             <a class="button button-secondary" href="#production">Explore the production process <span aria-hidden="true">↓︎</span></a>
+            <a class="button button-secondary" href="#pricing">View project budgets <span aria-hidden="true">↓︎</span></a>
           </div>
           <div class="hero-note">Product PKI · Manufacturing integration · Secure key provisioning · Traceability</div>
         </div>
@@ -196,6 +197,65 @@ const inquiry = "mailto:contact@trustpoint-labs.com?subject=IDevID%20imprinting%
         </div>
       </section>
 
+      <section class="section shell" id="pricing" aria-labelledby="imprint-pricing-title">
+        <div class="section-label"><span class="square"></span> PROJECT BUDGET &amp; COMMERCIAL MODEL</div>
+        <h2 id="imprint-pricing-title">Predictable engineering costs. No per-device software royalties.</h2>
+        <p class="lede">Plan your investment from the initial architecture to a production-ready implementation. These indicative budgets depend on your device capabilities, existing PKI and manufacturing infrastructure.</p>
+        <div class="offering-grid imprint-pricing-grid">
+          <article class="offering-card imprint-price-card">
+            <span class="offering-index">01</span>
+            <h3>Architecture &amp; feasibility</h3>
+            <p class="imprint-price">€5,000–10,000</p>
+            <p>Define the technical approach before committing to implementation.</p>
+            <ul>
+              <li>Product and manufacturing assessment</li>
+              <li>PKI and security architecture</li>
+              <li>Implementation concept</li>
+              <li>Effort and cost estimation</li>
+            </ul>
+          </article>
+          <article class="offering-card imprint-price-card">
+            <span class="offering-index">02</span>
+            <h3>Proof of implementation</h3>
+            <p class="imprint-price">€10,000–20,000</p>
+            <p>Validate the imprinting process on a representative device.</p>
+            <ul>
+              <li>Representative device integration</li>
+              <li>Key provisioning and issuance</li>
+              <li>Certificate installation</li>
+              <li>Functional validation</li>
+            </ul>
+          </article>
+          <article class="offering-card imprint-price-card">
+            <span class="offering-index">03</span>
+            <h3>Production-ready implementation</h3>
+            <p class="imprint-price">€30,000–60,000</p>
+            <p>Typical total engineering budget for one product family and one production line with suitable existing device and station interfaces.</p>
+            <ul>
+              <li>MES / ERP and station integration</li>
+              <li>Automated IDevID imprinting</li>
+              <li>Production acceptance testing</li>
+              <li>Documentation and handover</li>
+            </ul>
+          </article>
+        </div>
+        <div class="imprint-split imprint-commercial-model">
+          <article>
+            <h3>No mandatory per-device software fees</h3>
+            <p>When building on the open-source Trustpoint platform, increasing production volumes does not incur additional Trustpoint software royalties. Engineering, infrastructure and support are priced separately.</p>
+          </article>
+          <article>
+            <h3>Support &amp; maintenance</h3>
+            <p class="imprint-price imprint-support-price">From €500/month</p>
+            <p>Professional support for eligible Trustpoint deployments. Coverage of manufacturing-specific integrations is agreed individually.</p>
+          </article>
+        </div>
+        <p class="imprint-pricing-note">Indicative net budgets, excluding VAT, hardware, third-party licenses and travel expenses. The production-ready implementation range is a total project estimate, not an additional fee on top of the earlier phases. Complex integrations, firmware development and multi-site rollouts may exceed these ranges. Final scope and pricing are agreed individually.</p>
+        <div class="actions">
+          <a class="button button-primary" href="#contact">Discuss your project <span aria-hidden="true">→︎</span></a>
+        </div>
+      </section>
+
       <section class="faq section shell" aria-labelledby="idevid-faq">
         <div class="section-label" id="idevid-faq"><span class="square"></span> FREQUENTLY ASKED QUESTIONS</div>
         <div class="faq-layout">
@@ -206,6 +266,7 @@ const inquiry = "mailto:contact@trustpoint-labs.com?subject=IDevID%20imprinting%
             <details><summary>Can we keep our existing product PKI?<span aria-hidden="true">+</span></summary><p>Yes, where the CA interfaces, certificate policies and authorization model fit the provisioning requirements. The integration can be assessed without assuming a replacement of the existing PKI.</p></details>
             <details><summary>Can production continue without a connection to a central CA?<span aria-hidden="true">+</span></summary><p>A protected local issuing CA is one option. Another is to defer issuance and control pending inventory until connectivity returns and verification is complete. The selected model must define release conditions and recovery procedures.</p></details>
             <details><summary>How long should an IDevID certificate be valid?<span aria-hidden="true">+</span></summary><p>Validity must be decided against the expected device lifetime, applicable profile, verifier behavior, algorithms, issuer lifecycle and status policy. A long validity period does not remove the need to plan for compromise or CA rollover.</p></details>
+            <details><summary>Does Trustpoint charge per manufactured device?<span aria-hidden="true">+</span></summary><p>No per-device software royalties apply to the open-source Trustpoint platform. Customer-specific engineering, infrastructure, third-party products and support are priced separately where applicable. OEM integration scope and commercial terms are agreed individually.</p></details>
             <details><summary>Does an IDevID replace customer-specific certificates?<span aria-hidden="true">+</span></summary><p>No. It establishes a manufacturer-provided initial identity. The customer's operational credentials and authorization remain separate. This service focuses on manufacturing issuance and IDevID-related handling, not post-shipment enrollment.</p></details>
           </div>
         </div>
@@ -251,6 +312,13 @@ const inquiry = "mailto:contact@trustpoint-labs.com?subject=IDevID%20imprinting%
     .imprint-options { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 24px; margin: 36px 0; }
     .imprint-split { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 36px; }
     .imprint-split article { border-top: 1px solid var(--line); padding-top: 16px; }
+    .imprint-pricing-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 24px; margin: 36px 0; align-items: stretch; }
+    .imprint-price-card { min-width: 0; }
+    .imprint-price-card h3 { min-height: 2.7em; }
+    .imprint-price-card .imprint-price, .imprint-commercial-model .imprint-price { margin: 12px 0 16px; color: var(--trustpoint-blue); font-size: clamp(24px, 2.2vw, 32px); font-weight: 700; line-height: 1.25; font-variant-numeric: tabular-nums; }
+    .imprint-commercial-model { margin-top: 40px; }
+    .imprint-commercial-model .imprint-support-price { font-size: 24px; }
+    .imprint-pricing-note { margin: 24px 0 0; color: var(--muted); font-size: 13px; line-height: 1.65; }
     .imprint-contact-list { margin: 24px 0; padding-left: 20px; line-height: 1.7; }
     .imprint-contact-list li + li { margin-top: 8px; }
     @media (max-width: 1000px) {
@@ -263,6 +331,7 @@ const inquiry = "mailto:contact@trustpoint-labs.com?subject=IDevID%20imprinting%
     }
     @media (max-width: 700px) {
       .imprint-architecture { padding: 16px; }
-      .imprint-steps, .imprint-options, .imprint-split { grid-template-columns: 1fr; gap: 20px; }
+      .imprint-steps, .imprint-options, .imprint-split, .imprint-pricing-grid { grid-template-columns: 1fr; gap: 20px; }
+      .imprint-price-card h3 { min-height: 0; }
     }
   </style>
