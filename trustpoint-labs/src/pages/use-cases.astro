@@ -42,25 +42,20 @@ import "../styles/global.css";
 
         <div class="use-cases-hero-grid">
           <div>
-            <h1>Industrial PKI &amp; Machine Identity Use Cases</h1>
+            <h1>Industrial PKI and machine identity</h1>
           </div>
 
           <div>
             <p class="use-cases-lede">
-              Solve industrial certificate lifecycle challenges with vendor-independent
-              engineering, integration and consulting. Trustpoint is the open-source
-              certificate management platform used for suitable industrial deployments.
+              Trustpoint Labs designs and integrates certificate management for industrial products and OT networks. Engineering and consulting are vendor-independent, with the open-source Trustpoint platform used where it fits.
             </p>
 
             <p class="use-cases-note">
-              Machine identities, certificates and trust relationships across OT products,
-              domains and infrastructure: explore practical applications, then use the
-              interactive explorer to see representative deployment patterns across industrial
-              automation, building automation, critical infrastructure and defence.
+              Compare use cases and deployment models for industrial automation, building automation, critical infrastructure and defence.
             </p>
 
             <p class="use-cases-note">
-              <strong>In-depth guides:&nbsp;</strong>
+              <strong>Solution guides:&nbsp;</strong>
               <a href="/idevid-imprinting/">IDevID imprinting for industrial devices</a> &middot; <a href="/opc-ua-gds/">OPC UA GDS Push certificate management</a> &middot; <a href="/embedded-pki/">Embedded PKI for industrial products</a>
             </p>
           </div>
@@ -71,53 +66,53 @@ import "../styles/global.css";
         <aside class="use-cases-sidebar" aria-label="Use cases page navigation">
           <nav>
             <a href="#overview" class="use-cases-sidebar-link is-active">Overview</a>
-            <a href="#technical-examples" class="use-cases-sidebar-link">Technical Applications</a>
-            <a href="#explorer" class="use-cases-sidebar-link">Use Case Explorer</a>
-            <a href="#integration-levels" class="use-cases-sidebar-link">Integration Levels</a>
+            <a href="#technical-examples" class="use-cases-sidebar-link">Technical applications</a>
+            <a href="#explorer" class="use-cases-sidebar-link">Use case explorer</a>
+            <a href="#integration-levels" class="use-cases-sidebar-link">Integration levels</a>
             <a href="#verticals" class="use-cases-sidebar-link">Verticals</a>
-            <a href="#capabilities" class="use-cases-sidebar-link">Common Capabilities</a>
-            <a href="#start-project" class="use-cases-sidebar-link">Start a Project</a>
+            <a href="#capabilities" class="use-cases-sidebar-link">Capabilities</a>
+            <a href="#start-project" class="use-cases-sidebar-link">Start a project</a>
           </nav>
         </aside>
 
         <div class="use-cases-content">
           <section id="technical-examples" class="use-cases-section technical-examples-section">
             <div class="section-label compact-label"><span class="square"></span>TECHNICAL APPLICATIONS</div>
-            <h2>Industrial Certificate Management Applications</h2>
-            <p>Industrial machines, applications and operational networks need dependable certificate lifecycles. Trustpoint Labs assesses the customer problem first, selects suitable open-standard PKI components, and integrates Trustpoint where it fits the technical and operational requirements.</p>
+            <h2>Certificate management applications</h2>
+            <p>The right integration depends on device interfaces, network access, certificate policies and the existing PKI. Trustpoint Labs assesses these requirements before selecting components and defining the engineering scope.</p>
             <div class="technical-examples-grid">
               <article class="technical-example-card">
                 <span class="technical-example-number">01</span>
-                <h3>OPC UA Certificate Management</h3>
-                <p><strong>Challenge:</strong> Manually distributing and renewing OPC UA application certificates can create outages, inconsistent trust lists and unnecessary maintenance work.</p>
-                <p><strong>Approach:</strong> Design and integrate certificate and trust-list lifecycle workflows with compatible OPC UA Global Discovery Server (GDS) functionality and an appropriate issuing PKI. Trustpoint can support compatible GDS integration scenarios.</p>
+                <h3>OPC UA certificate management</h3>
+                <p><strong>Challenge:</strong> Manual certificate renewal and trust-list updates increase maintenance effort and the risk of communication failures.</p>
+                <p><strong>Approach:</strong> Use Trustpoint as a CertificateManager client to update certificates and trust lists on compatible OPC UA servers through GDS Push. Integrate a suitable issuing CA.</p>
                 <div class="technical-example-meta"><strong>Typical assets</strong><p>OPC UA servers · OPC UA clients · Industrial controllers</p></div>
-                <div class="technical-example-meta"><strong>Prerequisites</strong><p>Compatible OPC UA applications, a supported GDS workflow and an agreed certificate and trust policy.</p></div>
+                <div class="technical-example-meta"><strong>Prerequisites</strong><p>Supported GDS Push methods and firmware, management access, and an agreed certificate and trust policy.</p></div>
                 <p class="technical-example-links"><a href="/engineering-integration/">Explore OPC UA PKI integration</a> · <a href="/support/">Discuss operational support</a> · <a href="/opc-ua-gds/">Read the OPC UA GDS Push guide</a></p>
               </article>
               <article class="technical-example-card">
                 <span class="technical-example-number">02</span>
-                <h3>Automated Certificate Enrollment (EST / CMP)</h3>
-                <p><strong>Challenge:</strong> Manual certificate provisioning and renewal do not scale reliably across fleets of embedded and industrial devices.</p>
-                <p><strong>Approach:</strong> Integrate standards-based enrollment and renewal using EST or CMP, together with device authentication, certificate templates and policy controls. Trustpoint provides EST and CMP capabilities for compatible systems.</p>
+                <h3>Automated certificate enrollment (EST / CMP)</h3>
+                <p><strong>Challenge:</strong> Manual enrollment and renewal become difficult to maintain as the device fleet grows.</p>
+                <p><strong>Approach:</strong> Integrate EST or CMP enrollment and renewal with device authentication, certificate profiles and issuance policy. Trustpoint supports both protocols for compatible systems.</p>
                 <div class="technical-example-meta"><strong>Typical assets</strong><p>Industrial gateways · Networked devices · Embedded systems</p></div>
-                <div class="technical-example-meta"><strong>Prerequisites</strong><p>Support for the selected protocol on the device or an integration component, plus an approved authentication and certificate policy.</p></div>
+                <div class="technical-example-meta"><strong>Prerequisites</strong><p>A compatible device or integration component, and an approved authentication and certificate policy.</p></div>
                 <p class="technical-example-links"><a href="/engineering-integration/">Plan certificate enrollment integration</a> · <a href="/support/">Get lifecycle support</a></p>
               </article>
               <article class="technical-example-card">
                 <span class="technical-example-number">03</span>
-                <h3>Brownfield Certificate Management</h3>
-                <p><strong>Challenge:</strong> Existing switches, firewalls and gateways may have certificate upload interfaces but no automated enrollment protocol, leaving renewal as a manual task.</p>
-                <p><strong>Approach:</strong> Assess supported device interfaces and automate validated certificate-management steps where feasible. Trustpoint's Web-UI Automation approach provides a device-specific option; not every device or workflow is supported.</p>
+                <h3>Brownfield certificate management</h3>
+                <p><strong>Challenge:</strong> Older switches, firewalls and gateways may accept certificate uploads but lack an automated enrollment interface.</p>
+                <p><strong>Approach:</strong> Assess available interfaces and automate the supported steps where feasible. Web UI automation is a device-specific engineering option; availability depends on the Trustpoint release and the validated workflow.</p>
                 <div class="technical-example-meta"><strong>Typical assets</strong><p>Industrial switches · Firewalls · Legacy gateways</p></div>
-                <div class="technical-example-meta"><strong>Prerequisites</strong><p>A compatible administration interface, a validated device profile, secure credential handling and testing of device-specific operations.</p></div>
+                <div class="technical-example-meta"><strong>Prerequisites</strong><p>A compatible administration interface, validated device profile, secure credential handling and tests for the target device.</p></div>
                 <p class="technical-example-links"><a href="/engineering-integration/">Discuss brownfield engineering</a> · <a href="/support/">Discuss long-term support</a></p>
               </article>
               <article class="technical-example-card">
                 <span class="technical-example-number">04</span>
-                <h3>Industrial Edge &amp; Gateway Security</h3>
-                <p><strong>Challenge:</strong> Edge gateways and industrial applications operate across segmented networks and need consistent TLS identities without relying on permanent cloud connectivity.</p>
-                <p><strong>Approach:</strong> Design local or centrally connected PKI workflows for provisioning, renewal and trust-store management. Depending on interfaces and deployment constraints, Trustpoint or other suitable PKI technologies can be integrated.</p>
+                <h3>Industrial edge and gateway security</h3>
+                <p><strong>Challenge:</strong> Gateways and industrial applications need TLS identities in segmented networks, including environments without permanent cloud connectivity.</p>
+                <p><strong>Approach:</strong> Integrate certificate enrollment, renewal and trust-store management with a local or reachable central CA. Select Trustpoint or another suitable PKI component according to the available interfaces.</p>
                 <div class="technical-example-meta"><strong>Typical assets</strong><p>Edge gateways · Industrial PCs · Industrial applications</p></div>
                 <div class="technical-example-meta"><strong>Prerequisites</strong><p>Supported certificate interfaces, a defined trust model and access to the issuing CA when certificates must be issued or renewed.</p></div>
                 <p class="technical-example-links"><a href="/engineering-integration/">Explore industrial edge integration</a> · <a href="/support/">Discuss PKI maintenance</a></p>
@@ -131,33 +126,28 @@ import "../styles/global.css";
               USE CASE EXPLORER
             </div>
 
-            <h2>Explore Industrial PKI Deployment Scenarios</h2>
+            <h2>Explore PKI deployment scenarios</h2>
 
             <p>
-              Choose an industry and integration level to explore a representative
-              certificate-management deployment, its assets and prerequisites, and where
-              Trustpoint can contribute alongside existing PKI infrastructure.
+              Select an industry and integration level to see the deployment scope, relevant assets and the role Trustpoint could play. The scenarios are illustrative; device support and integration requirements must be assessed for each project.
             </p>
 
             <p>
-              In CA mode, Trustpoint can issue certificates using a locally configured
-              Certificate Authority. In RA mode, it manages enrollment workflows while
-              certificates are issued by a suitable reachable upstream CA. These are
-              configuration options, not separate products.
+              Trustpoint can operate as a local certificate authority (CA) or as a registration authority (RA) that uses a compatible, reachable upstream CA for issuance. Both modes use the same platform.
             </p>
 
             <div class="selector-block">
               <div class="selector-heading">
                 <span>01</span>
                 <div>
-                  <strong>Choose a vertical</strong>
+                  <strong>Choose an industry</strong>
                   <small id="vertical-description">
-                    Machines, robots, production cells and plants with heterogeneous OT assets and lifecycle-managed machine identities.
+                    Machines, robots, production cells and plants with devices from different vendors.
                   </small>
                 </div>
               </div>
 
-              <div class="selector-row" role="group" aria-label="Choose a vertical">
+              <div class="selector-row" role="group" aria-label="Choose an industry">
                 <button class="selector-button vertical-button is-selected" type="button" aria-pressed="true" data-vertical="industrial">Industrial</button>
                 <button class="selector-button vertical-button" type="button" aria-pressed="false" data-vertical="building">Building Automation</button>
                 <button class="selector-button vertical-button" type="button" aria-pressed="false" data-vertical="critical">Critical Infrastructure</button>
@@ -170,7 +160,7 @@ import "../styles/global.css";
                 <span>02</span>
                 <div>
                   <strong>Choose an integration level</strong>
-                  <small>From manufacturing personalization to operator-wide infrastructure.</small>
+                  <small>Choose the scope of certificate management.</small>
                 </div>
               </div>
 
@@ -185,7 +175,7 @@ import "../styles/global.css";
             <div class="scenario-panel" aria-live="polite">
               <div class="scenario-copy">
                 <div class="scenario-kicker" id="scenario-kicker">INDUSTRIAL · DOMAIN INTEGRATION</div>
-                <h3 id="scenario-title">Machine, robot or production-cell identity management</h3>
+                <h3 id="scenario-title">Certificate management within a machine or production domain</h3>
 
                 <div class="scenario-detail">
                   <span>Typical environment</span>
@@ -203,12 +193,12 @@ import "../styles/global.css";
                 </div>
 
                 <div class="scenario-detail">
-                  <span>Relevant capabilities</span>
+                  <span>Relevant project capabilities</span>
                   <div class="tag-list" id="scenario-capabilities"></div>
                 </div>
 
                 <div class="scenario-outcome">
-                  <span>Outcome</span>
+                  <span>Intended outcome</span>
                   <strong id="scenario-outcome"></strong>
                 </div>
 
@@ -231,8 +221,8 @@ import "../styles/global.css";
                         </svg>
                       </span>
                       <div>
-                        <span class="optional-badge">OPTIONAL</span>
-                        <small>AUTHORITY / CENTRAL PKI</small>
+                        <span class="optional-badge" id="arch-pki-badge">OPTIONAL UPSTREAM CA</span>
+                        <small>ISSUING INFRASTRUCTURE</small>
                       </div>
                     </div>
                     <strong id="arch-operator-label">Enterprise PKI / Plant PKI</strong>
@@ -263,40 +253,41 @@ import "../styles/global.css";
               INTEGRATION LEVELS
             </div>
 
-            <h2>From device personalization to operational infrastructure.</h2>
+            <h2>Where certificate management belongs</h2>
 
             <div class="level-grid">
               <article class="level-card">
                 <span>01</span>
                 <h3>Device Personalization</h3>
-                <p>Establish cryptographic device identities during manufacturing or initial provisioning, including device certificates, IDevIDs and trust anchors. Related workflows, such as secure-boot material or symmetric-key provisioning, depend on device hardware and integration scope.</p>
-                <p class="technical-example-links"><a href="/idevid-imprinting/">IDevID imprinting for industrial devices →</a></p>
+                <svg class="level-illustration" viewBox="0 0 300 120" role="img" aria-label="Manufacturer provisioning station connected to the target device" xmlns="http://www.w3.org/2000/svg" font-family="Open Sans, sans-serif"><rect x="8" y="40" width="120" height="44" fill="white" stroke="#D9DCE1" stroke-width="1.3"/><text x="68.0" y="66.0" text-anchor="middle" font-size="13" fill="#111111" font-weight="400">Provisioning</text><path d="M128 62 H172 M166 58 L172 62 L166 66" stroke="#004AAD" stroke-width="1.6" fill="none"/><rect x="172" y="40" width="120" height="44" fill="#004AAD" stroke="#004AAD" stroke-width="1.3"/><text x="232.0" y="66.0" text-anchor="middle" font-size="13" fill="white" font-weight="600">Device</text><text x="150" y="29" text-anchor="middle" font-size="12" fill="#004AAD" font-weight="400">IDevID / trust</text><text x="68" y="101" text-anchor="middle" font-size="11" fill="#111111" font-weight="400">Manufacturing</text><text x="232" y="101" text-anchor="middle" font-size="11" fill="#111111" font-weight="400">Identity installed</text></svg>
+                <p>Provision device certificates, IDevIDs and trust anchors during manufacturing or initial setup. Secure-boot material and symmetric-key provisioning require separate assessment of the hardware and integration scope.</p>
+                <p class="technical-example-links"><a href="/idevid-imprinting/">IDevID imprinting guide&nbsp;→</a></p>
               </article>
               <article class="level-card">
                 <span>02</span>
                 <h3>OEM / White Label</h3>
+                <svg class="level-illustration" viewBox="0 0 300 120" role="img" aria-label="Trustpoint and local endpoints within an OEM product boundary" xmlns="http://www.w3.org/2000/svg" font-family="Open Sans, sans-serif"><rect x="8" y="8" width="284" height="104" fill="#F7F7F7" stroke="#D9DCE1" stroke-width="1.3"/><text x="150" y="25" text-anchor="middle" font-size="12" fill="#004AAD" font-weight="600">OEM product</text><rect x="20" y="40" width="120" height="50" fill="#004AAD" stroke="#004AAD" stroke-width="1.3"/><text x="80.0" y="69.0" text-anchor="middle" font-size="13" fill="white" font-weight="600">Trustpoint</text><path d="M140 65 H160" stroke="#004AAD" stroke-width="1.6" fill="none"/><rect x="160" y="40" width="120" height="50" fill="white" stroke="#D9DCE1" stroke-width="1.3"/><text x="220.0" y="69.0" text-anchor="middle" font-size="13" fill="#111111" font-weight="400">Product endpoints</text></svg>
                 <p>
-                  Trustpoint can be integrated into a vendor's product, appliance or platform as an open-source machine-identity component. Trustpoint Labs offers OEM and white-label engineering and integration services; purchasing a proprietary Trustpoint licence is not required.
+                  Integrate Trustpoint into an OEM product or appliance. Trustpoint Labs provides integration and white-label engineering without requiring a proprietary Trustpoint licence.
                 </p>
-                <p class="technical-example-links"><a href="/embedded-pki/">Embedded PKI for industrial products →</a></p>
+                <p class="technical-example-links"><a href="/embedded-pki/">Embedded PKI guide&nbsp;→</a></p>
               </article>
 
               <article class="level-card">
                 <span>03</span>
                 <h3>Domain Integration</h3>
+                <svg class="level-illustration" viewBox="0 0 300 120" role="img" aria-label="Trustpoint within an operational domain, alongside two other domains" xmlns="http://www.w3.org/2000/svg" font-family="Open Sans, sans-serif"><rect x="8" y="8" width="284" height="104" fill="#F7F7F7" stroke="#D9DCE1" stroke-width="1.3"/><text x="150" y="25" text-anchor="middle" font-size="12" fill="#004AAD" font-weight="600">Operator environment</text><rect x="18" y="33" width="166" height="68" fill="white" stroke="#004AAD" stroke-width="1.3"/><text x="101" y="48" text-anchor="middle" font-size="11" fill="#004AAD" font-weight="400">Machine / domain</text><rect x="27" y="58" width="148" height="30" fill="#004AAD" stroke="#004AAD" stroke-width="1.3"/><text x="101.0" y="77.0" text-anchor="middle" font-size="13" fill="white" font-weight="600">Trustpoint</text><rect x="194" y="33" width="88" height="31" fill="white" stroke="#D9DCE1" stroke-width="1.3"/><text x="238" y="53" text-anchor="middle" font-size="10" fill="#111111" font-weight="400">Other domain</text><rect x="194" y="70" width="88" height="31" fill="white" stroke="#D9DCE1" stroke-width="1.3"/><text x="238" y="90" text-anchor="middle" font-size="10" fill="#111111" font-weight="400">Other domain</text></svg>
                 <p>
-                  Trustpoint is deployed inside a defined operational domain such
-                  as a machine, robot, production cell, building, substation or
-                  vehicle. That domain remains part of the customer's larger
-                  operator environment.
+                  Deploy Trustpoint within an operational domain, such as a machine, robot, production cell, building, substation or vehicle, to manage reachable endpoints. The exact domain and interfaces depend on the deployment.
                 </p>
               </article>
 
               <article class="level-card">
                 <span>04</span>
                 <h3>Operator Integration</h3>
+                <svg class="level-illustration" viewBox="0 0 300 120" role="img" aria-label="Operator Trustpoint connected to multiple operational domains" xmlns="http://www.w3.org/2000/svg" font-family="Open Sans, sans-serif"><rect x="82" y="8" width="136" height="35" fill="#004AAD" stroke="#004AAD" stroke-width="1.3"/><text x="150.0" y="29.5" text-anchor="middle" font-size="13" fill="white" font-weight="600">Trustpoint</text><path d="M150 43 V60 H51 V76 M150 60 V76 M150 60 H249 V76" stroke="#004AAD" stroke-width="1.6" fill="none"/><rect x="8" y="76" width="86" height="33" fill="white" stroke="#D9DCE1" stroke-width="1.3"/><text x="51.0" y="96.5" text-anchor="middle" font-size="13" fill="#111111" font-weight="400">Domain A</text><rect x="107" y="76" width="86" height="33" fill="white" stroke="#D9DCE1" stroke-width="1.3"/><text x="150.0" y="96.5" text-anchor="middle" font-size="13" fill="#111111" font-weight="400">Domain B</text><rect x="206" y="76" width="86" height="33" fill="white" stroke="#D9DCE1" stroke-width="1.3"/><text x="249.0" y="96.5" text-anchor="middle" font-size="13" fill="#111111" font-weight="400">Domain C</text></svg>
                 <p>
-                  Trustpoint is deployed at operator level to manage machine identities and certificate lifecycles across multiple operational domains. It can integrate with an upstream PKI where required, while supporting OT-specific deployment and connectivity constraints.
+                  Manage certificates across multiple operational domains from an operator-level Trustpoint instance. Integrate an upstream CA where needed and define network access and responsibilities.
                 </p>
               </article>
             </div>
@@ -308,15 +299,14 @@ import "../styles/global.css";
               VERTICALS
             </div>
 
-            <h2>Different environments. The same identity challenge.</h2>
+            <h2>Industries and operating environments</h2>
 
             <div class="vertical-grid">
               <article class="vertical-card">
                 <span>INDUSTRIAL</span>
                 <h3>Industrial Automation</h3>
                 <p>
-                  Machines, robots, production cells and plants with heterogeneous
-                  OT assets and lifecycle-managed machine identities.
+                  Machines, robots, production cells and plants with devices from different vendors.
                 </p>
               </article>
 
@@ -324,8 +314,7 @@ import "../styles/global.css";
                 <span>BUILDINGS</span>
                 <h3>Building Automation</h3>
                 <p>
-                  Controllers, gateways, HVAC, access and building systems requiring
-                  consistent trust across long-lived and distributed assets.
+                  Controllers, gateways, HVAC and access systems with long service lives and distributed trust requirements.
                 </p>
               </article>
 
@@ -333,8 +322,7 @@ import "../styles/global.css";
                 <span>CRITICAL INFRASTRUCTURE</span>
                 <h3>Critical Infrastructure</h3>
                 <p>
-                  Distributed, segmented and security-sensitive environments where
-                  identity lifecycle, resilience and controlled trust are essential.
+                  Distributed operational sites with segmented networks and strict availability and trust requirements.
                 </p>
               </article>
 
@@ -342,8 +330,7 @@ import "../styles/global.css";
                 <span>DEFENCE</span>
                 <h3>Defence</h3>
                 <p>
-                  Controlled and often disconnected operational environments with
-                  high requirements for trust, sovereignty and lifecycle management.
+                  Controlled, sometimes disconnected environments requiring local control of credentials and trust.
                 </p>
               </article>
             </div>
@@ -355,18 +342,19 @@ import "../styles/global.css";
               COMMON CAPABILITIES
             </div>
 
-            <h2>Technical building blocks across the use cases.</h2>
+            <h2>PKI and integration capabilities</h2>
+            <p>These are potential project building blocks, not a guarantee of support for every device or release. Check the target Trustpoint version, endpoint interfaces and agreed engineering scope.</p>
 
             <ul class="capability-list">
               <li>Machine and device identity lifecycle</li>
               <li>Certificate issuance, renewal and revocation</li>
               <li>EST / CMP enrollment</li>
               <li>REST API integration</li>
-              <li>OPC UA / GDS</li>
+              <li>OPC UA GDS Push</li>
               <li>External PKI / RA integration</li>
               <li>Brownfield onboarding</li>
-              <li>Web-UI Automation</li>
-              <li>Local, offline and air-gapped deployment (local issuance and renewal require a reachable issuing CA)</li>
+              <li>Web UI automation (device-specific engineering; release-dependent)</li>
+              <li>On-premises and isolated deployment (issuance and renewal require a reachable CA)</li>
               <li>PKCS#11 / HSM integration where applicable</li>
               <li>Audit logging and lifecycle traceability</li>
             </ul>
@@ -374,8 +362,8 @@ import "../styles/global.css";
 
           <section class="use-cases-section" aria-labelledby="oss-services-heading">
             <div class="section-label compact-label"><span class="square"></span>OPEN SOURCE & SERVICES</div>
-            <h2 id="oss-services-heading">Open-source technology. Practical integration.</h2>
-            <p>Trustpoint is an open-source platform for machine identity and certificate lifecycle management. Trustpoint Labs provides engineering, integration, OEM and white-label development, and support services to adapt Trustpoint to products and operational environments.</p>
+            <h2 id="oss-services-heading">Trustpoint and Trustpoint Labs</h2>
+            <p>Trustpoint is the open-source machine identity and certificate management platform. Trustpoint Labs provides engineering, integration, OEM and white-label development, and separately agreed support.</p>
           </section>
 
           <section id="start-project" class="use-cases-section use-cases-cta">
@@ -384,12 +372,10 @@ import "../styles/global.css";
               START A PROJECT
             </div>
 
-            <h2>Discuss your industrial PKI challenge</h2>
+            <h2>Discuss your PKI project</h2>
 
             <p>
-              Tell us about your devices, current PKI, certificate lifecycle challenges
-              and integration requirements. Trustpoint Labs provides vendor-independent
-              engineering and consulting, with Trustpoint as an open-source option where appropriate.
+              Tell us which devices and applications need certificates, how they are managed today and which PKI you use. Trustpoint Labs can assess the interfaces, deployment constraints and integration effort.
             </p>
 
             <a class="button button-primary" href="/#contact">
@@ -405,59 +391,59 @@ import "../styles/global.css";
 
     <script is:inline>
       const verticalDescriptions = {
-        industrial: 'Machines, robots, production cells and plants with heterogeneous OT assets and lifecycle-managed machine identities.',
-        building: 'Controllers, gateways, HVAC, access and building systems requiring consistent trust across long-lived and distributed assets.',
-        critical: 'Distributed, segmented and security-sensitive environments where identity lifecycle, resilience and controlled trust are essential.',
-        defence: 'Controlled and often disconnected operational environments with high requirements for trust, sovereignty and lifecycle management.'
+        industrial: 'Machines, robots, production cells and plants with devices from different vendors.',
+        building: 'Controllers, gateways, HVAC and access systems with long service lives and distributed trust requirements.',
+        critical: 'Distributed operational sites with segmented networks and strict availability and trust requirements.',
+        defence: 'Controlled, sometimes disconnected environments requiring local control of credentials and trust.'
       };
 
       const scenarios = {
         industrial: {
           oem: {
             kicker: 'INDUSTRIAL · OEM / WHITE LABEL',
-            title: 'Embed machine identity into an industrial product',
-            environment: 'A machine builder, automation supplier or industrial device manufacturer wants certificate lifecycle capabilities to become part of its own product or appliance.',
-            role: 'Trustpoint is embedded or white-labeled as the machine-identity component behind the vendor experience and can provide onboarding, certificate lifecycle and local trust services.',
+            title: "PKI inside an industrial product",
+            environment: "An industrial OEM or machine builder wants to include certificate management in a product or appliance.",
+            role: "Integrate Trustpoint on a suitable product host and connect the OEM software and supported device interfaces.",
             assets: ['Machine controller', 'Industrial gateway', 'IPC', 'Edge appliance', 'Automation component'],
             capabilities: ['OEM integration', 'REST API', 'EST / CMP', 'Local CA / RA', 'Custom workflows'],
-            outcome: 'Machine-identity management becomes a native capability of the industrial product instead of a separate customer integration project.',
+            outcome: "Certificate management can be delivered with the product instead of requiring a separate integration for each customer.",
             operatorLabel: 'Customer / Enterprise PKI',
             trustpointLabel: 'Embedded / White-label Trustpoint',
             domainLabel: 'Machine / Product Platform',
             assetsLabel: 'Controller · Gateway · IPC · Device',
-            architectureNote: 'Trustpoint is embedded inside the vendor product or appliance and can optionally connect upstream to customer PKI infrastructure.',
+            architectureNote: "Trustpoint runs inside the product on a suitable host. A compatible customer CA is required in RA mode; local CA mode does not require an upstream issuer.",
             focus: 'domain',
             cta: 'Discuss an OEM integration'
           },
           domain: {
             kicker: 'INDUSTRIAL · DOMAIN INTEGRATION',
-            title: 'Machine, robot or production-cell identity management',
-            environment: 'A machine, robot, production cell or industrial edge domain contains heterogeneous devices that need consistent identities and certificate lifecycle management.',
-            role: 'Trustpoint operates close to the machine or production domain, manages certificate lifecycle locally and connects to an upstream PKI where required.',
+            title: "Certificate management within a machine or production domain",
+            environment: "A machine, robot, production cell or edge domain contains devices with different certificate interfaces.",
+            role: "Deploy Trustpoint close to the devices, using supported local enrollment and certificate workflows and an upstream CA if required.",
             assets: ['PLC', 'Robot controller', 'Industrial PC', 'Gateway', 'OPC UA server'],
-            capabilities: ['EST', 'CMP', 'OPC UA GDS', 'REST', 'Brownfield onboarding'],
-            outcome: 'Consistent certificate management across heterogeneous automation components without forcing every device to integrate directly with enterprise PKI.',
+            capabilities: ['EST', 'CMP', 'OPC UA GDS Push', 'REST', 'Brownfield onboarding'],
+            outcome: "Compatible components can use common certificate workflows without each device integrating directly with enterprise PKI.",
             operatorLabel: 'Enterprise PKI / Plant PKI',
             trustpointLabel: 'Domain Trustpoint',
             domainLabel: 'Machine / Robot / Production Cell',
             assetsLabel: 'PLC · Robot · IPC · Gateway · OPC UA',
-            architectureNote: 'Trustpoint operates close to the machine or production domain and can connect to an upstream PKI where required.',
+            architectureNote: "Network access, supported endpoint interfaces and the scope of integration must be validated.",
             focus: 'trustpoint',
             cta: 'Discuss a domain integration'
           },
           operator: {
             kicker: 'INDUSTRIAL · OPERATOR INTEGRATION',
-            title: 'Plant-wide machine identity infrastructure',
-            environment: 'An industrial operator needs a consistent certificate and trust model across multiple production areas, machines and segmented OT networks.',
-            role: 'Trustpoint manages machine identities and certificate lifecycles across multiple operational domains and can integrate with central PKI and governance processes.',
+            title: "Plant-wide certificate management",
+            environment: "A plant operator needs common certificate and trust policies across machines, production areas and segmented OT networks.",
+            role: "Deploy Trustpoint at plant level to manage reachable endpoints across operational domains and connect to a compatible central CA where needed.",
             assets: ['Production lines', 'Machines', 'OT edge systems', 'Gateways', 'Industrial applications'],
             capabilities: ['External PKI / RA', 'Multi-domain lifecycle', 'REST', 'Audit logging', 'Offline operation'],
-            outcome: 'Operators gain consistent machine-identity lifecycle management across production environments while keeping PKI integration close to OT.',
+            outcome: "The operator can standardize certificate workflows across the in-scope production assets.",
             operatorLabel: 'Enterprise PKI / Central Security',
             trustpointLabel: 'Operator Layer',
             domainLabel: 'Factories / Production Domains',
             assetsLabel: 'Machines · Cells · Gateways · OT Apps',
-            architectureNote: 'Trustpoint bridges centralized PKI and governance with multiple operational production domains.',
+            architectureNote: "The operator-level instance manages reachable endpoints in multiple domains. Central issuance is optional.",
             focus: 'operator',
             cta: 'Discuss an operator deployment'
           }
@@ -465,49 +451,49 @@ import "../styles/global.css";
         building: {
           oem: {
             kicker: 'BUILDING AUTOMATION · OEM / WHITE LABEL',
-            title: 'Embed identity management into building controllers and gateways',
-            environment: 'A building-automation vendor wants secure identity and certificate lifecycle capabilities built into controllers, gateways or management appliances.',
-            role: 'Trustpoint is embedded as the identity component behind the vendor product and can automate certificate provisioning and renewal for connected building devices.',
+            title: "Embedded PKI for building automation products",
+            environment: "A building automation vendor wants certificate management in a controller, gateway or management appliance.",
+            role: "Integrate Trustpoint on a suitable product host and automate enrollment and renewal for compatible devices.",
             assets: ['Building gateway', 'Automation controller', 'Edge appliance', 'Access controller', 'Management platform'],
             capabilities: ['OEM integration', 'REST API', 'EST / CMP', 'Local deployment', 'Custom workflows'],
-            outcome: 'Certificate lifecycle becomes part of the building product rather than an external operational burden for customers.',
+            outcome: "Certificate management can be part of the delivered product and its administration workflows.",
             operatorLabel: 'Building Operator PKI',
             trustpointLabel: 'Embedded / White-label Trustpoint',
             domainLabel: 'Controller / Gateway / BMS Product',
             assetsLabel: 'HVAC · Access · Sensors · Controllers',
-            architectureNote: 'Trustpoint is packaged inside the building-automation product and can connect to an operator PKI when deployed.',
+            architectureNote: "Trustpoint runs inside the product on a suitable host and may connect to an operator CA in RA mode.",
             focus: 'domain',
             cta: 'Discuss an OEM integration'
           },
           domain: {
             kicker: 'BUILDING AUTOMATION · DOMAIN INTEGRATION',
-            title: 'Identity management for a building or technical domain',
-            environment: 'A building contains HVAC, access-control, gateway and automation systems that need consistent trust within a long-lived operational domain.',
-            role: 'Trustpoint manages certificate lifecycle for the building domain and provides a local trust layer close to controllers, gateways and management systems.',
+            title: "Certificate management within a building",
+            environment: "HVAC, access-control and building management systems need certificate and trust policies within a technical domain.",
+            role: "Deploy Trustpoint within the building domain to manage reachable controllers, gateways and applications.",
             assets: ['HVAC controller', 'Building gateway', 'Access system', 'BMS server', 'Edge controller'],
             capabilities: ['Certificate lifecycle', 'EST / CMP', 'REST', 'Local CA / RA', 'Offline operation'],
-            outcome: 'Long-lived building systems can use consistent identities without depending on manual certificate handling across each subsystem.',
+            outcome: "Compatible subsystems can use repeatable enrollment and renewal workflows.",
             operatorLabel: 'Campus / Enterprise PKI',
             trustpointLabel: 'Building-domain Trustpoint',
             domainLabel: 'Building / Floor / Technical Domain',
             assetsLabel: 'HVAC · Access · Gateways · BMS',
-            architectureNote: 'Trustpoint provides a local identity layer inside the building domain and can integrate with an upstream PKI when connectivity and configuration permit.',
+            architectureNote: "A local Trustpoint instance can use an upstream CA when the required connectivity and interface are available.",
             focus: 'trustpoint',
             cta: 'Discuss a domain integration'
           },
           operator: {
             kicker: 'BUILDING AUTOMATION · OPERATOR INTEGRATION',
-            title: 'Certificate lifecycle across a building portfolio',
-            environment: 'A campus or facility operator manages multiple buildings and needs common identity and certificate policies across distributed automation domains.',
-            role: 'Trustpoint manages certificate lifecycles across building domains and can integrate with centralized PKI and operational governance.',
+            title: "Certificate management across buildings",
+            environment: "A campus or facility operator needs common certificate policies across several buildings.",
+            role: "Manage reachable endpoints across building domains and integrate a compatible central PKI where required.",
             assets: ['Buildings', 'BMS platforms', 'Gateways', 'Controllers', 'Facility applications'],
             capabilities: ['External PKI / RA', 'Multi-domain lifecycle', 'REST', 'Audit logging', 'Segmented deployment'],
-            outcome: 'The operator gains a consistent trust model across multiple buildings without centralizing every operational interaction.',
+            outcome: "The operator can apply common certificate policies without centralizing all operational traffic.",
             operatorLabel: 'Enterprise / Facility PKI',
             trustpointLabel: 'Operator Layer',
             domainLabel: 'Buildings / Building Domains',
             assetsLabel: 'BMS · HVAC · Access · Gateways',
-            architectureNote: 'Trustpoint links multiple building domains with centralized operator PKI and governance.',
+            architectureNote: "An operator-level instance serves reachable building endpoints. The diagram does not imply a connection between operational systems.",
             focus: 'operator',
             cta: 'Discuss an operator deployment'
           }
@@ -515,49 +501,49 @@ import "../styles/global.css";
         critical: {
           oem: {
             kicker: 'CRITICAL INFRASTRUCTURE · OEM / WHITE LABEL',
-            title: 'Embed trusted identities into field and edge products',
-            environment: 'A supplier of field devices, gateways or operational edge platforms wants device identity and lifecycle services built into its product.',
-            role: 'Trustpoint provides an embedded identity layer for secure provisioning, certificate lifecycle and controlled trust inside the vendor solution.',
+            title: "Embedded PKI for field and edge products",
+            environment: "A supplier of field devices, gateways or edge platforms needs certificate management within its product.",
+            role: "Integrate Trustpoint on a suitable host for device provisioning, certificate lifecycle management and local trust workflows.",
             assets: ['Field gateway', 'Protection device', 'Remote terminal', 'Edge appliance', 'Operational controller'],
             capabilities: ['OEM integration', 'Device onboarding', 'EST / CMP', 'PKCS#11 / HSM', 'Offline operation'],
-            outcome: 'Identity lifecycle can be delivered as part of the infrastructure product while preserving local operation and customer sovereignty.',
+            outcome: "The product can include certificate management and retain local control over deployment.",
             operatorLabel: 'Utility / Operator PKI',
             trustpointLabel: 'Embedded / White-label Trustpoint',
             domainLabel: 'Field / Edge Product',
             assetsLabel: 'RTU · Gateway · Controller · Field Device',
-            architectureNote: 'Trustpoint is embedded in the field or edge product and can operate in segmented environments with optional upstream PKI connectivity.',
+            architectureNote: "An embedded instance can run in a segmented environment. Upstream issuance requires connectivity to a compatible CA.",
             focus: 'domain',
             cta: 'Discuss an OEM integration'
           },
           domain: {
             kicker: 'CRITICAL INFRASTRUCTURE · DOMAIN INTEGRATION',
-            title: 'Local identity lifecycle for a site, station or process domain',
-            environment: 'A substation, utility site or process unit contains distributed operational assets that must remain manageable under segmentation and limited connectivity.',
-            role: 'Trustpoint provides local identity lifecycle and trust services inside the operational domain while preserving an optional connection to central PKI.',
+            title: "Certificate management within a site or station",
+            environment: "A utility site, substation or process unit has distributed assets and restricted network connectivity.",
+            role: "Deploy Trustpoint within the operational domain, with local issuance or a reachable upstream CA.",
             assets: ['Substation gateway', 'RTU', 'Protection relay', 'Industrial controller', 'Edge system'],
             capabilities: ['Local CA / RA', 'EST / CMP', 'Offline operation', 'Audit logging', 'External PKI integration'],
-            outcome: 'Local certificate lifecycle operations can continue in isolated environments when an issuing CA is reachable inside the domain.',
+            outcome: "Local issuance and renewal can continue in isolation when the issuing CA remains reachable.",
             operatorLabel: 'Utility / Enterprise PKI',
             trustpointLabel: 'Site / Station Trustpoint',
             domainLabel: 'Substation / Site / Process Unit',
             assetsLabel: 'RTU · Relay · Controller · Gateway',
-            architectureNote: 'Trustpoint stays close to the operational site so identity lifecycle can continue under segmentation or restricted connectivity.',
+            architectureNote: "The instance is located within the operational site. Issuance during isolation requires a reachable CA.",
             focus: 'trustpoint',
             cta: 'Discuss a domain integration'
           },
           operator: {
             kicker: 'CRITICAL INFRASTRUCTURE · OPERATOR INTEGRATION',
-            title: 'Identity governance across distributed operational sites',
-            environment: 'An operator manages geographically distributed sites and needs consistent machine-identity policies without requiring every field asset to connect centrally.',
-            role: 'Trustpoint manages machine identities across operational sites and can integrate with centralized PKI, policy and audit requirements.',
+            title: "Certificate management across distributed sites",
+            environment: "An operator needs consistent certificate policies across sites without requiring each field asset to connect to enterprise PKI.",
+            role: "Manage reachable endpoints across sites and integrate central PKI, policy and audit processes as required.",
             assets: ['Substations', 'Utility sites', 'Edge clusters', 'Field networks', 'Operational applications'],
             capabilities: ['Multi-site lifecycle', 'External PKI / RA', 'Audit logging', 'Segmented deployment', 'Local operation'],
-            outcome: 'Central trust policy and local operational resilience can coexist across distributed critical infrastructure.',
+            outcome: "The operator can apply common certificate policies while defining local operating constraints for each site.",
             operatorLabel: 'Central PKI / Security Operations',
             trustpointLabel: 'Operator Layer',
             domainLabel: 'Distributed Sites / Stations',
             assetsLabel: 'Field Networks · RTUs · Gateways · Apps',
-            architectureNote: 'Trustpoint connects distributed operational domains to centralized identity governance without removing local autonomy.',
+            architectureNote: "The diagram shows reachable sites managed by an operator-level instance, not guaranteed connectivity during isolation.",
             focus: 'operator',
             cta: 'Discuss an operator deployment'
           }
@@ -565,49 +551,49 @@ import "../styles/global.css";
         defence: {
           oem: {
             kicker: 'DEFENCE · OEM / WHITE LABEL',
-            title: 'Embed sovereign identity services into a platform or product',
-            environment: 'A defence supplier wants local machine-identity and certificate lifecycle capabilities integrated directly into a platform, subsystem or appliance.',
-            role: 'Trustpoint is embedded as a locally controlled identity component that can operate independently of permanent external connectivity.',
+            title: "Embedded PKI for locally controlled platforms",
+            environment: "A defence supplier wants to include certificate management in a platform, subsystem or appliance.",
+            role: "Integrate Trustpoint on a suitable host within the product. Select local issuance or a compatible upstream CA according to connectivity and trust requirements.",
             assets: ['Vehicle subsystem', 'Mission appliance', 'Edge platform', 'Gateway', 'Embedded controller'],
             capabilities: ['OEM integration', 'Offline operation', 'Local CA / RA', 'PKCS#11 / HSM', 'Custom workflows'],
-            outcome: 'Identity services become an integral, locally controlled capability of the platform rather than an external dependency.',
+            outcome: "Certificate management can be part of the platform rather than requiring permanent external connectivity.",
             operatorLabel: 'Authority / Central PKI',
             trustpointLabel: 'Embedded / White-label Trustpoint',
             domainLabel: 'Platform / Product / Subsystem',
             assetsLabel: 'Controllers · Gateways · Edge Nodes · Apps',
-            architectureNote: 'Trustpoint is embedded inside the platform and can continue to operate in disconnected or restricted environments.',
+            architectureNote: "Trustpoint can run locally without permanent internet access. Issuance and renewal require a reachable CA.",
             focus: 'domain',
             cta: 'Discuss an OEM integration'
           },
           domain: {
             kicker: 'DEFENCE · DOMAIN INTEGRATION',
-            title: 'Identity lifecycle inside a vehicle, platform or mission domain',
-            environment: 'A vehicle, platform or mission system contains multiple digital assets that require controlled trust while operating with restricted connectivity.',
-            role: 'Trustpoint provides a local trust and certificate lifecycle layer inside the operational domain and can integrate with an upstream authority when connectivity is available.',
+            title: "Certificate management within an operational platform",
+            environment: "A vehicle, platform or operational domain contains assets that need controlled trust under restricted connectivity.",
+            role: "Deploy Trustpoint within the operational domain and integrate an upstream authority if the connection and CA interface permit.",
             assets: ['Vehicle controller', 'Mission computer', 'Gateway', 'Sensor platform', 'Edge node'],
             capabilities: ['Local CA / RA', 'Offline operation', 'Certificate lifecycle', 'PKCS#11 / HSM', 'Audit logging'],
-            outcome: 'The operational domain can retain local certificate lifecycle control during disconnected operation when an issuing CA is locally reachable.',
+            outcome: "Local issuance and renewal can continue during disconnection if a suitable issuing CA remains reachable.",
             operatorLabel: 'Authority / Central PKI',
             trustpointLabel: 'Platform-domain Trustpoint',
             domainLabel: 'Vehicle / Platform / Mission System',
             assetsLabel: 'Controllers · Sensors · Gateways · Edge Nodes',
-            architectureNote: 'Trustpoint stays inside the operational platform and can exchange trust with higher-level infrastructure when available.',
+            architectureNote: "The instance stays within the operational platform. Connectivity to a central CA is optional in local CA mode.",
             focus: 'trustpoint',
             cta: 'Discuss a domain integration'
           },
           operator: {
             kicker: 'DEFENCE · OPERATOR INTEGRATION',
-            title: 'Controlled identity infrastructure across operational domains',
-            environment: 'An operator needs consistent trust and certificate lifecycle across multiple controlled, segmented or disconnected operational domains.',
-            role: 'Trustpoint manages machine identities across distributed platforms and can integrate with centralized authority while supporting local operational constraints.',
+            title: "Certificate management across operational domains",
+            environment: "An operator needs common certificate and trust policies across segmented or disconnected domains.",
+            role: "Manage reachable endpoints across domains and integrate a compatible central CA where required.",
             assets: ['Platforms', 'Vehicles', 'Mission systems', 'Operational sites', 'Edge environments'],
             capabilities: ['Multi-domain lifecycle', 'External PKI / RA', 'Offline operation', 'Audit logging', 'Sovereign deployment'],
-            outcome: 'Central identity governance can extend to segmented operational domains; local issuance and renewal during disconnection require a locally reachable issuing CA.',
+            outcome: "The operator can apply common certificate policies; issuance and renewal during disconnection require a locally reachable CA.",
             operatorLabel: 'Central Authority / PKI',
             trustpointLabel: 'Operator Layer',
             domainLabel: 'Platforms / Operational Domains',
             assetsLabel: 'Vehicles · Mission Systems · Edge · Sites',
-            architectureNote: 'Trustpoint links central authority with multiple operational domains while preserving local control and disconnected operation.',
+            architectureNote: "An operator-level instance manages reachable domains. Disconnected domains require a separately defined local issuance model.",
             focus: 'operator',
             cta: 'Discuss an operator deployment'
           }
@@ -673,15 +659,15 @@ import "../styles/global.css";
       const personalizationItems = ['Device Certificates', 'IDevIDs', 'Trust Anchors', 'Trust Stores'];
       const personalizationScenario = {
         kicker: 'DEVICE PERSONALIZATION',
-        title: 'Establish trusted device identities during manufacturing',
-        environment: 'A device or product receives its cryptographic identity and initial trust configuration before entering its operational environment.',
-        role: 'Trustpoint supports device-identity and certificate provisioning workflows. Private keys should preferably be generated and retained within the device or suitable security hardware. Additional security-material provisioning depends on the integration.',
+        title: 'Device identity provisioning during manufacturing',
+        environment: 'A device receives its initial cryptographic identity and trust configuration before shipment or operational use.',
+        role: 'Trustpoint can provide certificate issuance or enrollment as part of a customer-specific provisioning workflow. Manufacturing authorization, station interfaces and device-side key handling require integration. Prefer on-device key generation and retention where feasible.',
         assets: personalizationItems,
         capabilities: ['Device identity provisioning', 'IDevID / certificate provisioning', 'Trust anchor distribution', 'PKI integration'],
         outcome: 'Devices enter operation with defined cryptographic identities and an established trust configuration.',
         operatorLabel: 'Manufacturer / External CA',
         trustpointLabel: 'Personalization Station',
-        architectureNote: 'Private keys should preferably be generated and retained within the device or suitable security hardware.',
+        architectureNote: 'A manufacturer-authorized provisioning station uses a suitable issuing CA. The device key should preferably remain on the device or in suitable security hardware.',
         cta: 'Discuss device personalization'
       };
 
@@ -745,7 +731,10 @@ import "../styles/global.css";
           body.innerHTML = `
             <div class="customer-environment is-personalization">
               <div class="environment-header"><div><span>MANUFACTURING / PROVISIONING</span><strong>Device Personalization</strong></div></div>
-              ${trustpointCard('Personalization Station', logoUrl)}
+              <div class="provisioning-station">
+                 <div class="nested-zone-header"><span>CUSTOMER-SPECIFIC INTEGRATION</span><strong>Provisioning station</strong></div>
+                 ${trustpointCard('Trustpoint PKI component (where suitable)', logoUrl)}
+               </div>
               <div class="domain-connector" aria-hidden="true"><span></span></div>
               <div class="operational-domain-zone">
                 <div class="nested-zone-header"><span>TARGET DEVICE</span><strong>Device / Product</strong></div>
@@ -768,7 +757,8 @@ import "../styles/global.css";
               <div class="oem-product-zone">
                 <div class="nested-zone-header"><span>OEM PRODUCT / APPLIANCE</span><strong>${scenario.domainLabel}</strong></div>
                 ${trustpointCard(scenario.trustpointLabel, logoUrl, 'is-embedded')}
-                <div class="asset-section">
+                 <div class="domain-connector" aria-hidden="true"><span></span></div>
+                 <div class="asset-section">
                   <div class="asset-heading-row"><span class="asset-heading">PRODUCT COMPONENTS / ASSETS</span><span class="asset-count">${scenario.assets.length} ASSETS</span></div>
                   <div class="asset-grid">${scenario.assets.map((asset) => assetTile(asset)).join('')}</div>
                 </div>
@@ -829,7 +819,7 @@ import "../styles/global.css";
 
       const updateScenario = () => {
         const scenario = selectedLevel === 'personalization' ? personalizationScenario : scenarios[selectedVertical][selectedLevel];
-        document.getElementById('vertical-description').textContent = selectedLevel === 'personalization' ? 'A shared manufacturing and provisioning use case applicable across all verticals.' : verticalDescriptions[selectedVertical];
+        document.getElementById('vertical-description').textContent = selectedLevel === 'personalization' ? 'Manufacturing and initial provisioning apply across all four industries.' : verticalDescriptions[selectedVertical];
         document.getElementById('scenario-kicker').textContent = scenario.kicker;
         document.getElementById('scenario-title').textContent = scenario.title;
         document.getElementById('scenario-environment').textContent = scenario.environment;
@@ -847,6 +837,8 @@ import "../styles/global.css";
           guideLink.textContent = guide.label;
         }
         document.getElementById('arch-operator-label').textContent = scenario.operatorLabel;
+        document.getElementById('arch-pki-badge').textContent = selectedLevel === 'personalization' ? 'ISSUING CA REQUIRED' : 'OPTIONAL UPSTREAM CA';
+        document.getElementById('arch-operator').classList.toggle('is-required', selectedLevel === 'personalization');
         const offlineNote = scenario.capabilities.some((capability) => /offline|local operation/i.test(capability))
           ? ' Offline operation: Local certificate issuance and renewal require an issuing CA reachable within the isolated environment. Deployments relying on an unreachable external issuing CA cannot complete issuance or renewal.'
           : '';
@@ -1941,6 +1933,70 @@ import "../styles/global.css";
       @media (max-width: 760px) {
         .technical-examples-grid { grid-template-columns: minmax(0, 1fr); }
         .technical-example-card { padding: 20px; }
+      }
+
+      /* Deployment diagrams: use the same restrained visual language as the solution pages. */
+      .level-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .use-cases-sidebar { min-width: 0; }
+      .level-card, .vertical-card, .technical-example-card { min-width: 0; border-radius: 0; }
+      .level-illustration { display: block; width: 100%; max-width: 360px; height: auto; margin: 18px 0 8px; }
+      .architecture-panel { min-width: 0; background: #f7f7f7; }
+      .optional-pki, .customer-environment, .operational-domain-zone, .oem-product-zone,
+      .trustpoint-instance, .topology-asset, .mini-domain, .ghost-domain, .optional-pki-icon,
+      .optional-badge, .environment-status, .asset-icon { border-radius: 0; box-shadow: none; }
+      .customer-environment, .oem-product-zone, .operational-domain-zone, .mini-domain { background: #fff; }
+      .customer-environment::before { display: none; }
+      .topology-asset:hover { transform: none; box-shadow: none; }
+      .trustpoint-instance { border-width: 1px; border-top-width: 3px; }
+      .optional-pki { width: min(100%, 360px); background: white; }
+      .optional-connector i { display: none; }
+      .optional-pki.is-required { border-style: solid; }
+      .optional-pki.is-required + .optional-connector span { border-left-style: solid; }
+      .optional-badge { letter-spacing: .03em; font-size: 10px; }
+      .provisioning-station { border: 1px solid var(--line); background: #f7f7f7; padding: 14px; margin-top: 20px; }
+      .provisioning-station .trustpoint-instance { margin-top: 12px; }
+      .environment-header { flex-wrap: wrap; }
+      .environment-status { white-space: normal; }
+      .architecture-panel *, .level-card { overflow-wrap: anywhere; }
+      .topology-asset.is-compact.is-text-only { grid-template-columns: minmax(0, 1fr); }
+      .domain-connector { height: 24px; }
+      .domain-connector::before { height: 100%; }
+      .domain-connector span { display: none; }
+      .operator-bus { height: 24px; width: 100%; }
+      .operator-bus::before { height: 100%; }
+      .operator-bus span { display: none; }
+      .operator-domains { position: relative; gap: 12px; }
+      .operator-domains::before { content: ''; position: absolute; top: 0; left: calc(16.6667% - 4px); right: calc(16.6667% - 4px); border-top: 1.5px solid var(--trustpoint-blue); }
+      .mini-domain { position: relative; margin-top: 16px; }
+      .mini-domain::before { content: ''; position: absolute; left: 50%; top: -17px; height: 16px; border-left: 1.5px solid var(--trustpoint-blue); }
+      .asset-icon { width: 28px; height: 28px; }
+      .topology-asset { grid-template-columns: 28px minmax(0, 1fr); padding: 8px; gap: 8px; }
+      .topology-asset strong { font-size: 12px; }
+      .mini-domain-title strong, .topology-asset.is-compact.is-text-only strong { font-size: 12px; }
+      .environment-header span, .nested-zone-header span, .mini-domain-title span, .asset-heading,
+      .trustpoint-instance-copy > span, .other-domains > span { font-size: 10px; letter-spacing: .04em; }
+      .trustpoint-instance-copy small, .ghost-domain { font-size: 12px; }
+      /* The sidebar reduces the available width on typical desktop screens. */
+      .scenario-panel { grid-template-columns: minmax(0, 1fr); }
+      .architecture-panel { border-left: 0; border-top: 1px solid var(--line); }
+      @media (max-width: 1000px) {
+        .use-cases-layout, .use-cases-hero-grid { grid-template-columns: minmax(0, 1fr); }
+        .use-cases-section h2, .use-cases-hero h1 { overflow-wrap: anywhere; }
+        .operator-domains { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      }
+      @media (max-width: 760px) {
+        .level-grid { grid-template-columns: minmax(0, 1fr); }
+        .operator-domains { grid-template-columns: minmax(0, 1fr); padding-left: 18px; }
+        .operator-bus { width: 100%; }
+        .operator-bus::before { left: 0; }
+        .operator-bus::after { content: ''; position: absolute; top: 0; left: 0; width: 50%; border-top: 1.5px solid var(--trustpoint-blue); }
+        .operator-domains::before { display: none; }
+        .mini-domain::after { content: ""; position: absolute; left: -19px; top: -1px; bottom: -13px; border-left: 1.5px solid var(--trustpoint-blue); }
+        .mini-domain:last-child::after { height: 24px; bottom: auto; }
+        .mini-domain { margin-top: 0; }
+        .mini-domain::before { top: 23px; left: -19px; width: 18px; height: 0; border-left: 0; border-top: 1.5px solid var(--trustpoint-blue); }
+        .architecture-panel, .scenario-copy { padding: 16px; }
+        .customer-environment, .operational-domain-zone, .oem-product-zone, .provisioning-station { padding: 12px; }
       }
     </style>
   </body>
