@@ -1,0 +1,369 @@
+---
+import trustpointLogo from "../img/trustpoint_labs_logo.svg?url";
+import trustpointFavicon from "../img/trustpoint_favicon.png?url";
+
+import "@fontsource/open-sauce-one/400.css";
+import "@fontsource/open-sauce-one/500.css";
+import "@fontsource/open-sauce-one/600.css";
+import "@fontsource/open-sauce-one/700.css";
+import "../styles/global.css";
+
+const githubUrl = "https://github.com/Trustpoint-Project";
+const canonical = "https://trustpoint-labs.com/idevid-imprinting/";
+const title = "IDevID Imprinting & Manufacturing PKI | Trustpoint Labs";
+const description = "Trustpoint Labs designs IDevID imprinting and manufacturing PKI: secure key provisioning, production-line integration and end-of-line verification.";
+const inquiry = "mailto:contact@trustpoint-labs.com?subject=IDevID%20imprinting%20project";
+---
+
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/png" href={trustpointFavicon} />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#004aad" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content="Trustpoint Labs" />
+    <meta property="og:image" content="https://trustpoint-labs.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Trustpoint Labs – IDevID imprinting and manufacturing PKI" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content="https://trustpoint-labs.com/og-image.png" />
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Service",
+      name: "IDevID imprinting and manufacturing PKI engineering",
+      description,
+      url: canonical,
+      provider: { "@type": "Organization", name: "Trustpoint Labs GmbH", url: "https://trustpoint-labs.com/" },
+      audience: { "@type": "BusinessAudience", audienceType: "Industrial device manufacturers and OEMs" }
+    })} />
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: "https://trustpoint-labs.com/" },
+        { "@type": "ListItem", position: 2, name: "Use cases", item: "https://trustpoint-labs.com/use-cases/" },
+        { "@type": "ListItem", position: 3, name: "IDevID imprinting", item: canonical }
+      ]
+    })} />
+  </head>
+  <body>
+    <header class="shell">
+
+      <a
+        class="logo-link"
+        href="/"
+        aria-label="Trustpoint Labs"
+      >
+        <img
+          class="logo"
+          src={trustpointLogo}
+          alt="Trustpoint Labs"
+          width="205"
+          height="115"
+        />
+      </a>
+
+      <nav aria-label="Main navigation">
+
+        <a href="/#offering">
+          Offering
+        </a>
+
+        <a href="/#why-trustpoint">
+          Why Trustpoint
+        </a>
+
+        <a href="/#open-source">
+          Open Source
+        </a>
+
+        <a href="/use-cases/">
+          Use Cases
+        </a>
+
+        <a href="/#contact">
+          Contact
+        </a>
+
+        <a
+          class="github"
+          href={githubUrl}
+          target="_blank"
+          rel="noreferrer"
+        >
+          GitHub
+          <span>↗︎</span>
+        </a>
+
+      </nav>
+
+    </header>
+
+    <main>
+      <nav class="breadcrumb shell" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li><a href="/use-cases/">Use cases</a></li>
+          <li><span aria-current="page">IDevID imprinting</span></li>
+        </ol>
+      </nav>
+
+      <section class="hero">
+        <div class="hero-content shell">
+          <div class="kicker"><span class="square"></span> DEVICE MANUFACTURERS · IEEE 802.1AR · PRODUCTION PKI</div>
+          <h1>IDevID imprinting for industrial devices.<br /><span class="hero-accent">Identity built in at production.</span></h1>
+          <p class="hero-description">Equip industrial devices with a unique, manufacturer-issued Initial Device Identifier (IDevID). Trustpoint Labs helps you design and integrate secure identity provisioning into your production line, from key generation to certificate issuance and end-of-line testing.</p>
+          <div class="actions">
+            <a class="button button-primary" href="#contact">Discuss your imprinting project <span aria-hidden="true">→︎</span></a>
+            <a class="button button-secondary" href="#production">Explore the production process <span aria-hidden="true">↓︎</span></a>
+          </div>
+          <div class="hero-note">Product PKI · Manufacturing integration · Secure key provisioning · Traceability</div>
+        </div>
+      </section>
+
+      <section class="section shell" id="what-is-idevid">
+        <div class="section-label"><span class="square"></span> WHY IDEVID?</div>
+        <div class="two-col">
+          <div>
+            <h2>A serial number identifies a product. An IDevID lets it prove its identity.</h2>
+            <p class="lede">An Initial Device Identifier, defined in <a href="https://standards.ieee.org/ieee/802.1AR/6995/" target="_blank" rel="noopener noreferrer">IEEE 802.1AR</a>, is a manufacturer-provided cryptographic device identity. It binds a device-specific public key to a certificate issued under the manufacturer's authority.</p>
+            <p class="lede">A relying system can verify the certificate chain and challenge the device to prove possession of its private key. This establishes a basis for device authentication before customer-specific credentials are installed.</p>
+          </div>
+          <div>
+            <article class="feature"><span class="feature-index">01</span><div><h3>Verifiable product identity</h3><p>Associate each physical unit with a unique cryptographic credential rather than relying on a serial number alone.</p></div></article>
+            <article class="feature"><span class="feature-index">02</span><div><h3>Secure commissioning</h3><p>Provide a manufacturer-backed identity that compatible onboarding systems can authenticate using device-specific credentials.</p></div></article>
+            <article class="feature"><span class="feature-index">03</span><div><h3>Product traceability</h3><p>Link certificate issuance to the production order, device serial number and manufacturing test results.</p></div></article>
+            <article class="feature"><span class="feature-index">04</span><div><h3>Reusable product architecture</h3><p>Define a common provisioning and certificate policy across product families and production sites where their security requirements permit.</p></div></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section deployment" id="production">
+        <div class="shell">
+          <div class="section-label"><span class="square"></span> PRODUCTION-LINE INTEGRATION</div>
+          <div class="deployment-heading"><h2>Make identity provisioning part of manufacturing.</h2></div>
+          <p class="lede">The production system authorizes the unit, the device proves possession of its key, and the manufacturing PKI issues its identity. The unit is released only after the required installation and verification checks pass.</p>
+          <figure class="imprint-architecture" aria-label="Illustrative connected IDevID provisioning architecture">
+            <div class="imprint-topline">ILLUSTRATIVE CONNECTED PRODUCTION ARCHITECTURE</div>
+            <div class="imprint-lanes">
+              <div class="imprint-node"><small>MANUFACTURING SYSTEM</small><strong>MES / ERP</strong><span>Work order, product serial, unit eligibility</span></div>
+              <span class="imprint-arrow" aria-hidden="true">↔</span>
+              <div class="imprint-node imprint-emphasis"><small>PRODUCTION LINE</small><strong>Provisioning station</strong><span>Authenticate, provision, install and test</span></div>
+              <span class="imprint-arrow" aria-hidden="true">↔</span>
+              <div class="imprint-node"><small>MANUFACTURING PKI</small><strong>Registration Authority</strong><span>Authorize unit, station and certificate profile</span></div>
+              <span class="imprint-arrow" aria-hidden="true">↔</span>
+              <div class="imprint-node"><small>PROTECTED PKI</small><strong>IDevID issuing CA</strong><span>Sign approved certificates</span></div>
+            </div>
+            <div class="imprint-device-branch">
+              <span aria-hidden="true">↕</span>
+              <div class="imprint-node"><small>DEVICE UNDER PRODUCTION</small><strong>Device key &amp; certificate store</strong><span>Key generation or injection, certificate installation and proof of possession</span></div>
+            </div>
+            <figcaption>Example architecture. CA and RA ownership, station interfaces and key storage depend on the product and manufacturing environment. A manufacturer-controlled trust anchor underpins the issuing CA.</figcaption>
+          </figure>
+          <ol class="imprint-steps">
+            <li><span>01</span><h3>Authorize the unit</h3><p>Check production order, serial number, station and eligibility for issuance.</p></li>
+            <li><span>02</span><h3>Provision the key</h3><p>Generate the key on the device or securely inject it using an approved process.</p></li>
+            <li><span>03</span><h3>Issue the IDevID</h3><p>Validate the request and apply the approved certificate profile at the PKI boundary.</p></li>
+            <li><span>04</span><h3>Install &amp; verify</h3><p>Install the certificate and required chain; verify the binding to the intended unit and key.</p></li>
+            <li><span>05</span><h3>Release the device</h3><p>Record issuance and test evidence. Hold units that fail the required checks for controlled rework.</p></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section shell" id="architecture">
+        <div class="section-label"><span class="square"></span> DESIGN DECISIONS</div>
+        <h2>Choose a provisioning architecture that fits your product.</h2>
+        <p class="lede">There is no single manufacturing architecture for all industrial devices. Key protection, production throughput, connectivity and PKI ownership determine the right approach.</p>
+        <div class="imprint-options">
+          <article class="offering-card"><h3>Hardware-protected keys</h3><p>Generate keys in a TPM, secure element or suitable MCU keystore when supported. Keep private keys non-exportable where the hardware and configuration provide that assurance.</p></article>
+          <article class="offering-card"><h3>Central key generation &amp; injection</h3><p>Generate keys in a controlled environment and transfer them securely to authorized units. Address key exposure, transport, temporary copies and injection-station trust.</p></article>
+          <article class="offering-card"><h3>Software-based provisioning</h3><p>Evaluate on-device generation or central injection for products without hardware-backed key storage. Define compensating controls and the remaining risk of key extraction or cloning.</p></article>
+        </div>
+        <div class="imprint-split">
+          <article><h3>Connected or disconnected production</h3><p>Use a reachable issuing CA for direct issuance, a protected local issuing CA for approved offline production, or deferred issuance with controlled pending inventory and reconciliation before release.</p></article>
+          <article><h3>Manufacturer or external PKI</h3><p>Operate a dedicated product PKI or use an external PKI provider. Define control of the trust anchors, CA keys, certificate policy, issuance authorization and long-term status services.</p></article>
+        </div>
+      </section>
+
+      <section class="highlight" id="assurance">
+        <div class="highlight-inner shell">
+          <div class="section-label section-label-light">SECURITY &amp; PRODUCTION ASSURANCE</div>
+          <div class="highlight-grid"><h2>Control which devices receive an identity.</h2><p>A correctly verified, signed certificate request proves possession of the corresponding private key. It does not prove that the requester is an authorized production unit. Manufacturing authorization must be checked separately.</p></div>
+          <div class="usp-grid">
+            <article class="usp-item"><span>01</span><h3>Issuance authorization</h3><p>Bind each request to an approved unit, production station and product-specific policy.</p></article>
+            <article class="usp-item"><span>02</span><h3>Key protection</h3><p>Prevent unauthorized export or duplication according to the selected protection model.</p></article>
+            <article class="usp-item"><span>03</span><h3>Certificate policy</h3><p>Define identifiers, certificate profiles, algorithms, validity and trust anchors for the intended product lifetime.</p></article>
+            <article class="usp-item"><span>04</span><h3>End-of-line verification</h3><p>Check certificate chain, identity binding, installation and proof of possession before release.</p></article>
+            <article class="usp-item"><span>05</span><h3>Rework &amp; recovery</h3><p>Handle duplicate requests, interrupted issuance, scrapped units and replacement keys without uncontrolled reissuance.</p></article>
+            <article class="usp-item"><span>06</span><h3>Long-term PKI operation</h3><p>Plan CA rollover, revocation and evidence retention, including the transition to new cryptographic algorithms.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="offering section" id="services">
+        <div class="shell">
+          <div class="section-label"><span class="square"></span> TRUSTPOINT LABS SERVICES</div>
+          <div class="offering-heading"><h2>Engineering for manufacturer-issued device identities.</h2><p class="lede">Start with the product and manufacturing requirements. The scope can range from an architecture assessment to an integrated production-line implementation.</p></div>
+          <div class="offering-grid">
+            <article class="offering-card"><span class="offering-index">01</span><h3>Product PKI &amp; security architecture</h3><p>Define the trust model and the identity provisioning process before selecting the implementation.</p><ul><li>CA hierarchy and RA architecture</li><li>Certificate profiles, CP and CPS</li><li>Key generation and storage assessment</li><li>Validity, revocation and CA rollover</li><li>Crypto-agility and post-quantum planning</li></ul></article>
+            <article class="offering-card"><span class="offering-index">02</span><h3>Production-line integration</h3><p>Connect the PKI to the device and manufacturing systems using interfaces suited to the production environment.</p><ul><li>MES / ERP and work-order authorization</li><li>Provisioning station and device interfaces</li><li>Enrollment and CA integration</li><li>Connected and disconnected workflows</li><li>Custom engineering around Trustpoint</li></ul></article>
+            <article class="offering-card"><span class="offering-index">03</span><h3>Validation &amp; operational readiness</h3><p>Define how the manufacturer verifies correct provisioning and handles exceptions throughout production.</p><ul><li>Manufacturing acceptance-test specification</li><li>Negative and failure-recovery tests</li><li>Unit-level traceability and audit evidence</li><li>Rework, quarantine and reconciliation</li><li>Technical documentation and handover</li></ul></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section shell" id="trustpoint">
+        <div class="section-label"><span class="square"></span> THE ROLE OF TRUSTPOINT</div>
+        <div class="two-col">
+          <div><h2>Build on an open-source PKI platform.</h2></div>
+          <div><p class="open-source-copy">Trustpoint is an open-source industrial PKI and certificate management platform. It can provide a basis for certificate issuance, enrollment and integration with existing issuing infrastructure.</p><p class="open-source-copy">Manufacturing authorization, device-side key handling, station interfaces, MES integration and production acceptance tests must be designed for the specific product and line. Trustpoint Labs can engineer these manufacturing-specific workflows around Trustpoint or integrate suitable existing PKI components as part of the agreed project.</p><div class="actions"><a class="button button-primary" href="/engineering-integration/">Explore engineering services <span aria-hidden="true">→︎</span></a><a class="button button-secondary" href="https://github.com/Trustpoint-Project/trustpoint" target="_blank" rel="noopener noreferrer">Trustpoint on GitHub <span aria-hidden="true">↗︎</span></a></div></div>
+        </div>
+      </section>
+
+      <section class="section deployment" id="implementation">
+        <div class="shell">
+          <div class="section-label"><span class="square"></span> IMPLEMENTATION APPROACH</div>
+          <h2>Start with one device and one station.</h2>
+          <p class="lede">Validate the complete issuance and installation process before integrating it into a production line or rolling it out across manufacturing sites.</p>
+          <div class="deployment-grid">
+            <article class="deployment-card"><span>01</span><h3>Proof of implementation</h3><p>Demonstrate authorization, certificate issuance, installation and proof of possession on a representative device.</p></article>
+            <article class="deployment-card"><span>02</span><h3>Production integration</h3><p>Connect MES / ERP and station authorization. Measure cycle time and establish the release gate.</p></article>
+            <article class="deployment-card"><span>03</span><h3>Operational controls</h3><p>Validate retries, outages, failed units, rework and evidence reconciliation.</p></article>
+            <article class="deployment-card"><span>04</span><h3>Multi-site rollout</h3><p>Extend the agreed policy and architecture to additional lines, sites or contract manufacturers where required.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="faq section shell" aria-labelledby="idevid-faq">
+        <div class="section-label" id="idevid-faq"><span class="square"></span> FREQUENTLY ASKED QUESTIONS</div>
+        <div class="faq-layout">
+          <h2>Good to know.</h2>
+          <div class="faq-list">
+            <details><summary>Does every device need its own IDevID?<span aria-hidden="true">+</span></summary><p>An IDevID is a device-specific identity. Reusing the same key and certificate across units defeats individual device authentication and traceability.</p></details>
+            <details><summary>Is a TPM or secure element required?<span aria-hidden="true">+</span></summary><p>The appropriate key-protection model depends on the product, applicable requirements and threat model. Hardware-backed non-exportable keys are preferable when feasible; software-only provisioning has different assurance limits that must be assessed.</p></details>
+            <details><summary>Can we keep our existing product PKI?<span aria-hidden="true">+</span></summary><p>Yes, where the CA interfaces, certificate policies and authorization model fit the provisioning requirements. The integration can be assessed without assuming a replacement of the existing PKI.</p></details>
+            <details><summary>Can production continue without a connection to a central CA?<span aria-hidden="true">+</span></summary><p>A protected local issuing CA is one option. Another is to defer issuance and control pending inventory until connectivity returns and verification is complete. The selected model must define release conditions and recovery procedures.</p></details>
+            <details><summary>How long should an IDevID certificate be valid?<span aria-hidden="true">+</span></summary><p>Validity must be decided against the expected device lifetime, applicable profile, verifier behavior, algorithms, issuer lifecycle and status policy. A long validity period does not remove the need to plan for compromise or CA rollover.</p></details>
+            <details><summary>Does an IDevID replace customer-specific certificates?<span aria-hidden="true">+</span></summary><p>No. It establishes a manufacturer-provided initial identity. The customer's operational credentials and authorization remain separate. This service focuses on manufacturing issuance and IDevID-related handling, not post-shipment enrollment.</p></details>
+          </div>
+        </div>
+      </section>
+
+      <section class="contact section" id="contact">
+        <div class="shell">
+          <div class="section-label"><span class="square"></span> DISCUSS YOUR PROJECT</div>
+          <div class="contact-grid">
+            <div class="contact-copy"><h2>Integrate device identities into your next product.</h2><p class="lede">Whether you are developing a new industrial device or adapting an existing production line, start by defining the product identity, key protection and manufacturing PKI requirements.</p><p class="contact-email"><a href={inquiry}>contact@trustpoint-labs.com</a></p></div>
+            <div class="contact-panel"><h3>What we need to understand</h3><ul class="imprint-contact-list"><li>Device family, hardware platform and expected lifetime</li><li>Production volume, cycle time and manufacturing sites</li><li>Key storage and cryptographic capabilities</li><li>Existing CA, MES and production-station interfaces</li><li>Applicable identity profile and connectivity constraints</li></ul><div class="actions"><a class="button button-primary" href={inquiry}>Discuss IDevID imprinting <span aria-hidden="true">→︎</span></a><a class="button button-secondary" href="/#contact">Use the contact form <span aria-hidden="true">→︎</span></a></div></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+
+      <div class="footer-inner shell">
+
+        <a
+          href="/"
+          aria-label="Trustpoint Labs"
+        >
+          <img
+            class="footer-logo"
+            src={trustpointLogo}
+            alt="Trustpoint Labs"
+            width="180"
+            height="101"
+          />
+        </a>
+
+
+        <div class="footer-links">
+
+          <a href="/engineering-integration/">Engineering &amp; Integration</a>
+          <a href="/support/">Support</a>
+          <a href="/use-cases/">Use Cases</a>
+          <a href="/idevid-imprinting/" aria-current="page">IDevID imprinting</a>
+          <a href="/opc-ua-gds/">OPC UA GDS Push</a>
+          <a href="/embedded-pki/">Embedded PKI</a>
+
+          <a href="/#offering">
+            Offering
+          </a>
+
+          <a
+            href={githubUrl}
+            target="_blank"
+            rel="noreferrer"
+          >
+            GitHub ↗︎
+          </a>
+
+          <a href="/imprint">
+            Imprint
+          </a>
+
+          <a href="/privacy">
+            Privacy
+          </a>
+
+        </div>
+
+      </div>
+
+    </footer>
+  </body>
+</html>
+
+  <style>
+    .breadcrumb { padding-top: 24px; }
+    .breadcrumb ol { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; font-size: 13px; color: var(--muted); }
+    .breadcrumb li + li::before { content: "/"; margin-right: 8px; color: var(--line); }
+    .breadcrumb a:hover, .breadcrumb a:focus-visible { color: var(--trustpoint-blue); }
+    .imprint-architecture { margin: 40px 0 32px; padding: 28px; background: var(--white); border: 1px solid var(--line); }
+    .imprint-topline { color: var(--trustpoint-blue); font-size: 12px; font-weight: 700; letter-spacing: .07em; margin-bottom: 24px; }
+    .imprint-lanes, .imprint-device-branch { display: grid; grid-template-columns: minmax(0,1fr) 24px minmax(0,1fr) 24px minmax(0,1fr) 24px minmax(0,1fr); align-items: stretch; }
+    .imprint-node { min-width: 0; display: flex; flex-direction: column; gap: 8px; padding: 18px; border: 1px solid var(--line); background: var(--white); overflow-wrap: anywhere; }
+    .imprint-node small { color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: .05em; }
+    .imprint-node strong { font-size: 19px; line-height: 1.3; color: var(--black); }
+    .imprint-node span { font-size: 14px; line-height: 1.5; color: var(--muted); }
+    .imprint-emphasis { border-color: var(--trustpoint-blue); border-top: 3px solid var(--trustpoint-blue); }
+    .imprint-arrow { align-self: center; text-align: center; color: var(--trustpoint-blue); font-size: 20px; }
+    .imprint-device-branch > span { grid-column: 3; text-align: center; color: var(--trustpoint-blue); font-size: 24px; }
+    .imprint-device-branch > div { grid-column: 3; }
+    .imprint-architecture figcaption { margin-top: 20px; color: var(--muted); font-size: 13px; line-height: 1.6; }
+    .imprint-steps { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 24px; padding: 0; margin: 32px 0 0; list-style: none; }
+    .imprint-steps li { padding-top: 18px; border-top: 2px solid var(--trustpoint-blue); }
+    .imprint-steps li > span { color: var(--trustpoint-blue); font-weight: 700; font-size: 13px; }
+    .imprint-steps h3, .imprint-split h3 { font-size: 20px; margin: 12px 0; line-height: 1.35; }
+    .imprint-steps p, .imprint-split p { font-size: 15px; line-height: 1.65; color: var(--muted); }
+    .imprint-options { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 24px; margin: 36px 0; }
+    .imprint-split { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 36px; }
+    .imprint-split article { border-top: 1px solid var(--line); padding-top: 16px; }
+    .imprint-contact-list { margin: 24px 0; padding-left: 20px; line-height: 1.7; }
+    .imprint-contact-list li + li { margin-top: 8px; }
+    @media (max-width: 1000px) {
+      .imprint-lanes { grid-template-columns: 1fr; }
+      .imprint-arrow { transform: rotate(90deg); padding: 4px; }
+      .imprint-device-branch { display: block; border-top: 1px dashed var(--line); margin-top: 16px; padding-top: 12px; }
+      .imprint-device-branch > span { display: none; }
+      .imprint-device-branch::before { content: "Connected to the provisioning station"; display: block; font-size: 13px; color: var(--trustpoint-blue); margin-bottom: 8px; }
+      .imprint-steps { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    }
+    @media (max-width: 700px) {
+      .imprint-architecture { padding: 16px; }
+      .imprint-steps, .imprint-options, .imprint-split { grid-template-columns: 1fr; gap: 20px; }
+    }
+  </style>

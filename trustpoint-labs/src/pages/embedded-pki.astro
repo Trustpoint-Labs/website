@@ -1,0 +1,368 @@
+---
+import trustpointLogo from "../img/trustpoint_labs_logo.svg?url";
+import trustpointFavicon from "../img/trustpoint_favicon.png?url";
+
+import "@fontsource/open-sauce-one/400.css";
+import "@fontsource/open-sauce-one/500.css";
+import "@fontsource/open-sauce-one/600.css";
+import "@fontsource/open-sauce-one/700.css";
+import "../styles/global.css";
+
+const githubUrl = "https://github.com/Trustpoint-Project";
+const canonical = "https://trustpoint-labs.com/embedded-pki/";
+const title = "Embedded PKI for Industrial Products & OEMs | Trustpoint Labs";
+const description = "Integrate industrial PKI into your OEM product with Trustpoint Labs: local CA, customer PKI integration, product APIs and white-label engineering.";
+const inquiry = "mailto:contact@trustpoint-labs.com?subject=Embedded%20PKI%20OEM%20project";
+---
+
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/png" href={trustpointFavicon} />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#004aad" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content="Trustpoint Labs" />
+    <meta property="og:image" content="https://trustpoint-labs.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Trustpoint Labs – Embedded PKI and OEM integration" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content="https://trustpoint-labs.com/og-image.png" />
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Service",
+      name: "Embedded PKI and OEM integration engineering",
+      description,
+      url: canonical,
+      provider: { "@type": "Organization", name: "Trustpoint Labs GmbH", url: "https://trustpoint-labs.com/" },
+      audience: { "@type": "BusinessAudience", audienceType: "Industrial product manufacturers and OEMs" }
+    })} />
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: "https://trustpoint-labs.com/" },
+        { "@type": "ListItem", position: 2, name: "Use cases", item: "https://trustpoint-labs.com/use-cases/" },
+        { "@type": "ListItem", position: 3, name: "Embedded PKI", item: canonical }
+      ]
+    })} />
+  </head>
+  <body>
+    <header class="shell">
+
+      <a
+        class="logo-link"
+        href="/"
+        aria-label="Trustpoint Labs"
+      >
+        <img
+          class="logo"
+          src={trustpointLogo}
+          alt="Trustpoint Labs"
+          width="205"
+          height="115"
+        />
+      </a>
+
+      <nav aria-label="Main navigation">
+
+        <a href="/#offering">
+          Offering
+        </a>
+
+        <a href="/#why-trustpoint">
+          Why Trustpoint
+        </a>
+
+        <a href="/#open-source">
+          Open Source
+        </a>
+
+        <a href="/use-cases/">
+          Use Cases
+        </a>
+
+        <a href="/#contact">
+          Contact
+        </a>
+
+        <a
+          class="github"
+          href={githubUrl}
+          target="_blank"
+          rel="noreferrer"
+        >
+          GitHub
+          <span>↗︎</span>
+        </a>
+
+      </nav>
+
+    </header>
+
+    <main>
+      <nav class="breadcrumb shell" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li><a href="/use-cases/">Use cases</a></li>
+          <li><span aria-current="page">Embedded PKI</span></li>
+        </ol>
+      </nav>
+
+      <section class="hero">
+        <div class="hero-content shell">
+          <div class="kicker"><span class="square"></span> OEM INTEGRATION · EMBEDDED PKI · INDUSTRIAL PRODUCTS</div>
+          <h1>Embedded PKI for industrial products.<br /><span class="hero-accent">Build certificate management into your product.</span></h1>
+          <p class="hero-description">Give your industrial gateway, appliance or software product its own certificate management capabilities without developing a separate PKI stack. Trustpoint Labs integrates the open-source Trustpoint platform into your product, tailored to your software architecture, device interfaces and customer PKI requirements.</p>
+          <div class="actions">
+            <a class="button button-primary" href="#contact">Discuss your OEM project <span aria-hidden="true">→︎</span></a>
+            <a class="button button-secondary" href="#architecture">Explore the architecture <span aria-hidden="true">↓︎</span></a>
+          </div>
+          <div class="hero-note">Open-source foundation · Local CA or RA · Product-specific integration · White-label engineering</div>
+        </div>
+      </section>
+
+      <section class="section shell" id="why-embedded-pki">
+        <div class="section-label"><span class="square"></span> WHY EMBEDDED PKI?</div>
+        <div class="two-col">
+          <div>
+            <h2>Make certificate management part of the product, not a separate customer project.</h2>
+            <p class="lede">Industrial products increasingly use certificate-based authentication for HTTPS, mutual TLS and OPC UA communication. Issuing the first certificate is only one part of the job. Customers also need a way to commission, renew and replace credentials throughout the product lifetime.</p>
+            <p class="lede">An integrated PKI component gives the manufacturer a common foundation for these workflows while allowing the customer to retain control over the trust model in their own environment.</p>
+          </div>
+          <div>
+            <article class="feature"><span class="feature-index">01</span><div><h3>Reduce development effort</h3><p>Build on existing PKI and enrollment components instead of maintaining a separate implementation of certificate issuance and lifecycle logic.</p></div></article>
+            <article class="feature"><span class="feature-index">02</span><div><h3>Simplify customer commissioning</h3><p>Integrate certificate configuration and enrollment into the product's existing setup and administration workflows.</p></div></article>
+            <article class="feature"><span class="feature-index">03</span><div><h3>Fit customer security architectures</h3><p>Design for local certificate issuance or connection to a compatible customer PKI rather than imposing a new trust hierarchy.</p></div></article>
+            <article class="feature"><span class="feature-index">04</span><div><h3>Support long product lifecycles</h3><p>Plan for expiring credentials, key replacement, CA changes, upgrades and recovery as part of product engineering.</p></div></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section deployment" id="architecture">
+        <div class="shell">
+          <div class="section-label"><span class="square"></span> PRODUCT ARCHITECTURE</div>
+          <div class="deployment-heading"><h2>Integrate Trustpoint into your product software stack.</h2></div>
+          <p class="lede">Trustpoint can run as a separate containerized service on a suitable product IPC, gateway or appliance. The product application can connect to its management interfaces, while enrollment and certificate delivery are integrated with the relevant local components.</p>
+          <figure class="embedded-architecture" aria-label="Illustrative embedded Trustpoint architecture">
+            <div class="embedded-topline">ILLUSTRATIVE OEM PRODUCT ARCHITECTURE</div>
+            <div class="embedded-diagram">
+              <div class="embedded-boundary">
+                <div class="embedded-boundary-label">OEM PRODUCT / APPLIANCE · CUSTOMER SITE</div>
+                <div class="embedded-flow">
+                  <div class="embedded-node"><small>PRODUCT APPLICATION</small><strong>OEM software</strong><span>Product UI, setup and administration</span></div>
+                  <div class="embedded-link"><span>Management API</span><b aria-hidden="true">↔</b></div>
+                  <div class="embedded-node embedded-emphasis"><small>PKI COMPONENT</small><strong>Embedded Trustpoint</strong><span>Local CA or RA · Certificate policies · Enrollment</span></div>
+                  <div class="embedded-link"><span>Enrollment &amp; delivery</span><b aria-hidden="true">↔</b></div>
+                  <div class="embedded-node"><small>MANAGED COMPONENTS</small><strong>Product endpoints</strong><span>Local services, controllers and applications</span></div>
+                </div>
+              </div>
+              <div class="embedded-upstream">
+                <div class="embedded-uplink"><b aria-hidden="true">↕</b><span>Embedded Trustpoint ↔ upstream CA · RA mode only</span></div>
+                <div class="embedded-node"><small>OUTSIDE THE PRODUCT</small><strong>Customer issuing PKI</strong><span>Customer-controlled certificate issuance and policy</span></div>
+              </div>
+            </div>
+            <figcaption>Example integration on a Linux-capable host with a container runtime, persistent PKI state and protected configuration. Trustpoint is a separate application, not a firmware library for resource-constrained microcontrollers. The OEM application integration, endpoint interfaces, packaging and security boundaries are defined for the target product.</figcaption>
+          </figure>
+          <div class="embedded-options embedded-two">
+            <article class="offering-card"><span class="offering-index">A</span><h3>Local issuing CA</h3><p>Trustpoint issues certificates for the defined product domain. Suitable for autonomous deployments where the product must operate independently of an external CA. Establish the issuing key protection, customer trust distribution and recovery process.</p></article>
+            <article class="offering-card"><span class="offering-index">B</span><h3>Registration Authority (RA)</h3><p>Trustpoint handles supported enrollment workflows while a reachable upstream CA signs certificates. Suitable when customers want to retain control over issuance and trust. Validate the CA interface, authentication and permitted certificate profiles.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section shell" id="integration">
+        <div class="section-label"><span class="square"></span> OEM INTEGRATION OPTIONS</div>
+        <h2>Choose how much of the PKI the customer needs to see.</h2>
+        <p class="lede">The same architectural foundation can be adapted to different product experiences. The choice depends on the product's administration model and the extent to which PKI functions are exposed to the user.</p>
+        <div class="embedded-options">
+          <article class="offering-card"><h3>Integrated administration</h3><p>Deploy Trustpoint alongside the product and expose its administration interface to authorized operators. Connect product-specific commissioning and certificate workflows as needed.</p></article>
+          <article class="offering-card"><h3>API-driven integration</h3><p>Connect the product's own user interface and backend to the required Trustpoint management and enrollment APIs. Design authentication, permissions, error handling and lifecycle orchestration for the supported API operations.</p></article>
+          <article class="offering-card"><h3>White-label development</h3><p>Adapt branding, configuration and workflows to the OEM product. Agree the extent of modifications, distribution, licensing, upstream updates and support for the resulting build.</p></article>
+        </div>
+        <div class="embedded-split">
+          <article><h3>Standard enrollment or product-specific interfaces</h3><p>Use EST, CMP or other supported enrollment paths where the endpoint permits. Where product components lack suitable interfaces, define the required adapter, credential installation and activation behavior as engineering scope.</p></article>
+          <article><h3>Product PKI and manufacturing identity</h3><p>Operational certificate management is distinct from manufacturer-issued initial device identities. An <a href="/idevid-imprinting/">IDevID imprinting</a> process can provide an initial identity for compatible commissioning workflows without transferring the manufacturer's CA keys to the shipped product.</p></article>
+        </div>
+      </section>
+
+      <section class="highlight" id="lifecycle">
+        <div class="highlight-inner shell">
+          <div class="section-label section-label-light">PRODUCT SECURITY &amp; LIFECYCLE</div>
+          <div class="highlight-grid"><h2>Design for the full lifetime of the product.</h2><p>An embedded PKI becomes part of the product's security architecture. Certificate renewal must remain predictable after installation, updates, component replacement and changes to the customer's trust infrastructure.</p></div>
+          <div class="usp-grid">
+            <article class="usp-item"><span>01</span><h3>Trust &amp; ownership</h3><p>Separate manufacturer, product and customer trust domains. Define who may issue, administer and revoke each credential.</p></article>
+            <article class="usp-item"><span>02</span><h3>Unique installation state</h3><p>Initialize keys, secrets and PKI state per installation where required. Do not duplicate private CA keys or credentials by cloning a product image.</p></article>
+            <article class="usp-item"><span>03</span><h3>Key protection</h3><p>Define private-key storage, access boundaries and hardware-backed protection where supported by the host and integration.</p></article>
+            <article class="usp-item"><span>04</span><h3>Renewal &amp; trust changes</h3><p>Validate certificate replacement, trust distribution, revocation and CA rollover against the actual consuming applications.</p></article>
+            <article class="usp-item"><span>05</span><h3>Updates &amp; recovery</h3><p>Preserve the database, keys, secrets and configuration across updates. Test backup restoration and failure handling on the product platform.</p></article>
+            <article class="usp-item"><span>06</span><h3>Product maintenance</h3><p>Define how upstream security updates, OEM extensions and dependency changes are assessed, tested and delivered during the agreed maintenance period.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="offering section" id="services">
+        <div class="shell">
+          <div class="section-label"><span class="square"></span> TRUSTPOINT LABS SERVICES</div>
+          <div class="offering-heading"><h2>Engineering for product manufacturers.</h2><p class="lede">Trustpoint Labs helps turn the open-source PKI platform into an integrated component of your product. Start with a defined architecture and representative target platform, then agree the implementation and validation scope.</p></div>
+          <div class="offering-grid">
+            <article class="offering-card"><span class="offering-index">01</span><h3>Architecture &amp; feasibility</h3><p>Determine how Trustpoint fits the product and its target operating environments.</p><ul><li>Host platform and resource assessment</li><li>CA / RA architecture and customer PKI</li><li>Trust model, profiles and key storage</li><li>Product API and device interfaces</li><li>Security and lifecycle requirements</li></ul></article>
+            <article class="offering-card"><span class="offering-index">02</span><h3>OEM engineering &amp; integration</h3><p>Implement the agreed product-specific workflows and interfaces.</p><ul><li>Container packaging and setup integration</li><li>API-driven product workflows</li><li>Enrollment and credential delivery</li><li>Custom extensions and white-label development</li><li>Functional and interoperability testing</li></ul></article>
+            <article class="offering-card"><span class="offering-index">03</span><h3>Productization &amp; maintenance</h3><p>Prepare the integration for repeatable deployment and establish a maintenance arrangement suited to the OEM product.</p><ul><li>Installation and upgrade validation</li><li>Recovery tests and technical handover</li><li>Documentation for product engineering</li><li>Agreed update and compatibility engineering</li><li>Separately contracted OEM support</li></ul></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section shell" id="trustpoint">
+        <div class="section-label"><span class="square"></span> THE OPEN-SOURCE FOUNDATION</div>
+        <div class="two-col">
+          <div><h2>Keep control of your product architecture.</h2></div>
+          <div><p class="open-source-copy">Trustpoint is an MIT-licensed industrial PKI and machine identity management platform. It provides a foundation for certificate enrollment, local issuance, RA integration and certificate lifecycle workflows. The source code is available for inspection and modification under the project license.</p><p class="open-source-copy">Trustpoint Labs provides commercial engineering around the open-source project. The integration can build on standard Trustpoint releases or include agreed product-specific extensions. Branding, third-party license obligations, ownership of custom work and maintenance arrangements are defined separately.</p><p class="open-source-copy">The selected Trustpoint release and the target product determine the available interfaces and supported operations. See the <a href="https://trustpoint.readthedocs.io/en/latest/features/capabilities.html" target="_blank" rel="noopener noreferrer">capabilities and limitations</a> and <a href="https://github.com/Trustpoint-Project/trustpoint/releases" target="_blank" rel="noopener noreferrer">published releases</a> for evaluation.</p><div class="actions"><a class="button button-primary" href="/engineering-integration/">Explore engineering services <span aria-hidden="true">→︎</span></a><a class="button button-secondary" href="https://github.com/Trustpoint-Project/trustpoint" target="_blank" rel="noopener noreferrer">Trustpoint on GitHub <span aria-hidden="true">↗︎</span></a></div></div>
+        </div>
+      </section>
+
+      <section class="section deployment" id="implementation">
+        <div class="shell">
+          <div class="section-label"><span class="square"></span> IMPLEMENTATION APPROACH</div>
+          <h2>Start with one product and one complete certificate lifecycle.</h2>
+          <p class="lede">Validate the PKI on a representative product platform before making it part of your production software and release process.</p>
+          <div class="deployment-grid">
+            <article class="deployment-card"><span>01</span><h3>Assess</h3><p>Agree the target hardware, product software, use cases, trust boundaries and acceptance criteria.</p></article>
+            <article class="deployment-card"><span>02</span><h3>Prove</h3><p>Demonstrate enrollment, installation, renewal and failure recovery for a representative application and issuing CA.</p></article>
+            <article class="deployment-card"><span>03</span><h3>Productize</h3><p>Integrate setup, UI or APIs, secure configuration, persistence and update workflows into the OEM release process.</p></article>
+            <article class="deployment-card"><span>04</span><h3>Validate &amp; hand over</h3><p>Test the agreed target platform and operating scenarios, document the integration and define ongoing responsibilities.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="faq section shell" aria-labelledby="embedded-faq">
+        <div class="section-label" id="embedded-faq"><span class="square"></span> FREQUENTLY ASKED QUESTIONS</div>
+        <div class="faq-layout">
+          <h2>Good to know.</h2>
+          <div class="faq-list">
+            <details><summary>Can we ship Trustpoint as part of our own product?<span aria-hidden="true">+</span></summary><p>The MIT license permits commercial distribution and modification subject to its conditions. Review the licenses of bundled dependencies and agree the packaging, branding and support arrangements for your distribution.</p></details>
+            <details><summary>Can Trustpoint run directly on a microcontroller?<span aria-hidden="true">+</span></summary><p>Trustpoint is a containerized server application, not a microcontroller PKI library. For constrained devices, a suitable gateway or product IPC can host the PKI while the devices use compatible enrollment or integration interfaces. Resource requirements must be assessed on the target host.</p></details>
+            <details><summary>Can we use our own product user interface?<span aria-hidden="true">+</span></summary><p>Yes, as a scoped API integration. The relevant management and enrollment operations, authorization model and any required API extensions must be evaluated for the selected release.</p></details>
+            <details><summary>Can our customers use their existing PKI?<span aria-hidden="true">+</span></summary><p>A compatible RA integration can retain certificate signing within the customer's PKI. The upstream interface, authentication, certificate policy and supported operations must be verified for the deployment.</p></details>
+            <details><summary>Can the product operate without internet access?<span aria-hidden="true">+</span></summary><p>Trustpoint can be deployed locally without permanent cloud connectivity. Issuance and renewal still require a suitable reachable CA; in isolated deployments this may be a locally operated CA. Other dependencies of the product must be assessed separately.</p></details>
+            <details><summary>Does embedded PKI make our product CRA compliant?<span aria-hidden="true">+</span></summary><p>No. Certificate-based identity and secure communication can contribute to the product's cybersecurity architecture, but the manufacturer remains responsible for applicable requirements, risk assessment, conformity and vulnerability handling.</p></details>
+            <details><summary>Who maintains an OEM or white-label version?<span aria-hidden="true">+</span></summary><p>The OEM and Trustpoint Labs can agree responsibilities for security updates, custom extensions, compatibility testing and support. Standard break/fix support for eligible official releases does not automatically cover modified OEM builds.</p></details>
+          </div>
+        </div>
+      </section>
+
+      <section class="contact section" id="contact">
+        <div class="shell">
+          <div class="section-label"><span class="square"></span> DISCUSS YOUR PRODUCT</div>
+          <div class="contact-grid">
+            <div class="contact-copy"><h2>Integrate PKI into your next industrial product.</h2><p class="lede">Tell us what your product needs to authenticate, how customers commission it and which certificate workflows you want to expose. We can start with an architecture assessment or an agreed proof of implementation.</p><p class="contact-email"><a href={inquiry}>contact@trustpoint-labs.com</a></p></div>
+            <div class="contact-panel"><h3>What we need to understand</h3><ul class="embedded-contact-list"><li>Product type, target host and software stack</li><li>Applications and endpoints that require certificates</li><li>Customer PKI and offline deployment requirements</li><li>Setup, user interface and branding requirements</li><li>Product release, upgrade and maintenance model</li></ul><div class="actions"><a class="button button-primary" href={inquiry}>Discuss embedded PKI <span aria-hidden="true">→︎</span></a><a class="button button-secondary" href="/#contact">Use the contact form <span aria-hidden="true">→︎</span></a></div></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+
+      <div class="footer-inner shell">
+
+        <a
+          href="/"
+          aria-label="Trustpoint Labs"
+        >
+          <img
+            class="footer-logo"
+            src={trustpointLogo}
+            alt="Trustpoint Labs"
+            width="180"
+            height="101"
+          />
+        </a>
+
+
+        <div class="footer-links">
+
+          <a href="/engineering-integration/">Engineering &amp; Integration</a>
+          <a href="/support/">Support</a>
+          <a href="/use-cases/">Use Cases</a>
+          <a href="/idevid-imprinting/">IDevID imprinting</a>
+          <a href="/opc-ua-gds/">OPC UA GDS Push</a>
+          <a href="/embedded-pki/" aria-current="page">Embedded PKI</a>
+
+          <a href="/#offering">
+            Offering
+          </a>
+
+          <a
+            href={githubUrl}
+            target="_blank"
+            rel="noreferrer"
+          >
+            GitHub ↗︎
+          </a>
+
+          <a href="/imprint">
+            Imprint
+          </a>
+
+          <a href="/privacy">
+            Privacy
+          </a>
+
+        </div>
+
+      </div>
+
+    </footer>
+  <style>
+  .breadcrumb { padding-top: 24px; }
+  .breadcrumb ol { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; font-size: 13px; color: var(--muted, #5D6168); }
+  .breadcrumb li + li::before { content: "/"; margin-right: 8px; color: var(--line, #D9DCE1); }
+  .breadcrumb a:hover, .breadcrumb a:focus-visible { color: var(--trustpoint-blue, #004AAD); }
+  .embedded-architecture { margin: 40px 0 32px; padding: 28px; background: var(--white, #fff); border: 1px solid var(--line, #D9DCE1); }
+  .embedded-topline { color: var(--trustpoint-blue, #004AAD); font-size: 12px; font-weight: 700; letter-spacing: .07em; margin-bottom: 24px; }
+  .embedded-boundary { border: 1px solid var(--line, #D9DCE1); padding: 20px; background: #F7F7F7; }
+  .embedded-boundary-label { font-size: 11px; font-weight: 700; color: var(--muted, #5D6168); letter-spacing: .05em; margin-bottom: 16px; }
+  .embedded-flow { display: grid; grid-template-columns: minmax(0,1fr) minmax(72px,.48fr) minmax(0,1fr) minmax(72px,.48fr) minmax(0,1fr); align-items: stretch; }
+  .embedded-node { min-width: 0; display: flex; flex-direction: column; gap: 8px; padding: 18px; border: 1px solid var(--line, #D9DCE1); background: var(--white, #fff); overflow-wrap: anywhere; }
+  .embedded-node small { color: var(--muted, #5D6168); font-size: 10px; font-weight: 700; letter-spacing: .05em; }
+  .embedded-node strong { font-size: 19px; line-height: 1.3; color: var(--black, #111); }
+  .embedded-node span { font-size: 14px; line-height: 1.5; color: var(--muted, #5D6168); }
+  .embedded-emphasis { border-color: var(--trustpoint-blue, #004AAD); border-top: 3px solid var(--trustpoint-blue, #004AAD); }
+  .embedded-link { display: flex; flex-direction: column; gap: 5px; align-items: center; justify-content: center; padding: 5px; text-align: center; color: var(--trustpoint-blue, #004AAD); }
+  .embedded-link span, .embedded-uplink span { font-size: 11px; line-height: 1.4; }
+  .embedded-link b, .embedded-uplink b { font-size: 26px; font-weight: 500; line-height: 1; }
+  .embedded-upstream { width: min(100%, 300px); margin: 0 auto; }
+  .embedded-uplink { display: flex; flex-direction: column; align-items: center; text-align: center; color: var(--trustpoint-blue, #004AAD); gap: 4px; padding: 10px 0; }
+  .embedded-architecture figcaption { margin-top: 20px; color: var(--muted, #5D6168); font-size: 13px; line-height: 1.6; }
+  .embedded-options { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 24px; margin: 36px 0 0; }
+  .embedded-two { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .embedded-split { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 36px; margin-top: 36px; }
+  .embedded-split article { border-top: 1px solid var(--line, #D9DCE1); padding-top: 16px; }
+  .embedded-split h3 { font-size: 20px; margin: 12px 0; line-height: 1.35; }
+  .embedded-split p { font-size: 15px; line-height: 1.65; color: var(--muted, #5D6168); }
+  .embedded-contact-list { margin: 24px 0; padding-left: 20px; line-height: 1.7; }
+  .embedded-contact-list li + li { margin-top: 8px; }
+  @media (max-width: 1000px) {
+    .embedded-flow { grid-template-columns: 1fr; }
+    .embedded-link { flex-direction: column; padding: 8px; }
+    .embedded-link b { transform: rotate(90deg); }
+  }
+  @media (max-width: 700px) {
+    .embedded-architecture, .embedded-boundary { padding: 16px; }
+    .embedded-options, .embedded-split { grid-template-columns: 1fr; gap: 20px; }
+  }
+</style>
+  </body>
+</html>

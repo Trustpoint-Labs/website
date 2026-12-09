@@ -43,7 +43,11 @@ const githubUrl = "https://github.com/Trustpoint-Project";
       </a>
 
       <nav aria-label="Main navigation">
-        <a href="/">Home</a>
+        <a href="/#offering">Offering</a>
+        <a href="/#why-trustpoint">Why Trustpoint</a>
+        <a href="/#open-source">Open Source</a>
+        <a href="/use-cases/" aria-current="page">Use Cases</a>
+        <a href="/#contact">Contact</a>
         <a
           class="github"
           href={githubUrl}
@@ -81,6 +85,11 @@ const githubUrl = "https://github.com/Trustpoint-Project";
               interactive explorer to see representative deployment patterns across industrial
               automation, building automation, critical infrastructure and defence.
             </p>
+
+            <p class="use-cases-note">
+              <strong>In-depth guides:&nbsp;</strong>
+              <a href="/idevid-imprinting/">IDevID imprinting for industrial devices</a> &middot; <a href="/opc-ua-gds/">OPC UA GDS Push certificate management</a> &middot; <a href="/embedded-pki/">Embedded PKI for industrial products</a>
+            </p>
           </div>
         </div>
       </section>
@@ -111,7 +120,7 @@ const githubUrl = "https://github.com/Trustpoint-Project";
                 <p><strong>Approach:</strong> Design and integrate certificate and trust-list lifecycle workflows with compatible OPC UA Global Discovery Server (GDS) functionality and an appropriate issuing PKI. Trustpoint can support compatible GDS integration scenarios.</p>
                 <div class="technical-example-meta"><strong>Typical assets</strong><p>OPC UA servers · OPC UA clients · Industrial controllers</p></div>
                 <div class="technical-example-meta"><strong>Prerequisites</strong><p>Compatible OPC UA applications, a supported GDS workflow and an agreed certificate and trust policy.</p></div>
-                <p class="technical-example-links"><a href="/engineering-integration/">Explore OPC UA PKI integration</a> · <a href="/support/">Discuss operational support</a></p>
+                <p class="technical-example-links"><a href="/engineering-integration/">Explore OPC UA PKI integration</a> · <a href="/support/">Discuss operational support</a> · <a href="/opc-ua-gds/">Read the OPC UA GDS Push guide</a></p>
               </article>
               <article class="technical-example-card">
                 <span class="technical-example-number">02</span>
@@ -234,6 +243,7 @@ const githubUrl = "https://github.com/Trustpoint-Project";
                   Discuss a domain integration
                   <span>→︎</span>
                 </a>
+                <p id="scenario-guide" class="technical-example-links" hidden><a href="/idevid-imprinting/">Read the IDevID imprinting guide</a></p>
               </div>
 
               <div class="architecture-panel" aria-label="Representative deployment topology">
@@ -287,6 +297,7 @@ const githubUrl = "https://github.com/Trustpoint-Project";
                 <span>01</span>
                 <h3>Device Personalization</h3>
                 <p>Establish cryptographic device identities during manufacturing or initial provisioning, including device certificates, IDevIDs and trust anchors. Related workflows, such as secure-boot material or symmetric-key provisioning, depend on device hardware and integration scope.</p>
+                <p class="technical-example-links"><a href="/idevid-imprinting/">IDevID imprinting for industrial devices →</a></p>
               </article>
               <article class="level-card">
                 <span>02</span>
@@ -294,6 +305,7 @@ const githubUrl = "https://github.com/Trustpoint-Project";
                 <p>
                   Trustpoint can be integrated into a vendor's product, appliance or platform as an open-source machine-identity component. Trustpoint Labs offers OEM and white-label engineering and integration services; purchasing a proprietary Trustpoint licence is not required.
                 </p>
+                <p class="technical-example-links"><a href="/embedded-pki/">Embedded PKI for industrial products →</a></p>
               </article>
 
               <article class="level-card">
@@ -432,6 +444,9 @@ const githubUrl = "https://github.com/Trustpoint-Project";
           <a href="/">Home</a>
             <a href="/engineering-integration/">Engineering &amp; Integration</a>
             <a href="/support/">Support</a>
+            <a href="/idevid-imprinting/">IDevID imprinting</a>
+            <a href="/opc-ua-gds/">OPC UA GDS Push</a>
+            <a href="/embedded-pki/">Embedded PKI</a>
           <a href="/imprint">Imprint</a>
           <a href="/privacy">Privacy</a>
         </div>
@@ -857,6 +872,11 @@ const githubUrl = "https://github.com/Trustpoint-Project";
           </div>`;
       };
 
+      const scenarioGuides = {
+        personalization: { href: '/idevid-imprinting/', label: 'Read the IDevID imprinting guide' },
+        oem: { href: '/embedded-pki/', label: 'Read the Embedded PKI guide' }
+      };
+
       const updateScenario = () => {
         const scenario = selectedLevel === 'personalization' ? personalizationScenario : scenarios[selectedVertical][selectedLevel];
         document.getElementById('vertical-description').textContent = selectedLevel === 'personalization' ? 'A shared manufacturing and provisioning use case applicable across all verticals.' : verticalDescriptions[selectedVertical];
@@ -868,6 +888,14 @@ const githubUrl = "https://github.com/Trustpoint-Project";
         renderTags(document.getElementById('scenario-capabilities'), scenario.capabilities);
         document.getElementById('scenario-outcome').textContent = scenario.outcome;
         document.getElementById('scenario-cta').childNodes[0].textContent = scenario.cta + ' ';
+        const guide = scenarioGuides[selectedLevel];
+        const guideEl = document.getElementById('scenario-guide');
+        guideEl.hidden = !guide;
+        if (guide) {
+          const guideLink = guideEl.querySelector('a');
+          guideLink.href = guide.href;
+          guideLink.textContent = guide.label;
+        }
         document.getElementById('arch-operator-label').textContent = scenario.operatorLabel;
         const offlineNote = scenario.capabilities.some((capability) => /offline|local operation/i.test(capability))
           ? ' Offline operation: Local certificate issuance and renewal require an issuing CA reachable within the isolated environment. Deployments relying on an unreachable external issuing CA cannot complete issuance or renewal.'
@@ -955,6 +983,8 @@ const githubUrl = "https://github.com/Trustpoint-Project";
         font-size: 15px;
         line-height: 1.6;
       }
+
+      .use-cases-note a { color: var(--trustpoint-blue); text-decoration: underline; text-underline-offset: 3px; }
 
       .use-cases-layout {
         display: grid;
