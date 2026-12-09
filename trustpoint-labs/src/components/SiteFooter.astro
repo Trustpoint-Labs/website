@@ -1,0 +1,48 @@
+---
+import trustpointLogo from "../img/trustpoint_labs_logo.svg?url";
+
+const githubUrl = "https://github.com/Trustpoint-Project";
+const path = Astro.url.pathname.replace(/\/+$/, "") || "/";
+const pages = [
+  { href: "/engineering-integration/", label: "Engineering & Integration" },
+  { href: "/support/", label: "Support" },
+  { href: "/use-cases/", label: "Use Cases" },
+  { href: "/idevid-imprinting/", label: "IDevID imprinting" },
+  { href: "/opc-ua-gds/", label: "OPC UA GDS Push" },
+  { href: "/embedded-pki/", label: "Embedded PKI" },
+];
+const isCurrent = (href: string) => href.replace(/\/+$/, "") === path;
+---
+
+<footer>
+  <div class="footer-inner shell">
+    <a href="/" aria-label="Trustpoint Labs">
+      <img
+        class="footer-logo"
+        src={trustpointLogo}
+        alt="Trustpoint Labs"
+        width="180"
+        height="101"
+      />
+    </a>
+
+    <div class="footer-links">
+      {pages.map(({ href, label }) => (
+        <a href={href} aria-current={isCurrent(href) ? "page" : undefined}>{label}</a>
+      ))}
+
+      <a href="/#offering">Offering</a>
+
+      <a
+        href={githubUrl}
+        target="_blank"
+        rel="noreferrer"
+      >
+        GitHub ↗︎
+      </a>
+
+      <a href="/imprint">Imprint</a>
+      <a href="/privacy">Privacy</a>
+    </div>
+  </div>
+</footer>

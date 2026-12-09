@@ -1,5 +1,6 @@
 ---
-import trustpointLogo from "../img/trustpoint_labs_logo.svg?url";
+import SiteHeader from "../components/SiteHeader.astro";
+import SiteFooter from "../components/SiteFooter.astro";
 import trustpointProductLogo from "../img/trustpoint_logo.svg?url";
 import trustpointFavicon from "../img/trustpoint_favicon.png?url";
 
@@ -10,7 +11,6 @@ import "@fontsource/open-sauce-one/700.css";
 
 import "../styles/global.css";
 
-const githubUrl = "https://github.com/Trustpoint-Project";
 ---
 
 <html lang="en">
@@ -31,34 +31,7 @@ const githubUrl = "https://github.com/Trustpoint-Project";
   </head>
 
   <body>
-    <header class="shell">
-      <a class="logo-link" href="/" aria-label="Trustpoint Labs">
-        <img
-          class="logo"
-          src={trustpointLogo}
-          alt="Trustpoint Labs"
-          width="205"
-          height="115"
-        />
-      </a>
-
-      <nav aria-label="Main navigation">
-        <a href="/#offering">Offering</a>
-        <a href="/#why-trustpoint">Why Trustpoint</a>
-        <a href="/#open-source">Open Source</a>
-        <a href="/use-cases/" aria-current="page">Use Cases</a>
-        <a href="/#contact">Contact</a>
-        <a
-          class="github"
-          href={githubUrl}
-          target="_blank"
-          rel="noreferrer"
-        >
-          GitHub
-          <span>↗︎</span>
-        </a>
-      </nav>
-    </header>
+    <SiteHeader />
 
     <main class="use-cases-page">
       <section class="use-cases-hero shell" id="overview">
@@ -243,7 +216,7 @@ const githubUrl = "https://github.com/Trustpoint-Project";
                   Discuss a domain integration
                   <span>→︎</span>
                 </a>
-                <p id="scenario-guide" class="technical-example-links" hidden><a href="/idevid-imprinting/">Read the IDevID imprinting guide</a></p>
+                <p id="scenario-guide" class="technical-example-links" hidden><a></a></p>
               </div>
 
               <div class="architecture-panel" aria-label="Representative deployment topology">
@@ -428,30 +401,7 @@ const githubUrl = "https://github.com/Trustpoint-Project";
       </div>
     </main>
 
-    <footer>
-      <div class="footer-inner shell">
-        <a href="/" aria-label="Trustpoint Labs">
-          <img
-            class="footer-logo"
-            src={trustpointLogo}
-            alt="Trustpoint Labs"
-            width="180"
-            height="101"
-          />
-        </a>
-
-        <div class="footer-links">
-          <a href="/">Home</a>
-            <a href="/engineering-integration/">Engineering &amp; Integration</a>
-            <a href="/support/">Support</a>
-            <a href="/idevid-imprinting/">IDevID imprinting</a>
-            <a href="/opc-ua-gds/">OPC UA GDS Push</a>
-            <a href="/embedded-pki/">Embedded PKI</a>
-          <a href="/imprint">Imprint</a>
-          <a href="/privacy">Privacy</a>
-        </div>
-      </div>
-    </footer>
+    <SiteFooter />
 
     <script is:inline>
       const verticalDescriptions = {

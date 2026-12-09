@@ -1,0 +1,37 @@
+---
+import trustpointLogo from "../img/trustpoint_labs_logo.svg?url";
+
+const githubUrl = "https://github.com/Trustpoint-Project";
+const path = Astro.url.pathname.replace(/\/+$/, "") || "/";
+---
+
+<header class="shell">
+  <a class="logo-link" href="/" aria-label="Trustpoint Labs">
+    <img
+      class="logo"
+      src={trustpointLogo}
+      alt="Trustpoint Labs"
+      width="205"
+      height="115"
+    />
+  </a>
+
+  <nav aria-label="Main navigation">
+    <a href="/#offering">Offering</a>
+    <a href="/#why-trustpoint">Why Trustpoint</a>
+    <a href="/#open-source">Open Source</a>
+    <a href="/use-cases/" aria-current={path === "/use-cases" ? "page" : undefined}>
+      Use Cases
+    </a>
+    <a href="/#contact">Contact</a>
+    <a
+      class="github"
+      href={githubUrl}
+      target="_blank"
+      rel="noreferrer"
+    >
+      GitHub
+      <span>↗︎</span>
+    </a>
+  </nav>
+</header>

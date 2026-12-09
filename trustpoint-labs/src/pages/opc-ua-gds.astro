@@ -1,5 +1,6 @@
 ---
-import trustpointLogo from "../img/trustpoint_labs_logo.svg?url";
+import SiteHeader from "../components/SiteHeader.astro";
+import SiteFooter from "../components/SiteFooter.astro";
 import trustpointFavicon from "../img/trustpoint_favicon.png?url";
 
 import "@fontsource/open-sauce-one/400.css";
@@ -8,7 +9,6 @@ import "@fontsource/open-sauce-one/600.css";
 import "@fontsource/open-sauce-one/700.css";
 import "../styles/global.css";
 
-const githubUrl = "https://github.com/Trustpoint-Project";
 const canonical = "https://trustpoint-labs.com/opc-ua-gds/";
 const title = "OPC UA GDS Push & Certificate Management | Trustpoint Labs";
 const description = "Automate OPC UA server certificate renewal and trust-list management with Trustpoint GDS Push. On-premises PKI integration and device-specific engineering.";
@@ -59,57 +59,7 @@ const inquiry = "mailto:contact@trustpoint-labs.com?subject=OPC%20UA%20GDS%20Pus
     })} />
   </head>
   <body>
-    <header class="shell">
-
-      <a
-        class="logo-link"
-        href="/"
-        aria-label="Trustpoint Labs"
-      >
-        <img
-          class="logo"
-          src={trustpointLogo}
-          alt="Trustpoint Labs"
-          width="205"
-          height="115"
-        />
-      </a>
-
-      <nav aria-label="Main navigation">
-
-        <a href="/#offering">
-          Offering
-        </a>
-
-        <a href="/#why-trustpoint">
-          Why Trustpoint
-        </a>
-
-        <a href="/#open-source">
-          Open Source
-        </a>
-
-        <a href="/use-cases/">
-          Use Cases
-        </a>
-
-        <a href="/#contact">
-          Contact
-        </a>
-
-        <a
-          class="github"
-          href={githubUrl}
-          target="_blank"
-          rel="noreferrer"
-        >
-          GitHub
-          <span>↗︎</span>
-        </a>
-
-      </nav>
-
-    </header>
+    <SiteHeader />
 
     <main>
       <nav class="breadcrumb shell" aria-label="Breadcrumb">
@@ -277,58 +227,7 @@ const inquiry = "mailto:contact@trustpoint-labs.com?subject=OPC%20UA%20GDS%20Pus
     </main>
 
 
-    <footer>
-
-      <div class="footer-inner shell">
-
-        <a
-          href="/"
-          aria-label="Trustpoint Labs"
-        >
-          <img
-            class="footer-logo"
-            src={trustpointLogo}
-            alt="Trustpoint Labs"
-            width="180"
-            height="101"
-          />
-        </a>
-
-
-        <div class="footer-links">
-
-          <a href="/engineering-integration/">Engineering &amp; Integration</a>
-          <a href="/support/">Support</a>
-          <a href="/use-cases/">Use Cases</a>
-          <a href="/idevid-imprinting/">IDevID imprinting</a>
-          <a href="/opc-ua-gds/" aria-current="page">OPC UA GDS Push</a>
-          <a href="/embedded-pki/">Embedded PKI</a>
-
-          <a href="/#offering">
-            Offering
-          </a>
-
-          <a
-            href={githubUrl}
-            target="_blank"
-            rel="noreferrer"
-          >
-            GitHub ↗︎
-          </a>
-
-          <a href="/imprint">
-            Imprint
-          </a>
-
-          <a href="/privacy">
-            Privacy
-          </a>
-
-        </div>
-
-      </div>
-
-    </footer>
+    <SiteFooter />
   </body>
 </html>
 
