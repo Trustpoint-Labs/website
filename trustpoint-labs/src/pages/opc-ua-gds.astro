@@ -73,8 +73,8 @@ const inquiry = "mailto:contact@trustpoint-labs.com?subject=OPC%20UA%20GDS%20Pus
       <section class="hero">
         <div class="hero-content shell">
           <div class="kicker"><span class="square"></span> OPC UA · GDS PUSH · INDUSTRIAL PKI</div>
-          <h1>OPC UA certificate management.<br /><span class="hero-accent">Automate it with GDS Push.</span></h1>
-          <p class="hero-description">Manage OPC UA server certificates and trust lists without visiting every controller or opening individual engineering tools for every renewal. Trustpoint uses GDS Push to distribute certificates, CA certificates and revocation lists to compatible OPC UA servers. Trustpoint Labs helps you integrate these workflows into your machines and OT networks.</p>
+          <h1>OPC UA certificate management<br /><span class="hero-accent">Automated renewal with GDS Push.</span></h1>
+          <p class="hero-description">Renew OPC UA server certificates and update trust lists without manually configuring each compatible server. Trustpoint uses GDS Push to distribute application certificates, CA certificates and certificate revocation lists (CRLs). Trustpoint Labs integrates these workflows into machines and factory networks.</p>
           <div class="actions">
             <a class="button button-primary" href="#contact">Discuss your OPC UA project <span aria-hidden="true">→︎</span></a>
             <a class="button button-secondary" href="#architecture">Explore GDS Push <span aria-hidden="true">↓︎</span></a>
@@ -87,15 +87,15 @@ const inquiry = "mailto:contact@trustpoint-labs.com?subject=OPC%20UA%20GDS%20Pus
         <div class="section-label"><span class="square"></span> WHY GDS PUSH?</div>
         <div class="two-col">
           <div>
-            <h2>Secure OPC UA communication needs more than an initial certificate.</h2>
-            <p class="lede">OPC UA application certificates authenticate applications when establishing secure connections. The communicating applications must also trust the appropriate certificates or issuing CAs. Over the lifetime of a machine, certificates expire, keys need replacement and trust relationships change.</p>
-            <p class="lede">Managing these changes individually becomes difficult across PLCs, machines and industrial applications. OPC UA Part 12 defines certificate management interfaces that allow an authorized CertificateManager to perform these operations remotely on compatible servers.</p>
+            <h2>Certificate renewal and application trust</h2>
+            <p class="lede">OPC UA applications use certificates to authenticate each other when establishing secure connections. Each peer must trust the appropriate certificates or issuing CAs. During a machine’s lifetime, certificates expire, keys need replacement and trust relationships change.</p>
+            <p class="lede">Updating each PLC or industrial application manually becomes increasingly time-consuming. OPC UA Part 12 defines interfaces that allow an authorized CertificateManager to manage certificates and trust lists remotely on compatible servers.</p>
           </div>
           <div>
-            <article class="feature"><span class="feature-index">01</span><div><h3>Reduce manual certificate handling</h3><p>Replace repeated certificate downloads and uploads with remote management operations where the server supports them.</p></div></article>
-            <article class="feature"><span class="feature-index">02</span><div><h3>Renew before expiration</h3><p>Schedule certificate updates and reduce the risk of expired certificates interrupting production communication.</p></div></article>
-            <article class="feature"><span class="feature-index">03</span><div><h3>Manage application trust</h3><p>Distribute the required CA certificates and certificate revocation lists (CRLs), keeping server trust lists aligned with the intended PKI.</p></div></article>
-            <article class="feature"><span class="feature-index">04</span><div><h3>Keep your existing PKI</h3><p>Separate the certificate management interface at the device from the issuing infrastructure, where the CA integration supports the required operations.</p></div></article>
+            <article class="feature"><span class="feature-index">01</span><div><h3>Reduce manual certificate handling</h3><p>Use remote certificate management instead of repeated manual downloads and uploads, where supported by the server.</p></div></article>
+            <article class="feature"><span class="feature-index">02</span><div><h3>Renew before expiration</h3><p>Schedule renewal before expiry to reduce the risk of certificate-related communication failures.</p></div></article>
+            <article class="feature"><span class="feature-index">03</span><div><h3>Manage application trust</h3><p>Distribute the CA certificates and CRLs required by the server’s trust policy.</p></div></article>
+            <article class="feature"><span class="feature-index">04</span><div><h3>Keep your existing PKI</h3><p>Keep certificate issuance in your existing PKI if its interfaces support the required operations.</p></div></article>
           </div>
         </div>
       </section>
@@ -103,58 +103,54 @@ const inquiry = "mailto:contact@trustpoint-labs.com?subject=OPC%20UA%20GDS%20Pus
       <section class="section deployment" id="architecture">
         <div class="shell">
           <div class="section-label"><span class="square"></span> GDS PUSH ARCHITECTURE</div>
-          <div class="deployment-heading"><h2>Connect your PKI to OPC UA servers.</h2></div>
-          <p class="lede">Trustpoint initiates a secure management connection to the OPC UA server. It acts as the CertificateManager client, requests a certificate signing request (CSR), obtains a certificate from the issuing CA and distributes the required certificate and trust material.</p>
-          <figure class="gds-architecture" aria-label="Illustrative OPC UA GDS Push architecture">
-            <div class="gds-topline">ILLUSTRATIVE ON-PREMISES ARCHITECTURE</div>
-            <div class="gds-lanes">
-              <div class="gds-node"><small>ISSUING PKI</small><strong>Certificate Authority</strong><span>Trustpoint local CA or compatible upstream issuing PKI</span></div>
-              <div class="gds-connection"><span>Issuance &amp; trust material</span><b aria-hidden="true">↔</b></div>
-              <div class="gds-node gds-emphasis"><small>OT CERTIFICATE MANAGEMENT</small><strong>Trustpoint</strong><span>CertificateManager client · certificate policy · periodic updates</span></div>
-              <div class="gds-connection"><span>OPC UA GDS Push</span><b aria-hidden="true">↔</b></div>
-              <div class="gds-node"><small>MANAGED APPLICATION</small><strong>OPC UA server</strong><span>ServerConfiguration · application certificate · TrustList</span></div>
-            </div>
-            <div class="gds-peer-branch">
-              <div class="gds-connection"><span>Operational OPC UA connection</span><b aria-hidden="true">↕</b></div>
-              <div class="gds-node"><small>COMMUNICATING PEER</small><strong>SCADA / OPC UA client</strong><span>Application trust must be configured separately</span></div>
-            </div>
-            <figcaption>Trustpoint manages compatible servers directly; a separate Global Discovery Server is not required for this push workflow. Trustpoint is not a full GDS providing application registration and directory services. Trust on communicating peers remains a separate requirement.</figcaption>
-          </figure>
+          <div class="deployment-heading"><h2>How GDS Push connects servers to your PKI</h2></div>
+          <p class="lede">Trustpoint acts as the CertificateManager client. It connects to the server over a secure management connection, requests a certificate signing request (CSR), obtains the certificate from the issuing CA and installs the certificate and required trust material.</p>
+          <figure class="gds-diagram gds-architecture" aria-labelledby="gds-arch-caption">
+          <div class="gds-topline">ILLUSTRATIVE ON-PREMISES ARCHITECTURE</div>
+          <svg class="gds-svg gds-svg-wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 430" role="img" aria-labelledby="gds-arch-wide-title gds-arch-wide-desc" font-family="Open Sans, sans-serif"><title id="gds-arch-wide-title">GDS Push with an upstream issuing CA</title><desc id="gds-arch-wide-desc">Trustpoint initiates a management connection to the OPC UA server. A compatible upstream CA issues certificates. The server communicates with a separately configured OPC UA peer.</desc><defs><marker id="gds-arch-wide-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#004AAD" /></marker></defs><rect x="8" y="12" width="884" height="104" fill="#F7F7F7" stroke="#D9DCE1" stroke-width="1" /><text x="24" y="34" font-size="12" fill="#5D6168" font-weight="700" text-anchor="start">EXISTING ISSUING INFRASTRUCTURE</text><rect x="304" y="46" width="292" height="60" fill="#FFFFFF" stroke="#D9DCE1" stroke-width="1" /><text x="450.0" y="71" font-size="16" fill="#111111" font-weight="700" text-anchor="middle">Upstream issuing CA</text><text x="450.0" y="92" font-size="12" fill="#5D6168" font-weight="400" text-anchor="middle">Certificate issuance / CA trust material</text><rect x="8" y="148" width="884" height="274" fill="#F7F7F7" stroke="#D9DCE1" stroke-width="1" /><text x="24" y="171" font-size="12" fill="#5D6168" font-weight="700" text-anchor="start">OT NETWORK</text><rect x="32" y="192" width="270" height="100" fill="#E8F0FB" stroke="#004AAD" stroke-width="1.5" /><text x="167.0" y="217" font-size="16" fill="#004AAD" font-weight="700" text-anchor="middle">Trustpoint</text><text x="167.0" y="238" font-size="12" fill="#5D6168" font-weight="400" text-anchor="middle">CertificateManager client</text><text x="167.0" y="255" font-size="12" fill="#5D6168" font-weight="400" text-anchor="middle">Certificate policy and updates</text><rect x="598" y="192" width="270" height="100" fill="#FFFFFF" stroke="#D9DCE1" stroke-width="1" /><text x="733.0" y="217" font-size="16" fill="#111111" font-weight="700" text-anchor="middle">OPC UA server</text><text x="733.0" y="238" font-size="12" fill="#5D6168" font-weight="400" text-anchor="middle">ServerConfiguration</text><text x="733.0" y="255" font-size="12" fill="#5D6168" font-weight="400" text-anchor="middle">Application certificate / TrustList</text><rect x="598" y="345" width="270" height="60" fill="#FFFFFF" stroke="#D9DCE1" stroke-width="1" /><text x="733.0" y="370" font-size="16" fill="#111111" font-weight="700" text-anchor="middle">SCADA / OPC UA client</text><text x="733.0" y="391" font-size="12" fill="#5D6168" font-weight="400" text-anchor="middle">Peer trust configured separately</text><path d="M167 192 V132 H450 V106" fill="none" stroke="#004AAD" stroke-width="1.8" marker-end="url(#gds-arch-wide-arrow)" /><text x="292" y="126" font-size="13" fill="#004AAD" font-weight="400" text-anchor="middle">Issuance request / response</text><path d="M302 229 H598" fill="none" stroke="#004AAD" stroke-width="1.8" marker-end="url(#gds-arch-wide-arrow)" /><text x="450" y="219" font-size="14" fill="#004AAD" font-weight="700" text-anchor="middle">OPC UA GDS Push</text><text x="450" y="250" font-size="12" fill="#5D6168" font-weight="400" text-anchor="middle">CSR, certificate, trust list</text><path d="M733 292 V345" fill="none" stroke="#5D6168" stroke-width="1.8" /><text x="718" y="312" font-size="12" fill="#5D6168" font-weight="400" text-anchor="end">Operational OPC UA</text><text x="718" y="328" font-size="12" fill="#5D6168" font-weight="400" text-anchor="end">connection</text></svg>
+          <svg class="gds-svg gds-svg-mobile" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 564" role="img" aria-labelledby="gds-arch-mobile-title gds-arch-mobile-desc" font-family="Open Sans, sans-serif"><title id="gds-arch-mobile-title">GDS Push with an upstream issuing CA</title><desc id="gds-arch-mobile-desc">Trustpoint connects to a compatible issuing CA and initiates GDS Push management of the server. The server communicates with a separately configured peer.</desc><defs><marker id="gds-arch-mobile-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#004AAD" /></marker></defs><rect x="8" y="8" width="324" height="113" fill="#F7F7F7" stroke="#D9DCE1" stroke-width="1" /><text x="22" y="31" font-size="11" fill="#5D6168" font-weight="700" text-anchor="start">EXISTING ISSUING INFRASTRUCTURE</text><rect x="28" y="45" width="284" height="64" fill="#FFFFFF" stroke="#D9DCE1" stroke-width="1" /><text x="170.0" y="70" font-size="16" fill="#111111" font-weight="700" text-anchor="middle">Upstream issuing CA</text><text x="170.0" y="91" font-size="12" fill="#5D6168" font-weight="400" text-anchor="middle">Certificate issuance / CA trust material</text><rect x="8" y="157" width="324" height="399" fill="#F7F7F7" stroke="#D9DCE1" stroke-width="1" /><text x="22" y="181" font-size="11" fill="#5D6168" font-weight="700" text-anchor="start">OT NETWORK</text><rect x="28" y="196" width="284" height="84" fill="#E8F0FB" stroke="#004AAD" stroke-width="1.5" /><text x="170.0" y="221" font-size="16" fill="#004AAD" font-weight="700" text-anchor="middle">Trustpoint</text><text x="170.0" y="242" font-size="12" fill="#5D6168" font-weight="400" text-anchor="middle">CertificateManager client</text><text x="170.0" y="259" font-size="12" fill="#5D6168" font-weight="400" text-anchor="middle">Certificate policy and updates</text><rect x="28" y="343" width="284" height="84" fill="#FFFFFF" stroke="#D9DCE1" stroke-width="1" /><text x="170.0" y="368" font-size="16" fill="#111111" font-weight="700" text-anchor="middle">OPC UA server</text><text x="170.0" y="389" font-size="12" fill="#5D6168" font-weight="400" text-anchor="middle">ServerConfiguration</text><text x="170.0" y="406" font-size="12" fill="#5D6168" font-weight="400" text-anchor="middle">Application certificate / TrustList</text><rect x="28" y="485" width="284" height="61" fill="#FFFFFF" stroke="#D9DCE1" stroke-width="1" /><text x="170.0" y="510" font-size="16" fill="#111111" font-weight="700" text-anchor="middle">SCADA / OPC UA client</text><text x="170.0" y="531" font-size="12" fill="#5D6168" font-weight="400" text-anchor="middle">Peer trust configured separately</text><path d="M170 196 V109" fill="none" stroke="#004AAD" stroke-width="1.8" marker-end="url(#gds-arch-mobile-arrow)" /><rect x="181" y="122" width="147" height="30" fill="#F7F7F7" stroke="none" stroke-width="0" /><text x="188" y="135" font-size="11" fill="#004AAD" font-weight="400" text-anchor="start">Issuance request</text><text x="188" y="148" font-size="11" fill="#004AAD" font-weight="400" text-anchor="start">/ response</text><path d="M170 280 V343" fill="none" stroke="#004AAD" stroke-width="1.8" marker-end="url(#gds-arch-mobile-arrow)" /><text x="184" y="305" font-size="13" fill="#004AAD" font-weight="700" text-anchor="start">GDS Push</text><text x="184" y="321" font-size="11" fill="#5D6168" font-weight="400" text-anchor="start">CSR / cert. / trust list</text><path d="M170 427 V485" fill="none" stroke="#5D6168" stroke-width="1.8" /><text x="184" y="451" font-size="11" fill="#5D6168" font-weight="400" text-anchor="start">Operational OPC UA</text><text x="184" y="466" font-size="11" fill="#5D6168" font-weight="400" text-anchor="start">connection</text></svg>
+          <figcaption id="gds-arch-caption">Example with a compatible upstream issuing CA. Trustpoint can also issue certificates locally (see deployment models below). Trustpoint connects directly to compatible servers; a separate GDS is not required for Push. Application registration and discovery are outside this workflow. Blue arrows indicate management or issuance requests; the gray line is the operational OPC UA connection. Configure trust on communicating peers separately.</figcaption>
+        </figure>
           <ol class="gds-steps">
-            <li><span>01</span><h3>Establish trust</h3><p>Verify the server identity, configure the management credential and grant certificate administration rights.</p></li>
-            <li><span>02</span><h3>Request a certificate</h3><p>Use the server's CSR interface and the appropriate application certificate profile.</p></li>
-            <li><span>03</span><h3>Distribute trust</h3><p>Prepare the CA certificates and CRLs; account for existing trust entries and server limits.</p></li>
-            <li><span>04</span><h3>Deploy &amp; activate</h3><p>Install the issued certificate and apply pending changes when required by the server.</p></li>
-            <li><span>05</span><h3>Verify &amp; renew</h3><p>Check the active certificate, trust list and application connectivity. Plan recurring updates and recovery.</p></li>
+            <li><span>01</span><h3>Establish trust</h3><p>Verify the server’s identity and configure credentials with certificate administration rights.</p></li>
+            <li><span>02</span><h3>Request a certificate</h3><p>Request a CSR from the server and use the appropriate application certificate profile.</p></li>
+            <li><span>03</span><h3>Distribute trust</h3><p>Prepare CA certificates and CRLs, taking existing trust entries and server limits into account.</p></li>
+            <li><span>04</span><h3>Deploy &amp; activate</h3><p>Install the certificate and apply changes if the server requires it.</p></li>
+            <li><span>05</span><h3>Verify &amp; renew</h3><p>Check the active certificate, trust list and connectivity. Plan subsequent updates and recovery.</p></li>
           </ol>
         </div>
       </section>
 
       <section class="section shell" id="deployment-models">
         <div class="section-label"><span class="square"></span> DEPLOYMENT MODELS</div>
-        <h2>Operate certificate management where the servers are reachable.</h2>
-        <p class="lede">OPC UA GDS Push requires network access from the management system to the server's management interface. Deploy Trustpoint within the appropriate OT network boundaries, rather than opening access from every device to a central service.</p>
+        <h2>Machine-level and factory-level deployment</h2>
+        <p class="lede">GDS Push requires network access from Trustpoint to each server’s management interface. Place Trustpoint within the relevant OT network boundary so that devices do not need direct access to a central service.</p>
         <div class="gds-options">
-          <article class="offering-card"><h3>Machine builders</h3><p>Deploy Trustpoint on a machine IPC or edge gateway to manage compatible OPC UA servers inside the machine. Prepare repeatable commissioning and renewal workflows for the delivered machine.</p></article>
-          <article class="offering-card"><h3>Plant operators</h3><p>Operate Trustpoint within a factory network to manage reachable OPC UA servers across machines. Define trust domains, network permissions and operational ownership.</p></article>
-          <article class="offering-card"><h3>Device manufacturers</h3><p>Integrate a suitable OPC UA certificate management interface into your product or validate an existing GDS Push implementation against the intended customer PKI.</p></article>
+          <article class="offering-card"><h3>Machine builders</h3><p>Run Trustpoint on the machine IPC or edge gateway to manage compatible servers. Use the same validated commissioning and renewal workflow for subsequent machines.</p></article>
+          <article class="offering-card"><h3>Plant operators</h3><p>Run Trustpoint in the factory network to manage reachable servers across machines. Define trust domains, network permissions and who operates the service.</p></article>
+          <article class="offering-card"><h3>Device manufacturers</h3><p>Integrate OPC UA certificate management into your product or test its existing GDS Push interface against the intended customer PKI.</p></article>
         </div>
+        <figure class="gds-diagram " aria-labelledby="gds-models-caption">
+          <div class="gds-topline">CA PLACEMENT AND CERTIFICATE MANAGEMENT</div>
+          <div class="gds-model-grid"><svg class="gds-svg " xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 316" role="img" aria-labelledby="gds-local-title gds-local-desc" font-family="Open Sans, sans-serif"><title id="gds-local-title">Local issuing CA</title><desc id="gds-local-desc">Trustpoint issues locally and manages the server.</desc><defs><marker id="gds-local-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#004AAD" /></marker></defs><rect x="8" y="8" width="404" height="300" fill="#F7F7F7" stroke="#D9DCE1" stroke-width="1" /><text x="22" y="32" font-size="17" fill="#111111" font-weight="700" text-anchor="start">Local issuing CA</text><rect x="24" y="91" width="372" height="205" fill="#FFFFFF" stroke="#D9DCE1" stroke-width="1" /><text x="36" y="111" font-size="11" fill="#5D6168" font-weight="700" text-anchor="start">OT ENVIRONMENT</text><rect x="42" y="128" width="336" height="76" fill="#E8F0FB" stroke="#004AAD" stroke-width="1.4" /><text x="210" y="150" font-size="16" fill="#004AAD" font-weight="700" text-anchor="middle">Trustpoint</text><rect x="54" y="162" width="140" height="28" fill="#FFFFFF" stroke="#004AAD" stroke-width="1" /><text x="124" y="180" font-size="12" fill="#004AAD" font-weight="700" text-anchor="middle">Local issuing CA</text><rect x="206" y="162" width="160" height="28" fill="#FFFFFF" stroke="#004AAD" stroke-width="1" /><text x="286" y="180" font-size="12" fill="#004AAD" font-weight="700" text-anchor="middle">CertificateManager</text><path d="M286 204 V246" fill="none" stroke="#004AAD" stroke-width="1.7" marker-end="url(#gds-local-arrow)" /><text x="295" y="229" font-size="12" fill="#004AAD" font-weight="400" text-anchor="start">GDS Push</text><rect x="42" y="246" width="336" height="36" fill="#FFFFFF" stroke="#D9DCE1" stroke-width="1" /><text x="210.0" y="271" font-size="16" fill="#111111" font-weight="700" text-anchor="middle">OPC UA server</text></svg><svg class="gds-svg " xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 316" role="img" aria-labelledby="gds-upstream-title gds-upstream-desc" font-family="Open Sans, sans-serif"><title id="gds-upstream-title">Existing enterprise PKI</title><desc id="gds-upstream-desc">Trustpoint uses a reachable upstream CA for issuance and manages the server in OT.</desc><defs><marker id="gds-upstream-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#004AAD" /></marker></defs><rect x="8" y="8" width="404" height="300" fill="#F7F7F7" stroke="#D9DCE1" stroke-width="1" /><text x="22" y="32" font-size="17" fill="#111111" font-weight="700" text-anchor="start">Existing enterprise PKI</text><rect x="94" y="43" width="232" height="40" fill="#FFFFFF" stroke="#D9DCE1" stroke-width="1" /><text x="210.0" y="68" font-size="16" fill="#111111" font-weight="700" text-anchor="middle">Enterprise CA</text><rect x="24" y="107" width="372" height="189" fill="#FFFFFF" stroke="#D9DCE1" stroke-width="1" /><text x="36" y="127" font-size="11" fill="#5D6168" font-weight="700" text-anchor="start">OT ENVIRONMENT</text><rect x="42" y="138" width="336" height="66" fill="#E8F0FB" stroke="#004AAD" stroke-width="1.5" /><text x="210.0" y="163" font-size="16" fill="#004AAD" font-weight="700" text-anchor="middle">Trustpoint</text><text x="210.0" y="184" font-size="12" fill="#5D6168" font-weight="400" text-anchor="middle">CertificateManager client</text><path d="M210 138 V83" fill="none" stroke="#004AAD" stroke-width="1.7" marker-end="url(#gds-upstream-arrow)" /><text x="222" y="101" font-size="12" fill="#004AAD" font-weight="400" text-anchor="start">Issuance</text><path d="M210 204 V246" fill="none" stroke="#004AAD" stroke-width="1.7" marker-end="url(#gds-upstream-arrow)" /><text x="222" y="229" font-size="12" fill="#004AAD" font-weight="400" text-anchor="start">GDS Push</text><rect x="42" y="246" width="336" height="36" fill="#FFFFFF" stroke="#D9DCE1" stroke-width="1" /><text x="210.0" y="271" font-size="16" fill="#111111" font-weight="700" text-anchor="middle">OPC UA server</text></svg></div>
+          <figcaption id="gds-models-caption">Both models require management access to the OPC UA server. In the upstream model, Trustpoint also needs a reachable, compatible issuing CA.</figcaption>
+        </figure>
         <div class="gds-split">
-          <article><h3>Local issuing CA</h3><p>Issue certificates within the OT environment using Trustpoint's local CA. Suitable for deployments requiring local control and a locally reachable issuer.</p></article>
-          <article><h3>Existing enterprise PKI</h3><p>Use Trustpoint as the OT-facing certificate management layer with a compatible upstream CA integration. Verify certificate profiles, issuance authorization, CA reachability and CRL availability.</p></article>
+          <article><h3>Local issuing CA</h3><p>Use Trustpoint’s local CA when certificate issuance must remain within the OT environment.</p></article>
+          <article><h3>Existing enterprise PKI</h3><p>Keep issuance in an existing PKI and use Trustpoint for server management. Check CA reachability, certificate profiles, issuance authorization and CRL availability.</p></article>
         </div>
       </section>
 
       <section class="highlight" id="security">
         <div class="highlight-inner shell">
           <div class="section-label section-label-light">SECURITY &amp; OPERATIONAL ASSURANCE</div>
-          <div class="highlight-grid"><h2>Renew certificates without losing application trust.</h2><p>Replacing a server certificate affects the applications that communicate with it. A successful certificate upload alone does not demonstrate that the new certificate is active or that production communication still works.</p></div>
+          <div class="highlight-grid"><h2>Operational requirements for certificate renewal</h2><p>After replacing a server certificate, verify that the server uses the new certificate and that its peers still accept it. A successful upload is not sufficient.</p></div>
           <div class="usp-grid">
             <article class="usp-item"><span>01</span><h3>Initial trust &amp; authorization</h3><p>Verify the server before managing it and restrict certificate administration to authorized credentials.</p></article>
             <article class="usp-item"><span>02</span><h3>Application identity</h3><p>Preserve the intended ApplicationUri and required DNS names or IP addresses. Validate the CSR and issued certificate against the chosen profile.</p></article>
-            <article class="usp-item"><span>03</span><h3>Trust-list ownership</h3><p>Identify which entries belong to the certificate management system and which are maintained by other applications or operators. Avoid uncontrolled removal.</p></article>
+            <article class="usp-item"><span>03</span><h3>Trust-list ownership</h3><p>Distinguish entries managed by Trustpoint from those maintained by other applications or operators. Do not remove entries without checking ownership.</p></article>
             <article class="usp-item"><span>04</span><h3>Revocation &amp; CA rollover</h3><p>Plan CRL updates and overlapping CA trust when changing issuers. Confirm communicating peers can accept the replacement chain.</p></article>
-            <article class="usp-item"><span>05</span><h3>Activation &amp; recovery</h3><p>Account for secure-channel interruption, server restart and partial failures. Verify the active state before treating the operation as complete.</p></article>
+            <article class="usp-item"><span>05</span><h3>Activation &amp; recovery</h3><p>Plan for closed secure channels, server restarts and partial failures. Verify the active state before marking the operation complete.</p></article>
             <article class="usp-item"><span>06</span><h3>Device interoperability</h3><p>Validate supported methods, certificate types, security policies, trust-list capacity and firmware-specific restrictions.</p></article>
           </div>
         </div>
@@ -163,11 +159,11 @@ const inquiry = "mailto:contact@trustpoint-labs.com?subject=OPC%20UA%20GDS%20Pus
       <section class="offering section" id="services">
         <div class="shell">
           <div class="section-label"><span class="square"></span> TRUSTPOINT LABS SERVICES</div>
-          <div class="offering-heading"><h2>Engineering for OPC UA certificate lifecycle management.</h2><p class="lede">Start with the OPC UA applications, their existing trust relationships and the required PKI. Define the integration and acceptance criteria for your specific deployment.</p></div>
+          <div class="offering-heading"><h2>OPC UA integration and validation services</h2><p class="lede">Trustpoint Labs assesses your applications, existing trust relationships and PKI, then defines the integration scope and acceptance criteria.</p></div>
           <div class="offering-grid">
-            <article class="offering-card"><span class="offering-index">01</span><h3>PKI &amp; trust architecture</h3><p>Define how OPC UA applications obtain their certificates and establish trust across machines and operational domains.</p><ul><li>Local CA or upstream PKI integration</li><li>Application certificate profiles and identities</li><li>Trust anchors, CRLs and trust domains</li><li>Management credentials and permissions</li><li>CA rollover and key replacement strategy</li></ul></article>
-            <article class="offering-card"><span class="offering-index">02</span><h3>GDS Push integration</h3><p>Connect Trustpoint to the target OPC UA servers and configure the supported certificate management workflows.</p><ul><li>Device and firmware capability assessment</li><li>Secure management connectivity and onboarding</li><li>Certificate and trust-list distribution</li><li>Periodic updates and renewal configuration</li><li>Custom engineering for integration gaps</li></ul></article>
-            <article class="offering-card"><span class="offering-index">03</span><h3>Validation &amp; operational readiness</h3><p>Validate the complete lifecycle on representative endpoints, including failure scenarios and communicating peers.</p><ul><li>Initial installation and renewal tests</li><li>Trust-list limits and existing trust preservation</li><li>Revocation and CA rollover scenarios</li><li>Reconnect, restart and recovery tests</li><li>Documentation and operational handover</li></ul></article>
+            <article class="offering-card"><span class="offering-index">01</span><h3>PKI &amp; trust architecture</h3><p>Specify certificate issuance and application trust across machines and OT domains.</p><ul><li>Local CA or upstream PKI integration</li><li>Application certificate profiles and identities</li><li>Trust anchors, CRLs and trust domains</li><li>Management credentials and permissions</li><li>CA rollover and key replacement strategy</li></ul></article>
+            <article class="offering-card"><span class="offering-index">02</span><h3>GDS Push integration</h3><p>Connect Trustpoint to the target servers and configure supported certificate management operations.</p><ul><li>Device and firmware capability assessment</li><li>Secure management connectivity and onboarding</li><li>Certificate and trust-list distribution</li><li>Periodic updates and renewal configuration</li><li>Custom engineering for integration gaps</li></ul></article>
+            <article class="offering-card"><span class="offering-index">03</span><h3>Validation &amp; operational readiness</h3><p>Test certificate installation, renewal and recovery on representative servers and their communicating peers.</p><ul><li>Initial installation and renewal tests</li><li>Trust-list limits and existing trust preservation</li><li>Revocation and CA rollover scenarios</li><li>Reconnect, restart and recovery tests</li><li>Documentation and operational handover</li></ul></article>
           </div>
         </div>
       </section>
@@ -175,11 +171,11 @@ const inquiry = "mailto:contact@trustpoint-labs.com?subject=OPC%20UA%20GDS%20Pus
       <section class="section shell" id="trustpoint">
         <div class="section-label"><span class="square"></span> THE ROLE OF TRUSTPOINT</div>
         <div class="two-col">
-          <div><h2>Open-source certificate management with native GDS Push.</h2></div>
+          <div><h2>Trustpoint’s GDS Push capabilities</h2></div>
           <div>
-            <p class="open-source-copy">Trustpoint is an open-source industrial PKI and certificate management platform. Its documented GDS Push functionality includes endpoint and capability inspection, server certificate requests and replacement, CA certificate and CRL distribution, and periodic certificate and trust-list updates.</p>
-            <p class="open-source-copy">Trustpoint implements the CertificateManager client role. It does not provide the full GDS application directory, application registration or discovery service, nor does it provide general GDS Pull enrollment. Supported operations depend on the Trustpoint release, OPC UA stack and device firmware.</p>
-            <p class="open-source-copy">Trustpoint Labs provides engineering, integration and separately agreed support around Trustpoint. Additional device-specific workflows or functionality can be scoped as custom engineering.</p>
+            <p class="open-source-copy">Trustpoint is an open-source industrial PKI and certificate management platform. Its documented GDS Push functions include endpoint and capability inspection, server certificate requests and replacement, CA certificate and CRL distribution, and periodic certificate and trust-list updates.</p>
+            <p class="open-source-copy">Trustpoint implements the CertificateManager client role. It does not provide GDS application registration, directory or discovery services, or general GDS Pull enrollment. Supported operations depend on the Trustpoint release, OPC UA stack and device firmware.</p>
+            <p class="open-source-copy">Trustpoint Labs provides engineering, integration and separately agreed support. Device-specific workflows and additional functions can be included in a custom engineering project.</p>
             <div class="actions"><a class="button button-primary" href="/engineering-integration/">Explore engineering services <span aria-hidden="true">→︎</span></a><a class="button button-secondary" href="https://trustpoint.readthedocs.io/en/stable/features/devices/opc_ua_gds.html" target="_blank" rel="noopener noreferrer">GDS Push documentation <span aria-hidden="true">↗︎</span></a></div>
           </div>
         </div>
@@ -188,8 +184,8 @@ const inquiry = "mailto:contact@trustpoint-labs.com?subject=OPC%20UA%20GDS%20Pus
       <section class="section deployment" id="implementation">
         <div class="shell">
           <div class="section-label"><span class="square"></span> IMPLEMENTATION APPROACH</div>
-          <h2>Start with one representative OPC UA server.</h2>
-          <p class="lede">A successful pilot should cover renewal and application communication as well as the initial certificate installation. Extend the deployment only after validating the devices, trust configuration and operational constraints.</p>
+          <h2>Pilot integration and rollout</h2>
+          <p class="lede">Test initial installation, renewal and application communication on one representative server before rolling out the integration. Validate the trust configuration and operational constraints first.</p>
           <div class="deployment-grid">
             <article class="deployment-card"><span>01</span><h3>Assess compatibility</h3><p>Identify the firmware, supported certificate management methods, security policies and trust-list limits.</p></article>
             <article class="deployment-card"><span>02</span><h3>Integrate the PKI</h3><p>Configure Trustpoint, management authentication, certificate profiles and issuing infrastructure.</p></article>
@@ -202,12 +198,12 @@ const inquiry = "mailto:contact@trustpoint-labs.com?subject=OPC%20UA%20GDS%20Pus
       <section class="faq section shell" aria-labelledby="gds-faq">
         <div class="section-label" id="gds-faq"><span class="square"></span> FREQUENTLY ASKED QUESTIONS</div>
         <div class="faq-layout">
-          <h2>Good to know.</h2>
+          <h2>OPC UA GDS Push FAQ</h2>
           <div class="faq-list">
             <details><summary>What is the difference between GDS Push and GDS Pull?<span aria-hidden="true">+</span></summary><p>With Push, a CertificateManager connects to an OPC UA server and administers its certificates and trust lists. With Pull, an application initiates requests to a certificate management service. Trustpoint's OPC UA integration focuses on Push.</p></details>
-            <details><summary>Do we need a separate Global Discovery Server?<span aria-hidden="true">+</span></summary><p>No, not for direct GDS Push with Trustpoint. A separate GDS may still be needed for application directory, registration or discovery functions. Trustpoint does not implement those GDS server functions.</p></details>
-            <details><summary>Does every OPC UA server support GDS Push?<span aria-hidden="true">+</span></summary><p>No. OPC UA support alone does not establish support for remote certificate administration. The required Part 12 interfaces, security policies, certificate groups and firmware must be checked for each target.</p></details>
-            <details><summary>Can you integrate Siemens S7-1500 or other industrial controllers?<span aria-hidden="true">+</span></summary><p>Siemens S7-1500 controllers with appropriate GDS Push support are candidates for integration. The exact CPU, firmware, configuration and available certificate management operations must be validated. Other vendors and software stacks are assessed on the same basis.</p></details>
+            <details><summary>Do we need a separate Global Discovery Server?<span aria-hidden="true">+</span></summary><p>No. Trustpoint connects directly to compatible servers for GDS Push. If you also need application registration, directory or discovery functions, a separate GDS may be necessary.</p></details>
+            <details><summary>Does every OPC UA server support GDS Push?<span aria-hidden="true">+</span></summary><p>No. Support for OPC UA does not imply support for GDS Push. Check the Part 12 interfaces, security policies, certificate groups and firmware of each target server.</p></details>
+            <details><summary>Can you integrate Siemens S7-1500 or other industrial controllers?<span aria-hidden="true">+</span></summary><p>Siemens S7-1500 controllers with GDS Push support are candidates. Integration requires checking the CPU, firmware, configuration and available certificate management operations. The same checks apply to other vendors and OPC UA stacks.</p></details>
             <details><summary>Can the OPC UA server keep its private key?<span aria-hidden="true">+</span></summary><p>The CSR-based workflow can issue a certificate without transferring the server's private key to the CertificateManager. Key reuse, regeneration and storage protection depend on server capabilities and the selected policy.</p></details>
             <details><summary>Will certificate renewal interrupt OPC UA communication?<span aria-hidden="true">+</span></summary><p>It can. Applying changes may close secure channels or restart a server. Reconnection, peer trust and the operational impact must be tested on the target firmware. Uninterrupted operation cannot be assumed.</p></details>
             <details><summary>Can we integrate our existing CA or operate offline?<span aria-hidden="true">+</span></summary><p>Trustpoint can be deployed locally without permanent cloud connectivity. Issuance requires a suitable reachable CA. An upstream integration must support the required issuance and trust-material workflows; a local issuing CA is an alternative for isolated environments.</p></details>
@@ -219,8 +215,8 @@ const inquiry = "mailto:contact@trustpoint-labs.com?subject=OPC%20UA%20GDS%20Pus
         <div class="shell">
           <div class="section-label"><span class="square"></span> DISCUSS YOUR PROJECT</div>
           <div class="contact-grid">
-            <div class="contact-copy"><h2>Make OPC UA certificate renewal part of normal operations.</h2><p class="lede">Tell us which OPC UA servers you operate, how certificates are managed today and which lifecycle operations you want to automate. We can scope a representative integration and validation project.</p><p class="contact-email"><a href={inquiry}>contact@trustpoint-labs.com</a></p></div>
-            <div class="contact-panel"><h3>What we need to understand</h3><ul class="gds-contact-list"><li>Device models, OPC UA stacks and firmware versions</li><li>Number of servers and communicating applications</li><li>Existing CA, certificate profiles and trust lists</li><li>Network segmentation and management access</li><li>Renewal intervals, maintenance windows and recovery requirements</li></ul><div class="actions"><a class="button button-primary" href={inquiry}>Discuss OPC UA GDS Push <span aria-hidden="true">→︎</span></a><a class="button button-secondary" href="/#contact">Use the contact form <span aria-hidden="true">→︎</span></a></div></div>
+            <div class="contact-copy"><h2>Plan your OPC UA certificate management project</h2><p class="lede">Tell us which OPC UA servers you operate, how you manage their certificates today and which operations you want to automate. This information helps define the scope of an integration and validation project.</p><p class="contact-email"><a href={inquiry}>contact@trustpoint-labs.com</a></p></div>
+            <div class="contact-panel"><h3>Information for the initial assessment</h3><ul class="gds-contact-list"><li>Device models, OPC UA stacks and firmware versions</li><li>Number of servers and communicating applications</li><li>Existing CA, certificate profiles and trust lists</li><li>Network segmentation and management access</li><li>Renewal intervals, maintenance windows and recovery requirements</li></ul><div class="actions"><a class="button button-primary" href={inquiry}>Discuss OPC UA GDS Push <span aria-hidden="true">→︎</span></a><a class="button button-secondary" href="/#contact">Use the contact form <span aria-hidden="true">→︎</span></a></div></div>
           </div>
         </div>
       </section>
@@ -236,19 +232,13 @@ const inquiry = "mailto:contact@trustpoint-labs.com?subject=OPC%20UA%20GDS%20Pus
     .breadcrumb ol { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; font-size: 13px; color: var(--muted); }
     .breadcrumb li + li::before { content: "/"; margin-right: 8px; color: var(--line); }
     .breadcrumb a:hover, .breadcrumb a:focus-visible { color: var(--trustpoint-blue); }
-    .gds-architecture { margin: 40px 0 32px; padding: 28px; background: var(--white); border: 1px solid var(--line); }
-    .gds-topline { color: var(--trustpoint-blue); font-size: 12px; font-weight: 700; letter-spacing: .07em; margin-bottom: 24px; }
-    .gds-lanes, .gds-peer-branch { display: grid; grid-template-columns: minmax(0,1fr) minmax(85px,.42fr) minmax(0,1fr) minmax(85px,.42fr) minmax(0,1fr); align-items: stretch; }
-    .gds-node { min-width: 0; display: flex; flex-direction: column; gap: 8px; padding: 18px; border: 1px solid var(--line); background: var(--white); overflow-wrap: anywhere; }
-    .gds-node small { color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: .05em; }
-    .gds-node strong { font-size: 19px; line-height: 1.3; color: var(--black); }
-    .gds-node span { font-size: 14px; line-height: 1.5; color: var(--muted); }
-    .gds-emphasis { border-color: var(--trustpoint-blue); border-top: 3px solid var(--trustpoint-blue); }
-    .gds-connection { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 4px; padding: 8px 4px; text-align: center; color: var(--trustpoint-blue); }
-    .gds-connection span { font-size: 11px; line-height: 1.4; overflow-wrap: anywhere; }
-    .gds-connection b { font-size: 24px; font-weight: 400; line-height: 1; }
-    .gds-peer-branch > div { grid-column: 5; }
-    .gds-architecture figcaption { margin-top: 20px; color: var(--muted); font-size: 13px; line-height: 1.6; }
+    .gds-diagram { margin: 40px 0 32px; padding: 28px; background: var(--white); border: 1px solid var(--line); min-width: 0; }
+    .gds-topline { color: var(--trustpoint-blue); font-size: 12px; font-weight: 700; letter-spacing: .07em; margin-bottom: 20px; }
+    .gds-svg { display: block; width: 100%; height: auto; min-width: 0; }
+    .gds-svg-mobile { display: none; }
+    .gds-life-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; }
+    .gds-model-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; }
+    .gds-diagram figcaption { margin-top: 20px; color: var(--muted); font-size: 13px; line-height: 1.6; }
     .gds-steps { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 24px; padding: 0; margin: 32px 0 0; list-style: none; }
     .gds-steps li { padding-top: 18px; border-top: 2px solid var(--trustpoint-blue); }
     .gds-steps li > span { color: var(--trustpoint-blue); font-weight: 700; font-size: 13px; }
@@ -260,13 +250,15 @@ const inquiry = "mailto:contact@trustpoint-labs.com?subject=OPC%20UA%20GDS%20Pus
     .gds-contact-list { margin: 24px 0; padding-left: 20px; line-height: 1.7; }
     .gds-contact-list li + li { margin-top: 8px; }
     @media (max-width: 1000px) {
-      .gds-lanes, .gds-peer-branch { grid-template-columns: 1fr; }
-      .gds-lanes .gds-connection b { transform: rotate(90deg); }
-      .gds-peer-branch > div { grid-column: 1; }
+      .gds-svg-wide { display: none; }
+      .gds-svg-mobile { display: block; max-width: 440px; margin-inline: auto; }
       .gds-steps { grid-template-columns: repeat(2,minmax(0,1fr)); }
     }
     @media (max-width: 700px) {
-      .gds-architecture { padding: 16px; }
+      .gds-diagram { padding: 12px; }
+      .gds-life-grid, .gds-model-grid { grid-template-columns: 1fr; gap: 12px; }
+      .gds-life-grid .gds-svg { max-width: 380px; margin-inline: auto; }
+      .gds-model-grid .gds-svg { max-width: 440px; margin-inline: auto; }
       .gds-steps, .gds-options, .gds-split { grid-template-columns: 1fr; gap: 20px; }
     }
   </style>
