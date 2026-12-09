@@ -61,23 +61,17 @@ import "../styles/global.css";
         <div class="engineering-hero-grid">
           <div>
             <h1>
-              Certificate management engineering &amp; integration for industrial environments.
+              Industrial PKI engineering &amp; integration.
             </h1>
           </div>
 
           <div>
             <p class="engineering-lede">
-              Industrial organizations need more than certificate issuance. They need
-              enrollment, deployment, renewal, trust management and revocation across
-              heterogeneous devices, applications and operational domains. Trustpoint Labs
-              helps design, integrate and automate these certificate lifecycle workflows in
-              real OT environments.
+              Trustpoint Labs designs and integrates certificate management for industrial devices, applications and OT networks. We automate enrollment, deployment, renewal, trust management and revocation where the target systems support these operations.
             </p>
 
             <p class="engineering-note">
-              We work vendor-independently with existing PKI platforms, industrial devices
-              and applications. Trustpoint is an open-source certificate management platform
-              that can complement enterprise PKI rather than replace it outright. 
+              We work with existing PKI platforms and device interfaces, independent of vendor. The open-source Trustpoint platform can complement an existing enterprise PKI. 
               <a class="engineering-inline-link" href="https://github.com/Trustpoint-Project/trustpoint" target="_blank" rel="noopener noreferrer">Explore the open-source project <span aria-hidden="true">↗</span></a>
             </p>
           </div>
@@ -108,19 +102,28 @@ import "../styles/global.css";
               PROJECT JOURNEY
             </div>
 
-            <h2>From PKI assessment to operational handover.</h2>
-            <p>Whether you need to connect an existing certificate authority to industrial devices, automate renewal, or establish machine identities for a new product, we structure the work around your technical constraints and agreed outcomes.</p>
+            <h2>How an integration project works.</h2>
+            <p>Each project starts with the devices, existing PKI and operating constraints. We agree the scope and acceptance criteria before implementation.</p>
+
+
+            <figure class="engineering-diagram" aria-labelledby="journey-diagram-caption">
+              <div class="engineering-diagram-label">PROJECT STAGES</div>
+              <ol class="eng-flow eng-journey-flow">
+                <li class="eng-node"><small>01</small><strong>Assess &amp; design</strong><span>Architecture and scope</span></li>
+                <li class="eng-node eng-node-primary"><small>02</small><strong>Implement</strong><span>Configured interfaces and workflows</span></li>
+                <li class="eng-node"><small>03</small><strong>Validate</strong><span>Acceptance tests and deployment</span></li>
+                <li class="eng-node"><small>04</small><strong>Hand over</strong><span>Documentation and responsibilities</span></li>
+              </ol>
+              <figcaption id="journey-diagram-caption">Typical sequence. The scope, deliverables and acceptance criteria are agreed for each project.</figcaption>
+            </figure>
 
             <div class="journey-list">
               <article class="journey-item">
                 <span class="journey-index">01</span>
                 <div>
-                  <h3>Assess & Design</h3>
+                  <h3>Assessment &amp; design</h3>
                   <p>
-                    We assess devices, applications, existing PKI, trust boundaries,
-                    network restrictions and security requirements. Where relevant,
-                    we consider applicable standards and regulatory requirements
-                    when designing the integration.
+                    We assess device interfaces, applications, existing PKI, trust boundaries, network restrictions and security requirements. The design takes relevant standards and regulatory requirements into account.
                   </p>
 
                   <h4>Typical deliverables</h4>
@@ -136,12 +139,9 @@ import "../styles/global.css";
               <article class="journey-item">
                 <span class="journey-index">02</span>
                 <div>
-                  <h3>Integrate & Implement</h3>
+                  <h3>Integration &amp; implementation</h3>
                   <p>
-                    We configure Trustpoint, integrate connected PKI systems,
-                    implement enrollment and lifecycle workflows and develop
-                    custom connectors or automation where necessary. Delivery can
-                    be independent or in collaboration with customer teams.
+                    We configure Trustpoint where suitable, connect the issuing PKI and implement the agreed certificate workflows. Custom connectors and automation are developed where needed, independently or with customer teams.
                   </p>
 
                   <h4>Typical deliverables</h4>
@@ -157,14 +157,9 @@ import "../styles/global.css";
               <article class="journey-item">
                 <span class="journey-index">03</span>
                 <div>
-                  <h3>Validate & Deploy</h3>
+                  <h3>Validation &amp; deployment</h3>
                   <p>
-                    We validate the integration against project-specific acceptance
-                    criteria, including functional behavior, device interoperability
-                    and certificate lifecycle workflows, and prepare the deployment
-                    for the agreed operational environment. Extensive security
-                    assessments, penetration tests and formal conformity assessments
-                    require separate agreement.
+                    We test the agreed workflows, device interoperability and functional behavior against the acceptance criteria, then prepare the deployment for the target environment. Extensive security assessments, penetration tests and formal conformity assessments require separate agreement.
                   </p>
 
                   <h4>Typical deliverables</h4>
@@ -180,13 +175,9 @@ import "../styles/global.css";
               <article class="journey-item">
                 <span class="journey-index">04</span>
                 <div>
-                  <h3>Handover & Operate</h3>
+                  <h3>Operational handover</h3>
                   <p>
-                    We document the implementation, provide operational guidance
-                    and conduct a project-specific handover. The customer or their
-                    designated provider remains responsible for operations. Optional
-                    support and SLA agreements, as well as additional workshops or
-                    training, are available separately.
+                    We document the implementation and hand it over with operational guidance. The customer or designated provider operates the system. Support agreements, additional workshops and training are available separately.
                   </p>
 
                   <h4>Typical deliverables</h4>
@@ -207,17 +198,41 @@ import "../styles/global.css";
               INTEGRATION
             </div>
 
-            <h2>Integrate industrial certificate operations with your existing infrastructure.</h2>
+            <h2>Connect industrial devices to your PKI.</h2>
 
             <p>
-              Industrial certificate automation must work across different devices,
-              vendors, authorities and operational networks. We take a vendor-independent,
-              open-standards-first approach to connecting IT and OT infrastructure. Trustpoint
-              can serve as a local certificate lifecycle layer, an enrollment and renewal
-              coordinator, or a companion to an existing issuing PKI. The actual architecture
-              depends on device capabilities, network segmentation and connectivity requirements.
+              We use open standards where the devices and PKI support them. Trustpoint can manage certificates within an OT network, issue them through a local CA or handle supported enrollment workflows with an existing issuing PKI. Device interfaces, network boundaries and CA reachability determine the architecture.
               <a class="engineering-inline-link" href="/use-cases/">Explore our application areas <span aria-hidden="true">→</span></a>
             </p>
+
+
+            <figure class="engineering-diagram" aria-labelledby="integration-diagram-caption">
+              <div class="engineering-diagram-label">ILLUSTRATIVE PKI INTEGRATION</div>
+              <div class="eng-arch-grid">
+                <div class="eng-arch-panel">
+                  <div class="eng-panel-heading"><small>A</small><strong>Local issuance</strong></div>
+                  <p class="eng-local-note">No external issuer required. Trustpoint signs certificates within the OT environment.</p>
+                  <div class="eng-boundary">
+                    <small class="eng-boundary-label">OT ENVIRONMENT</small>
+                    <div class="eng-node eng-node-primary"><small>PKI &amp; CERTIFICATE MANAGEMENT</small><strong>Trustpoint CA</strong><span>Local issuance and lifecycle workflows</span></div>
+                    <div class="eng-link"><span aria-hidden="true">↕</span><small>Enrollment / certificate delivery</small></div>
+                    <div class="eng-node"><small>MANAGED ENDPOINTS</small><strong>Industrial devices &amp; applications</strong><span>Controllers, gateways and OT services</span></div>
+                  </div>
+                </div>
+                <div class="eng-arch-panel">
+                  <div class="eng-panel-heading"><small>B</small><strong>Existing issuing PKI</strong></div>
+                  <div class="eng-node"><small>EXTERNAL ISSUER</small><strong>Customer CA</strong><span>Signs certificates under customer policy</span></div>
+                  <div class="eng-link"><span aria-hidden="true">↕</span><small>Compatible CA interface</small></div>
+                  <div class="eng-boundary">
+                    <small class="eng-boundary-label">OT ENVIRONMENT</small>
+                    <div class="eng-node eng-node-primary"><small>CERTIFICATE MANAGEMENT</small><strong>Trustpoint RA</strong><span>Supported enrollment and lifecycle workflows</span></div>
+                    <div class="eng-link"><span aria-hidden="true">↕</span><small>Enrollment / certificate delivery</small></div>
+                    <div class="eng-node"><small>MANAGED ENDPOINTS</small><strong>Industrial devices &amp; applications</strong><span>Controllers, gateways and OT services</span></div>
+                  </div>
+                </div>
+              </div>
+              <figcaption id="integration-diagram-caption">The endpoint interface and issuing CA are selected for the deployment. In RA mode, the upstream CA must be reachable for issuance and renewal. Device-specific adapters and workflows may require additional engineering.</figcaption>
+            </figure>
 
             <div class="capability-grid">
               <article class="capability-card">
@@ -226,28 +241,28 @@ import "../styles/global.css";
               </article>
 
               <article class="capability-card">
-                <h3>REST & API integration</h3>
-                <p>Connect applications and automation workflows to Trustpoint through supported APIs.</p>
+                <h3>REST API integration</h3>
+                <p>Connect applications and automation workflows through supported Trustpoint APIs.</p>
               </article>
 
               <article class="capability-card">
-                <h3>OPC UA / GDS</h3>
-                <p>Integrate Trustpoint into OPC UA certificate-management and GDS-based environments.</p>
+                <h3>OPC UA GDS Push</h3>
+                <p>Integrate certificate and trust-list management with compatible OPC UA servers using GDS Push.</p>
               </article>
 
               <article class="capability-card">
-                <h3>Enterprise PKI & RA integration</h3>
-                <p>Integrate Trustpoint with external CAs, RAs and certificate management platforms, including relevant architecture, configuration and interface workflows.</p>
+                <h3>Enterprise PKI &amp; RA integration</h3>
+                <p>Connect Trustpoint to compatible external CAs, RAs and certificate management platforms. Define the interfaces, issuance policy and configuration.</p>
               </article>
 
               <article class="capability-card">
                 <h3>Device onboarding</h3>
-                <p>Implement secure onboarding and certificate lifecycle workflows for connected devices across our application areas.</p>
+                <p>Implement device authentication, onboarding and certificate lifecycle workflows for the agreed devices.</p>
               </article>
 
               <article class="capability-card">
-                <h3>Legacy & restricted environments</h3>
-                <p>Integrate legacy devices and systems in segmented, restricted-connectivity or air-gapped environments, including cases without modern enrollment interfaces.</p>
+                <h3>Legacy &amp; restricted environments</h3>
+                <p>Integrate legacy devices and systems in segmented or air-gapped networks, including devices without standard enrollment interfaces. Issuance and renewal require a reachable CA.</p>
               </article>
             </div>
           </section>
@@ -257,13 +272,9 @@ import "../styles/global.css";
               <span class="square"></span>
               INDUSTRIAL PKI CONSULTING
             </div>
-            <h2>Plan machine identities and trust before deployment.</h2>
+            <h2>Industrial PKI architecture and security requirements.</h2>
             <p>
-              Industrial operators and equipment manufacturers need certificate policies,
-              device onboarding strategies and trust models that fit long-lived OT assets.
-              We help assess the current situation, identify integration constraints and
-              develop a practical industrial PKI architecture without requiring a specific
-              PKI vendor or deployment platform.
+              We help operators and equipment manufacturers define certificate policies, device onboarding and trust models for long-lived OT assets. The assessment identifies integration constraints and produces an architecture without requiring a particular PKI vendor or platform.
             </p>
             <div class="capability-grid">
               <article class="capability-card">
@@ -276,7 +287,7 @@ import "../styles/global.css";
               </article>
             </div>
             <p>
-              Assessment scope and report format are agreed for each engagement. Consulting can be delivered independently or as the first phase of an engineering project; implementation is scoped separately. <a class="engineering-inline-link" href="/#contact">Discuss an industrial PKI assessment <span aria-hidden="true">→</span></a>
+              We agree the assessment scope and report format for each engagement. Consulting is available independently or as the first stage of a project. Implementation is scoped separately. <a class="engineering-inline-link" href="/#contact">Discuss an industrial PKI assessment <span aria-hidden="true">→</span></a>
             </p>
           </section>
 
@@ -286,22 +297,17 @@ import "../styles/global.css";
               CUSTOM ENGINEERING
             </div>
 
-            <h2>Build custom PKI integrations where standards are not enough.</h2>
+            <h2>Custom connectors, workflows and product integration.</h2>
 
             <p>
-              Legacy devices, proprietary interfaces and specialized operational workflows
-              do not always fit standard certificate enrollment mechanisms. We develop
-              customer-specific connectors, device integrations and automation for the
-              agreed PKI architecture. Where Trustpoint is used, reusable improvements
-              can be contributed to the open-source project; proprietary extensions
-              can remain separate, subject to agreed licensing and ownership terms.
+              Devices without standard enrollment interfaces may need adapters or custom automation. We develop the connectors and workflows required for the agreed architecture. Reusable Trustpoint improvements can be contributed upstream; proprietary extensions can remain separate under agreed licensing and ownership terms.
             </p>
 
             <ul class="engineering-list">
               <li>Custom connectors and plugins</li>
               <li>Customer-specific APIs</li>
               <li>Device-specific onboarding logic</li>
-              <li>Web-UI Automation profiles</li>
+              <li>Web UI automation profiles where applicable</li>
               <li>Proprietary device interfaces</li>
               <li>Customer-specific workflows</li>
               <li>Custom deployment automation</li>
@@ -310,12 +316,10 @@ import "../styles/global.css";
 
             <h3 id="oem-white-label">OEM &amp; White Label</h3>
             <p>
-              Integrate Trustpoint into customer-specific products and branded solutions. Each engagement defines its product workflows, branding, licensing, ownership and handover. Support for modified builds, ongoing maintenance and compatibility updates are not included automatically and must be agreed separately.
+              We integrate Trustpoint into OEM products and branded solutions. Product workflows, branding, licensing, ownership and handover are agreed individually. Support for modified builds, ongoing maintenance and compatibility updates require separate agreement.
             </p>
             <p>
-              Custom extensions are validated against the agreed scope and
-              acceptance criteria. Ongoing maintenance and compatibility updates
-              can be arranged separately.
+              We validate custom extensions against the agreed scope and acceptance criteria.
             </p>
           </section>
 
@@ -325,13 +329,13 @@ import "../styles/global.css";
               INTEGRATION SCENARIOS
             </div>
 
-            <h2>Industrial PKI integration scenarios.</h2>
-            <p>Examples of problems we can address using Trustpoint or other suitable PKI technologies. These are illustrative applications, not customer project references.</p>
+            <h2>Typical integration projects.</h2>
+            <p>These examples illustrate where Trustpoint or other suitable PKI technologies can be used. They are not customer project references.</p>
 
             <div class="project-grid">
               <article class="project-card">
                 <span>01</span>
-                <h3>Enterprise PKI Integration</h3>
+                <h3>Enterprise PKI integration</h3>
                 <p>
                   Connect industrial certificate workflows with existing enterprise CAs,
                   registration processes and lifecycle policies, using Trustpoint where suitable.
@@ -340,7 +344,7 @@ import "../styles/global.css";
 
               <article class="project-card">
                 <span>02</span>
-                <h3>Industrial Device Enrollment</h3>
+                <h3>Industrial device enrollment</h3>
                 <p>
                   Replace manual certificate provisioning with enrollment and renewal
                   workflows using EST, CMP or device-supported alternatives.
@@ -349,19 +353,17 @@ import "../styles/global.css";
 
               <article class="project-card">
                 <span>03</span>
-                <h3>OPC UA Certificate Management</h3>
+                <h3>OPC UA certificate management</h3>
                 <p>
-                  Reduce manual certificate handling by integrating compatible OPC UA
-                  applications with GDS-based certificate-management workflows.
+                  Reduce manual certificate handling through GDS Push on compatible OPC UA servers.
                 </p>
               </article>
 
               <article class="project-card">
                 <span>04</span>
-                <h3>Brownfield Device Integration</h3>
+                <h3>Brownfield device integration</h3>
                 <p>
-                  Address legacy devices lacking standard enrollment interfaces with
-                  validated device-specific workflows, including Web-UI Automation where supported.
+                  Integrate devices without standard enrollment interfaces using validated device-specific workflows, including web UI automation where supported.
                 </p>
               </article>
             </div>
@@ -377,14 +379,10 @@ import "../styles/global.css";
               DELIVERABLES
             </div>
 
-            <h2>What an engagement can produce.</h2>
+            <h2>Project deliverables and acceptance.</h2>
 
             <p>
-              Typical deliverables may include an agreed target architecture, configured
-              deployment and interfaces, functional and interoperability validation
-              results, technical documentation and handover. Deliverables and acceptance
-              criteria are agreed for each assignment; source code and development assets
-              are handed over as contractually agreed.
+              We agree deliverables and acceptance criteria for each project. Typical outputs include the architecture, configured deployment, implemented interfaces, test results and documentation. Source code and development assets are handed over as contractually agreed.
             </p>
 
             <ul class="engineering-list two-column-list">
@@ -406,13 +404,30 @@ import "../styles/global.css";
               ENGINEERING VS. SUPPORT
             </div>
 
-            <h2>Build and change vs. restore and troubleshoot.</h2>
+            <h2>Engineering, support and operational responsibility.</h2>
+
+
+            <figure class="engineering-diagram" aria-labelledby="handover-diagram-caption">
+              <div class="engineering-diagram-label">RESPONSIBILITY AFTER HANDOVER</div>
+              <div class="eng-handover-flow">
+                <div class="eng-node eng-node-primary"><small>PROJECT WORK</small><strong>Engineering &amp; integration</strong><span>Design, implementation and validation</span></div>
+                <div class="eng-arrow" aria-hidden="true"><span>→</span></div>
+                <div class="eng-node"><small>AGREED HANDOVER</small><strong>Technical handover</strong><span>Documentation and operational guidance</span></div>
+                <div class="eng-arrow" aria-hidden="true"><span>→</span></div>
+                <div class="eng-node"><small>ONGOING RESPONSIBILITY</small><strong>Customer / operator</strong><span>Operates the deployed system</span></div>
+              </div>
+              <div class="eng-support-branch">
+                <div class="eng-link eng-link-optional"><span aria-hidden="true">↕</span><small>Separate support agreement</small></div>
+                <div class="eng-node eng-node-optional"><small>OPTIONAL</small><strong>Trustpoint Labs support</strong><span>Agreed technical assistance and troubleshooting</span></div>
+              </div>
+              <figcaption id="handover-diagram-caption">Support does not transfer operational responsibility. New integrations and changes are separately scoped engineering work.</figcaption>
+            </figure>
 
             <div class="compare-grid">
               <article class="compare-card">
-                <h3>Engineering & Integration</h3>
+                <h3>Engineering &amp; integration</h3>
                 <p>
-                  Designs and integrates industrial PKI architectures, automates machine identities and develops custom solutions using Trustpoint or other suitable technology.
+                  Engineering covers new deployments, changes and custom development using Trustpoint or other suitable technology.
                 </p>
                 <ul>
                   <li>New integrations</li>
@@ -425,12 +440,9 @@ import "../styles/global.css";
               </article>
 
               <article class="compare-card">
-                <h3>Commercial Support</h3>
+                <h3>Commercial support</h3>
                 <p>
-                  Provides agreed technical assistance, troubleshooting and
-                  incident resolution under optional support or SLA contracts.
-                  The customer or designated operator retains operational responsibility;
-                  managed operations are not currently offered.
+                  Support covers agreed technical assistance and incident troubleshooting under a separate support or SLA agreement. The customer or designated provider retains operational responsibility. Managed operations are not offered.
                 </p>
                 <a class="engineering-inline-link" href="/support/">
                   Learn about commercial support
@@ -446,14 +458,10 @@ import "../styles/global.css";
               START A PROJECT
             </div>
 
-            <h2>Let's discuss your project.</h2>
+            <h2>Discuss your PKI integration project.</h2>
 
             <p>
-              Tell us which certificates, devices or PKI integration problems you need
-              to solve. Contact us to discuss your environment, technical objectives
-              and integration requirements. Scope, deliverables, acceptance criteria
-              and customer and supplier responsibilities are agreed for each engagement.
-              Detailed assessments, consulting and workshops can be scoped separately.
+              Tell us which devices and applications need certificates, which PKI you use and which workflows you want to automate. We agree scope, deliverables, acceptance criteria and responsibilities for each project. Detailed assessments, consulting and workshops can be commissioned separately.
             </p>
 
             <a class="button button-primary" href="/#contact">
@@ -547,11 +555,13 @@ import "../styles/global.css";
       }
 
       .engineering-sidebar {
+        min-width: 0;
         position: relative;
         padding-top: 58px;
       }
 
       .engineering-sidebar nav {
+        min-width: 0;
         position: sticky;
         top: 28px;
         display: flex;
@@ -745,7 +755,7 @@ import "../styles/global.css";
       @media (max-width: 920px) {
         .engineering-hero-grid,
         .engineering-layout {
-          grid-template-columns: 1fr;
+          grid-template-columns: minmax(0, 1fr);
         }
 
         .engineering-sidebar {
@@ -795,6 +805,65 @@ import "../styles/global.css";
           grid-template-columns: 1fr;
           gap: 12px;
         }
+      }
+
+      /* Responsive diagrams: real text, no external assets or runtime code. */
+      .engineering-diagram {
+        margin: 36px 0 0;
+        padding: 22px;
+        border: 1px solid var(--line, #D9DCE1);
+        background: #fff;
+        container-type: inline-size;
+        font-family: "Open Sans", sans-serif;
+      }
+      .engineering-diagram-label {
+        margin-bottom: 20px;
+        color: var(--trustpoint-blue, #004AAD);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: .07em;
+      }
+      .engineering-diagram figcaption { margin-top: 20px; font-size: 13px; line-height: 1.6; color: var(--muted, #5D6168); }
+      .eng-node { display: flex; flex-direction: column; justify-content: center; gap: 7px; min-width: 0; padding: 15px; border: 1px solid #D9DCE1; background: #fff; overflow-wrap: anywhere; }
+      .eng-node small, .eng-boundary-label { font-size: 10px; font-weight: 700; color: #5D6168; letter-spacing: .04em; line-height: 1.4; }
+      .eng-node strong { color: #111; font-size: 16px; font-weight: 700; line-height: 1.35; }
+      .eng-node > span { color: #5D6168; font-size: 13px; line-height: 1.5; }
+      .eng-node-primary { background: #EAF1FB; border-color: #004AAD; }
+      .eng-node-primary strong { color: #004AAD; }
+      .eng-flow { display: grid; grid-template-columns: minmax(0, 1fr); list-style: none; gap: 28px; margin: 0; padding: 0; }
+      .eng-journey-flow > li { position: relative; }
+      .eng-journey-flow > li:not(:last-child)::after { content: "↓"; position: absolute; left: 50%; top: calc(100% + 2px); transform: translateX(-50%); color: #004AAD; font-size: 18px; line-height: 22px; }
+      .eng-arch-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+      .eng-arch-panel { min-width: 0; display: flex; flex-direction: column; justify-content: flex-end; padding: 14px; border: 1px solid #D9DCE1; }
+      .eng-panel-heading { display: flex; align-items: baseline; gap: 9px; margin: 0 0 14px; }
+      .eng-local-note { margin: 0 0 14px; color: #5D6168; font-size: 13px; line-height: 1.5; }
+      .eng-panel-heading small { font-size: 12px; font-weight: 700; color: #004AAD; }
+      .eng-panel-heading strong { font-size: 16px; line-height: 1.35; }
+      .eng-boundary { display: flex; flex-direction: column; padding: 12px; background: #F7F7F7; border: 1px solid #D9DCE1; }
+      .eng-boundary-label { display: block; margin-bottom: 10px; }
+      .eng-link { display: flex; flex-direction: column; gap: 3px; align-items: center; justify-content: center; min-height: 54px; padding: 6px 0; text-align: center; color: #004AAD; }
+      .eng-link > span { font-size: 23px; line-height: 1; }
+      .eng-link small { font-size: 11px; line-height: 1.35; color: #004AAD; }
+      .eng-handover-flow { display: grid; grid-template-columns: minmax(0, 1fr); }
+      .eng-arrow { display: grid; place-items: center; min-height: 28px; color: #004AAD; font-size: 20px; }
+      .eng-arrow span { transform: rotate(90deg); }
+      .eng-support-branch { min-width: 0; }
+      .eng-node-optional { border: 1px dashed #004AAD; }
+      @container (min-width: 520px) {
+        .eng-arch-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .eng-arch-panel:first-child .eng-local-note { margin-bottom: auto; padding-bottom: 14px; }
+      }
+      @container (min-width: 630px) {
+        .eng-journey-flow { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+        .eng-journey-flow > li:not(:last-child)::after { content: "→"; left: calc(100% + 2px); top: 50%; transform: translateY(-50%); width: 20px; text-align: center; }
+        .eng-handover-flow { grid-template-columns: minmax(0,1fr) 24px minmax(0,1fr) 24px minmax(0,1fr); }
+        .eng-arrow span { transform: none; }
+        .eng-support-branch { width: calc((100% - 48px) / 3); margin-left: auto; }
+      }
+      @media (max-width: 640px) {
+        .engineering-diagram { padding: 14px; }
+        .eng-arch-panel { padding: 10px; }
+        .eng-boundary { padding: 10px; }
       }
     </style>
 
