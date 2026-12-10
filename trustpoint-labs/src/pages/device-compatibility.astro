@@ -8,36 +8,23 @@ import "@fontsource/open-sauce-one/600.css";
 import "@fontsource/open-sauce-one/700.css";
 import "../styles/global.css";
 import catalogue from "../data/device-compatibility.json";
-import { renderCatalogue, catalogueStats, positiveCapabilities } from "../lib/device-catalogue.mjs";
+import { renderCatalogue, catalogueStats } from "../lib/device-catalogue.mjs";
+
+import { insights, renderSankey, renderCircos, strong, conditional } from "../lib/device-insights.mjs";
 
 // Static generation: the JSON is read at build time, not fetched from a database on each visit.
 export const prerender = true;
 const stats = catalogueStats(catalogue);
-// Count each catalogue record at most once per method, across all version scopes.
-// A documented capability takes precedence over a candidate for the same record/method.
-const documentedStatuses = new Set(["native", "documented", "limited", "managed", "optional", "component"]);
-const candidateStatuses = new Set(["implementable", "access_only", "candidate"]);
-const methodCounts = new Map(Object.entries(catalogue.methods).map(([key, label]) => [key, { key, label, documented: 0, candidate: 0 }]));
-for (const record of catalogue.records) {
-  const perRecord = new Map<string, boolean>();
-  for (const scope of record.scopes) {
-    for (const capability of positiveCapabilities(scope)) {
-      if (!methodCounts.has(capability.method)) continue;
-      if (documentedStatuses.has(capability.status)) perRecord.set(capability.method, true);
-      else if (candidateStatuses.has(capability.status) && !perRecord.has(capability.method)) perRecord.set(capability.method, false);
-    }
-  }
-  for (const [key, documented] of perRecord) {
-    const count = methodCounts.get(key)!;
-    if (documented) count.documented++;
-    else count.candidate++;
-  }
-}
-const integrationMethods = [...methodCounts.values()]
-  .map(method => ({ ...method, total: method.documented + method.candidate }))
-  .filter(method => method.total > 0)
-  .sort((a, b) => b.total - a.total || a.label.localeCompare(b.label));
-const chartMax = Math.max(1, ...integrationMethods.map(method => method.total));
+const research = insights(catalogue);
+const integrationMethods = research.methods;
+const chartMax = Math.max(1, ...integrationMethods.map(m => m.documented + m.conditional));
+const enrollment = research.coverage[0];
+
+const documentedOther = research.evidenceSplit[1].n;
+const waffleCells = research.evidenceSplit.flatMap(item => Array.from({length:item.n}, () => item.color));
+const categories = research.categories;
+const filterConfig = JSON.stringify({groups:Object.fromEntries(research.groups),strong:[...strong],conditional:[...conditional]});
+const pct = (n: number) => Math.round(100 * n / Math.max(1, stats.records));
 const vendors = [...new Map(catalogue.records.map(r => [r.vendorId, r.vendor])).entries()].sort((a,b) => a[1].localeCompare(b[1]));
 const types = [...new Set(catalogue.records.map(r => r.deviceType))].sort((a,b) => a.localeCompare(b));
 const canonical = "https://trustpoint-labs.com/device-compatibility/";
@@ -67,71 +54,103 @@ const schema = {"@context":"https://schema.org","@type":"CollectionPage",name:ti
   </head>
   <body>
     <SiteHeader />
-    <main class="compat-page">
+    <main class="compat-page" data-filter-config={filterConfig}>
       <nav class="compat-breadcrumb shell" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/use-cases/">Use cases</a><span aria-hidden="true">/</span><span aria-current="page">Device compatibility</span></nav>
       <section class="compat-hero shell">
-        <div class="section-label"><span class="square"></span> INDUSTRIAL DEVICE COMPATIBILITY</div>
-        <h1>Certificate management interfaces for industrial devices</h1>
-        <p class="compat-lede">Identify how certificates can be enrolled, installed and managed on your industrial controllers, network equipment, edge devices and software. Use the directory to assess integration with Trustpoint and identify where device-specific engineering may be required.</p>
+        <div class="section-label"><span class="square"></span> INDUSTRIAL CERTIFICATE MANAGEMENT ATLAS</div>
+        <h1>One security requirement. Many different interfaces.</h1>
+        <p class="compat-lede">Digital certificates secure communication across industrial equipment and software. But provisioning, renewal and trust management differ from product to product. We investigated the available interfaces to understand where standard protocols can help and where device-specific engineering may be needed.</p>
         <div class="actions compat-actions"><a class="button button-primary" href="#directory">Search the device directory <span aria-hidden="true">↓</span></a><a class="button button-secondary" href="/#contact">Discuss your integration <span aria-hidden="true">→</span></a></div>
-        <div class="compat-stats" aria-label="Catalogue coverage">
-          <div><strong>{stats.records}</strong><span>Device, application and SDK records</span></div>
+        <div class="compat-stats" aria-label="Research scope">
+          <div><strong>{stats.records}</strong><span>Researched device and software entries</span></div>
           <div><strong>{stats.vendors}</strong><span>Vendors and platforms</span></div>
-          <div><strong>{stats.scopes}</strong><span>Firmware and software scopes</span></div>
+          <div><strong>{Object.keys(catalogue.methods).length}</strong><span>Integration methods investigated</span></div>
         </div>
-        <p class="compat-caption">A record can cover several models. The catalogue describes certificate management interfaces and integration options for the listed versions.</p>
-        <figure class="compat-method-chart" aria-labelledby="compat-chart-title" aria-describedby="compat-chart-caption">
-          <h3 id="compat-chart-title">Integration methods in the catalogue</h3>
-          <p class="compat-chart-subtitle">Number of device and application records per method</p>
-          {integrationMethods.length > 0 ? (
-            <>
-              <div class="compat-chart-legend">
-                <span><i class="compat-chart-swatch compat-chart-documented" aria-hidden="true"></i> Documented (including optional and limited)</span>
-                <span><i class="compat-chart-swatch compat-chart-candidate" aria-hidden="true"></i> Integration candidates and access only</span>
-              </div>
-              <ul class="compat-chart-list" role="list">
-                {integrationMethods.map(method => (
-                  <li class="compat-chart-row" data-chart-method={method.key}>
-                    <span class="compat-chart-label">{method.label}</span>
-                    <span class="compat-chart-track" aria-hidden="true">
-                      <span class="compat-chart-documented" style={`width:${100 * method.documented / chartMax}%`}></span>
-                      <span class="compat-chart-candidate" style={`width:${100 * method.candidate / chartMax}%`}></span>
-                    </span>
-                    <span class="compat-chart-value">{method.total}</span>
-                    <span class="compat-chart-sr"> records: {method.documented} documented, {method.candidate} integration candidates or access only.</span>
-                  </li>
-                ))}
-              </ul>
-            </>
-          ) : <p class="compat-chart-subtitle">No integration methods are recorded.</p>}
-          <figcaption class="compat-caption" id="compat-chart-caption">Each catalogue record counts once per method, regardless of the number of firmware versions. A record may appear in several bars. Documented capabilities include native, limited, optional, manager-mediated and software-component interfaces.</figcaption>
+        <p class="compat-caption">Research snapshot: {catalogue.lastResearchDate}. The study includes {stats.scopes} firmware and software scopes. A product entry can cover several models or versions. This exploratory study covers selected product models, families, software and SDKs. Counts are not installed devices or market share. {stats.tested} entries have a recorded Trustpoint interoperability test.</p>
+      </section>
+      <section class="compat-section shell" id="coverage">
+        <div class="section-label"><span class="square"></span> THE LIMITS OF STANDARD PROTOCOLS</div>
+        <h2>Standard enrollment protocols solve only part of the problem.</h2>
+        <p class="compat-intro">Of the {stats.records} researched product entries, {enrollment.total} have a native or documented standard enrollment protocol. Another {documentedOther} have a documented interface outside those protocols. These interfaces may require device-specific engineering; they do not establish automated renewal or independent certificate deployment.</p>
+        <figure class="insight-figure evidence-layout">
+          <div class="evidence-waffle" role="img" aria-label={research.evidenceSplit.map(x=>`${x.label}: ${x.n}`).join('; ')} >{waffleCells.map(color => <span style={`background:${color}`} aria-hidden="true"></span>)}</div>
+          <div class="evidence-legend">{research.evidenceSplit.map(item=><div><i style={`background:${item.color}`} aria-hidden="true"></i><span>{item.label}</span><strong>{item.n} ({(100*item.n/Math.max(1,stats.records)).toFixed(1)}%)</strong></div>)}</div>
+          <figcaption class="compat-caption">Each square represents one researched product entry. Mutually exclusive groups: standard enrollment takes precedence, followed by other documented interfaces, then conditional evidence. No interface established means no positive evidence in this study, not proof of incompatibility. Product entries are not installed devices or market share.</figcaption>
+        </figure>
+
+      </section>
+      <section class="compat-section compat-band" id="findings"><div class="shell">
+        <div class="section-label"><span class="square"></span> A HETEROGENEOUS ECOSYSTEM</div>
+        <h2>Different equipment. Different integration approaches.</h2>
+        <p class="compat-intro">A production environment combines controllers, network equipment, field devices and software from different manufacturers and generations. Each category exposes a different mix of certificate management interfaces. The diagram connects functional device categories to recorded certificate-related interface groups; a wider ribbon means more researched products with that interface.</p>
+        <figure class="insight-figure">
+          <div class="insight-scroll" tabindex="0" aria-label="Scrollable Sankey diagram" set:html={renderSankey(research)}></div>
+          <figcaption class="compat-caption">Native and documented statuses only. Each product entry counts once per integration group and may contribute to several groups. Categories are explicit provisional assignments in the dataset. Select a ribbon to inspect matching records.</figcaption>
+          <details class="insight-data"><summary>View underlying counts</summary><div class="insight-scroll"><table><thead><tr><th>Device category</th>{research.groups.map(g => <th>{g[0]}</th>)}</tr></thead><tbody>{categories.map(c => <tr><th>{c}</th>{research.groups.map(g => <td>{research.links.find(l => l.category === c && l.group === g[0])?.n ?? 0}</td>)}</tr>)}</tbody></table></div></details>
+        </figure>
+      </div></section>
+      <section class="compat-section shell" id="method-distribution">
+        <div class="section-label"><span class="square"></span> BEYOND STANDARD ENROLLMENT</div>
+        <h2>Certificate management is often hidden behind existing device interfaces.</h2>
+        <p class="compat-intro">Web interfaces, engineering tools and APIs often expose certificate-related operations. Web UI workflows are documented for {research.methods.find(m=>m.key === "web_ui")?.documented ?? 0} product entries. These operations can be starting points for integration, but may cover only trust management, configuration or manual installation rather than automatic renewal.</p>
+        <figure class="insight-figure">
+          <div class="compat-chart-legend"><span><i class="compat-chart-swatch compat-chart-documented"></i> Native / documented</span><span><i class="compat-chart-swatch compat-chart-candidate"></i> Conditional / candidate only</span></div>
+          <ul class="compat-chart-list" role="list">{integrationMethods.map(m => <li class="compat-chart-row"><a class="compat-chart-label" href="#directory" data-insight-method={m.key} data-insight-level={m.documented ? "documented" : "candidate"}>{m.label}</a><span class="compat-chart-track" aria-hidden="true"><span class="compat-chart-documented" style={`width:${100*m.documented/chartMax}%`}></span><span class="compat-chart-candidate" style={`width:${100*m.conditional/chartMax}%`}></span></span><span class="compat-chart-value">{m.documented} + {m.conditional}</span></li>)}</ul>
+          <details class="insight-data"><summary>Compare product entries and vendors</summary><div class="insight-scroll"><table><thead><tr><th>Method</th><th>Product entries (%)</th><th>Vendors (%)</th></tr></thead><tbody>{integrationMethods.map(m=><tr><th>{m.label}</th><td>{m.documented} ({pct(m.documented)}%)</td><td>{m.vendors} ({Math.round(100*m.vendors/Math.max(1,stats.vendors))}%)</td></tr>)}</tbody></table></div><p class="compat-caption">Vendor view counts each vendor once per method; it does not eliminate selection bias.</p></details>
+          <figcaption class="compat-caption">Select a method name to inspect native/documented matches (or conditional matches when no documented record exists). Counts are per product entry. Native/documented takes precedence over conditional evidence for the same method. Conditional includes limited, managed, optional, component, implementable, access-only and candidate statuses. Agent deployment is a potential path, not confirmed interoperability.</figcaption>
         </figure>
       </section>
+      <section class="compat-section compat-band" id="ecosystem"><div class="shell">
+        <div class="section-label"><span class="square"></span> COMPLEMENTARY INTERFACES</div>
+        <h2>Different interfaces can complement each other.</h2>
+        <p class="compat-intro">A native enrollment protocol and a device management interface may coexist. The circular diagram reveals these overlaps: each ribbon connects two integration groups documented for the same recorded version scope.</p>
+        <figure class="insight-figure"><div class="insight-circle" set:html={renderCircos(research)}></div><figcaption class="compat-caption">Ribbon width represents the number of scopes with both groups. A scope can appear in several pairs. This does not establish independent operations or identical certificate purposes. Select a ribbon to inspect both groups.</figcaption><details class="insight-data"><summary>View overlap counts</summary><div class="insight-scroll"><table><thead><tr><th>Integration group</th><th>Also documented</th><th>Scopes</th></tr></thead><tbody>{research.overlaps.map(l=><tr><td>{l.group}</td><td>{l.other}</td><td>{l.n}</td></tr>)}</tbody></table></div></details></figure>
+      </div></section>
+
+
+      <section class="compat-section compat-band" id="integration-architecture"><div class="shell">
+        <div class="section-label"><span class="square"></span> FROM DEVICE CAPABILITIES TO CERTIFICATE MANAGEMENT</div>
+        <h2>Different interfaces. One certificate management layer.</h2>
+        <p class="compat-intro">Rather than requiring every endpoint to implement the same enrollment protocol, a common certificate management layer can use appropriate integrations for each device and certificate purpose.</p>
+        <figure class="insight-figure architecture-figure">
+          <svg viewBox="0 0 960 360" role="img" aria-labelledby="architecture-title architecture-desc">
+            <title id="architecture-title">Conceptual certificate management architecture</title><desc id="architecture-desc">Trustpoint connected through four possible integration approaches to heterogeneous industrial infrastructure. This is a target architecture, not a released feature matrix.</desc>
+            <rect x="300" y="12" width="360" height="68" rx="4" fill="#004aad"/><text x="480" y="39" text-anchor="middle" fill="white" font-size="23" font-weight="600">Trustpoint</text><text x="480" y="60" text-anchor="middle" fill="white" font-size="15">Certificate management layer</text>
+            <path d="M480 80 V108 H125 V136 M480 108 H830 V136 M360 108 V136 M595 108 V136" stroke="#527ba7" stroke-width="2" fill="none"/>
+            {[['Standard enrollment','protocols'],['OPC UA','certificate management'],['Device-specific','connectors'],['Agent-based','integration']].map((labels,i)=><g transform={`translate(${20+i*235},136)`}><rect width="210" height="70" rx="3" fill="#edf4fc" stroke="#527ba7"/><text x="105" y="29" text-anchor="middle" font-size="17" fill="#111">{labels[0]}</text><text x="105" y="49" text-anchor="middle" font-size="15" fill="#111">{labels[1]}</text><path d="M105 70 V112" stroke="#527ba7" stroke-width="2"/></g>)}
+            <rect x="20" y="248" width="915" height="88" rx="3" fill="#f7f9fc" stroke="#aeb8c7"/><text x="480" y="280" text-anchor="middle" font-size="20" font-weight="600" fill="#111">Heterogeneous industrial infrastructure</text><text x="480" y="309" text-anchor="middle" font-size="15" fill="#5d6168">Controllers · network equipment · field devices · edge systems · software</text>
+          </svg>
+          <figcaption class="compat-caption">Conceptual target architecture, not a released feature matrix. The appropriate integration depends on the Trustpoint release, device version, certificate purpose and validation of the required operations. External services or additional engineering may be needed.</figcaption>
+        </figure>
+        <p class="compat-intro">Trustpoint Labs helps identify suitable integration paths, evaluate device-specific requirements and implement certificate management workflows for industrial environments.</p>
+        <div class="actions compat-actions"><a class="button button-primary" href="#directory">Explore your devices ↓</a><a class="button button-secondary" href="/engineering-integration/">Engineering services →</a></div>
+      </div></section>
 
       <section class="compat-section shell" id="directory">
         <div class="section-label"><span class="square"></span> DEVICE DIRECTORY</div>
-        <h2>Search by device or certificate management interface</h2>
+        <h2>How do your devices manage certificates?</h2>
         <p class="compat-intro">Search for a model or select a manufacturer, device type or integration method. Expand the relevant firmware or software entry to check certificate purposes, prerequisites, limitations and sources.</p>
         <div class="compat-filters" id="compat-controls" hidden>
           <div class="compat-search-field"><label for="compat-search">Search devices and applications</label><input id="compat-search" type="search" placeholder="e.g. SIPROTEC, S7-1500, GDS Push" autocomplete="off" /></div>
           <div class="compat-filter-grid">
             <div><label for="compat-vendor">Manufacturer or platform</label><select id="compat-vendor"><option value="">All manufacturers</option>{vendors.map(([id,name]) => <option value={id}>{name}</option>)}</select></div>
+            <div><label for="compat-category">Device category</label><select id="compat-category"><option value="">All categories</option>{categories.map(c=><option value={c}>{c}</option>)}</select></div>
             <div><label for="compat-type">Device type</label><select id="compat-type"><option value="">All types</option>{types.map(type => <option value={type}>{type}</option>)}</select></div>
             <div><label for="compat-method">Integration method</label><select id="compat-method"><option value="">All methods</option>{Object.entries(catalogue.methodGroups).map(([group,keys]) => <optgroup label={group}>{keys.map(key => <option value={key}>{catalogue.methods[key]}</option>)}</optgroup>)}</select></div>
-            <div><label for="compat-level">Capability status</label><select id="compat-level"><option value="">All statuses</option><option value="documented">Documented (including limited and optional)</option><option value="candidate">Integration candidates and access only</option><option value="native">Native enrollment only</option></select></div>
+            <div><label for="compat-level">Capability status</label><select id="compat-level"><option value="">All statuses</option><option value="documented">Native / documented</option><option value="candidate">Conditional / candidate</option><option value="native">Native protocol only</option></select></div>
           </div>
-          <div class="compat-filter-footer"><p id="compat-count" role="status" aria-live="polite"></p><button id="compat-reset" type="button">Clear filters</button></div>
+          <p id="compat-group-notice" class="compat-caption" hidden></p><div class="compat-filter-footer"><p id="compat-count" role="status" aria-live="polite"></p><button id="compat-reset" type="button">Clear filters</button></div>
         </div>
         <noscript><p class="compat-caption">The full directory is available below. Use your browser’s Find function if JavaScript is disabled.</p></noscript>
         <div id="compat-results" set:html={renderCatalogue(catalogue)}></div>
         <div id="compat-empty" class="compat-empty" hidden><h3>No matching records</h3><p>Try another model name or remove a filter. An unlisted device may still be suitable for integration.</p><button type="button" id="compat-empty-reset">Clear filters</button></div>
         <div class="compat-more"><button type="button" id="compat-more" hidden>Show more records <span aria-hidden="true">↓</span></button></div>
-        <p class="compat-caption">Before implementation, check the exact model, installed firmware, required licenses and certificate purpose. An unlisted capability has not been established by this catalogue.</p>
+        <p class="compat-caption">Before implementation, check the exact model, installed firmware, required licenses and certificate purpose. An unlisted capability has not been established in this research.</p>
       </section>
 
       <section class="compat-section compat-band" id="integration-methods"><div class="shell">
         <div class="section-label"><span class="square"></span> INTEGRATION METHODS</div><h2>Certificate management approaches</h2>
-        <p class="compat-intro">The available device interfaces determine how certificates can be managed. Native enrollment protocols can reduce integration effort. Other workflows may require a device-specific connector or custom engineering.</p>
+        <p class="compat-intro">The available device interfaces constrain how certificates can be managed. Native enrollment protocols can reduce integration effort. Other workflows may require a device-specific connector or custom engineering.</p>
         <div class="compat-method-grid">
           <article><span>STANDARD PROTOCOLS</span><h3>EST, CMP, SCEP and ACME</h3><p>Check whether the device enrolls directly, requires an optional client or relies on a vendor management system. Enrollment requires a compatible issuing service, authentication and initial trust configuration.</p></article>
           <article><span>OPC UA</span><h3>GDS Push and Pull</h3><p>GDS Push allows a CertificateManager client to update certificates and trust lists on compatible endpoints. GDS Pull uses a different model. An SDK that implements these interfaces does not establish support in a product built with it.</p><a href="/opc-ua-gds/">OPC UA GDS Push integration →</a></article>
@@ -158,10 +177,12 @@ const schema = {"@context":"https://schema.org","@type":"CollectionPage",name:ti
       (() => {
         const byId = id => document.getElementById(id);
         const controls = byId('compat-controls');
-        const search = byId('compat-search'), vendor = byId('compat-vendor'), type = byId('compat-type'), method = byId('compat-method'), level = byId('compat-level');
+        const category = byId('compat-category'), search = byId('compat-search'), vendor = byId('compat-vendor'), type = byId('compat-type'), method = byId('compat-method'), level = byId('compat-level');
         const records = Array.from(document.querySelectorAll('[data-record]')).map(el => ({el, scopes:Array.from(el.querySelectorAll('[data-scope]')).map(scope => ({el:scope, text:scope.dataset.search.toLocaleLowerCase(), caps:scope.dataset.methods.split(' ').filter(Boolean).map(pair=>pair.split(':'))}))}));
-        const documented = new Set(['native','documented','limited','managed','optional','component']);
-        const candidate = new Set(['implementable','access_only','candidate']);
+        const config = JSON.parse(document.querySelector(".compat-page").dataset.filterConfig);
+        const documented = new Set(config.strong), candidate = new Set(config.conditional);
+        let selectedGroups = [];
+        const groupNotice = byId("compat-group-notice");
         const pageSize = 20;
         let limit = pageSize;
         function statusMatches(status) {
@@ -169,14 +190,18 @@ const schema = {"@context":"https://schema.org","@type":"CollectionPage",name:ti
         }
         function render(resetLimit = false) {
           if (resetLimit) limit = pageSize;
+          groupNotice.hidden = !selectedGroups.length; groupNotice.textContent = selectedGroups.length ? `Chart selection: ${selectedGroups.join(" + ")} (same scope)` : "";
           const terms = search.value.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
           let matches = 0, scopes = 0, shown = 0;
           for (const record of records) {
-            const group = (!vendor.value || vendor.value === record.el.dataset.vendor) && (!type.value || type.value === record.el.dataset.type);
+            const group = (!category.value || category.value === record.el.dataset.category) && (!vendor.value || vendor.value === record.el.dataset.vendor) && (!type.value || type.value === record.el.dataset.type);
             let matchingScopes = 0;
             for (const scope of record.scopes) {
               const methodsMatch = (!method.value && !level.value) || scope.caps.some(([m,s])=>(!method.value || m===method.value) && statusMatches(s));
-              const matched = group && terms.every(term=>scope.text.includes(term)) && methodsMatch;
+              const groupMatch = selectedGroups.every(g=>scope.caps.some(([m,s])=>config.groups[g].includes(m)&&documented.has(s)));
+              // For a single-method conditional filter, match the chart's record-level precedence.
+              const superseded = method.value && level.value === 'candidate' && record.scopes.some(other=>other.caps.some(([m,s])=>m===method.value && documented.has(s)));
+              const matched = !superseded && group && groupMatch && terms.every(term=>scope.text.includes(term)) && methodsMatch;
               scope.el.hidden = !matched;
               if (matched) matchingScopes++;
               scope.el.querySelectorAll('[data-chip]').forEach(chip=>chip.classList.toggle('compat-chip-match', Boolean(method.value) && chip.dataset.chip===method.value && statusMatches(chip.dataset.status)));
@@ -190,9 +215,10 @@ const schema = {"@context":"https://schema.org","@type":"CollectionPage",name:ti
           byId('compat-empty').hidden = matches !== 0;
           byId('compat-more').hidden = shown >= matches;
         }
-        function reset() { search.value = ''; vendor.value = ''; type.value = ''; method.value = ''; level.value = ''; render(true); search.focus(); }
+        function reset(focus = true) { selectedGroups = []; search.value = ''; category.value = ''; vendor.value = ''; type.value = ''; method.value = ''; level.value = ''; render(true); if(focus) search.focus(); }
         search.addEventListener('input',()=>render(true));
-        [vendor,type,method,level].forEach(el=>el.addEventListener('change',()=>render(true)));
+        [category,vendor,type,method,level].forEach(el=>el.addEventListener('change',()=>{selectedGroups=[];render(true);}));
+        document.querySelectorAll('[data-insight-groups],[data-insight-method]').forEach(el=>el.addEventListener('click',()=>{reset(false); category.value=el.getAttribute('data-insight-category')||''; selectedGroups=(el.getAttribute('data-insight-groups')||'').split('|').filter(Boolean); method.value=el.getAttribute('data-insight-method')||''; level.value=el.getAttribute('data-insight-level')||'documented'; render(true); search.focus({preventScroll:true});}));
         byId('compat-reset').addEventListener('click',reset);
         byId('compat-empty-reset').addEventListener('click',reset);
         byId('compat-more').addEventListener('click',()=>{limit+=pageSize;render();});
@@ -249,7 +275,7 @@ const schema = {"@context":"https://schema.org","@type":"CollectionPage",name:ti
   .compat-page .compat-filters { border: 1px solid var(--compat-line); background: #f7f9fc; padding: 22px; margin: 30px 0 24px; }
   .compat-page .compat-filters label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 7px; color: var(--compat-ink); }
   .compat-page .compat-filters input, .compat-page .compat-filters select { display: block; width: 100%; min-width: 0; max-width: 100%; font: inherit; font-size: 14px; border: 1px solid #aeb8c7; border-radius: 0; padding: 11px 12px; min-height: 44px; background: #fff; color: var(--compat-ink); }
-  .compat-page .compat-filter-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 14px; margin-top: 16px; }
+  .compat-page .compat-filter-grid { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 14px; margin-top: 16px; }
   .compat-page .compat-filter-grid > div { min-width: 0; }
   .compat-page .compat-filter-footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-top: 18px; }
   .compat-page .compat-filter-footer p { margin: 0; font-size: 13px; color: var(--compat-muted); font-variant-numeric: tabular-nums; }
@@ -304,4 +330,38 @@ const schema = {"@context":"https://schema.org","@type":"CollectionPage",name:ti
   @media (max-width: 1000px) { .compat-page .compat-filter-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
   @media (max-width: 750px) { .compat-page .compat-record { grid-template-columns: minmax(0,1fr); gap: 13px; } .compat-page .compat-evidence-grid, .compat-page .compat-contact { grid-template-columns: minmax(0,1fr); } .compat-page .compat-section { padding-block: 48px; } .compat-page .compat-hero { padding-block: 35px 48px; } .compat-page .compat-contact-actions { align-items: flex-start; } }
   @media (max-width: 480px) { .compat-page .compat-method-grid, .compat-page .compat-filter-grid { grid-template-columns: minmax(0,1fr); } .compat-page .compat-filters { padding: 14px; } .compat-page .compat-stats { grid-template-columns: minmax(0,1fr); } .compat-page .compat-stats > div { grid-template-columns: 72px 1fr; align-items: center; padding: 12px; } .compat-page .compat-lede, .compat-page .compat-intro { font-size: 16px; } .compat-page .compat-scope summary { padding: 12px; } }
+  .compat-page .insight-figure { margin: 30px 0 0; padding: clamp(14px, 3vw, 32px); background: white; border: 1px solid var(--compat-line); }
+  .compat-page .insight-scroll { overflow-x:auto; }
+  .compat-page .insight-scroll svg { display:block; width:100%; min-width:780px; height:auto; }
+  .compat-page .insight-ribbon:hover { fill-opacity:.85; }
+  .compat-page .insight-data { margin-top:20px; font-size:14px; }
+  .compat-page .insight-data summary { cursor:pointer; color:var(--compat-blue); }
+  .compat-page .insight-data table { border-collapse:collapse; width:100%; font-size:13px; margin-top:12px; }
+  .compat-page .insight-data th,.compat-page .insight-data td { border-bottom:1px solid var(--compat-line); padding:9px; text-align:left; }
+  .compat-page .insight-figure .compat-chart-row { grid-template-columns:minmax(0,175px) minmax(0,1fr) 85px; }
+  .compat-page .insight-coverage { display:grid; gap:18px; }
+  .compat-page .insight-step { display:grid; grid-template-columns: minmax(0,190px) minmax(0,1fr) 100px; gap:12px; align-items:center; font-size:14px; }
+  .compat-page .insight-step-track { display:flex; background:#edf0f4; height:26px; }
+  .compat-page .insight-step-base { background:#9dbbe2; } .compat-page .insight-step-new { background:var(--compat-blue); }
+  .compat-page .insight-step strong { text-align:right; font-variant-numeric:tabular-nums; } .compat-page .insight-step small { font-weight:400; color:var(--compat-muted); }
+  .compat-page .insight-circle svg { width:100%; height:auto; display:block; }
+  .compat-page .insight-circle { max-width:820px; margin-inline:auto; }
+  @media(max-width:750px) { .compat-page .insight-step { grid-template-columns:1fr 90px; gap:6px; } .compat-page .insight-step-track { grid-column:1/-1; grid-row:2; } .compat-page .insight-figure .compat-chart-row { grid-template-columns:minmax(0,105px) minmax(0,1fr) 62px; gap:7px; } }
+  .compat-page .insight-upset { border-collapse:collapse; width:100%; font-size:13px; }
+  .compat-page .insight-upset th { text-align:left; min-width:125px; padding:8px; border-bottom:1px solid var(--compat-line); }
+  .compat-page .insight-upset td { text-align:center; min-width:48px; color:#004aad; }
+  .compat-page .upset-track { height:110px; display:flex; align-items:flex-end; justify-content:center; }
+  .compat-page .upset-track i { display:block; width:24px; background:#004aad; }
+  .compat-page svg a:focus-visible .insight-ribbon, .compat-page svg a:hover .insight-ribbon { fill-opacity:.85; stroke:#004aad; }
+  .compat-page .compat-chart-label { color:#004aad; text-decoration:underline; }
+  .compat-page .evidence-layout { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); align-items:center; gap:28px; }
+  .compat-page .evidence-legend > div { display:grid; grid-template-columns:14px minmax(0,1fr) auto; gap:12px; align-items:center; padding:14px 0; border-bottom:1px solid var(--compat-line); font-size:14px; }
+  .compat-page .evidence-legend i { width:14px; height:14px; }
+  .compat-page .evidence-layout figcaption { grid-column:1/-1; }
+  @media(max-width:650px){ .compat-page .evidence-layout { grid-template-columns:1fr; } }
+  .compat-page .evidence-waffle { display:grid; grid-template-columns:repeat(35,minmax(0,1fr)); gap:3px; width:100%; }
+  .compat-page .evidence-waffle span { aspect-ratio:1; border-radius:1px; }
+  .compat-page .insight-disclosure > summary { cursor:pointer; font-size:clamp(20px,3vw,30px); font-weight:600; color:var(--compat-blue); }
+  .compat-page .architecture-figure svg { display:block; width:100%; height:auto; }
+  @media(max-width:480px) { .compat-page .evidence-waffle { gap:2px; grid-template-columns:repeat(25,minmax(0,1fr)); } .compat-page .architecture-figure { overflow-x:auto; } .compat-page .architecture-figure svg { min-width:620px; } }
 </style>
