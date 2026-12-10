@@ -1,0 +1,307 @@
+---
+import SiteHeader from "../components/SiteHeader.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import trustpointFavicon from "../img/trustpoint_favicon.png?url";
+import "@fontsource/open-sauce-one/400.css";
+import "@fontsource/open-sauce-one/500.css";
+import "@fontsource/open-sauce-one/600.css";
+import "@fontsource/open-sauce-one/700.css";
+import "../styles/global.css";
+import catalogue from "../data/device-compatibility.json";
+import { renderCatalogue, catalogueStats, positiveCapabilities } from "../lib/device-catalogue.mjs";
+
+// Static generation: the JSON is read at build time, not fetched from a database on each visit.
+export const prerender = true;
+const stats = catalogueStats(catalogue);
+// Count each catalogue record at most once per method, across all version scopes.
+// A documented capability takes precedence over a candidate for the same record/method.
+const documentedStatuses = new Set(["native", "documented", "limited", "managed", "optional", "component"]);
+const candidateStatuses = new Set(["implementable", "access_only", "candidate"]);
+const methodCounts = new Map(Object.entries(catalogue.methods).map(([key, label]) => [key, { key, label, documented: 0, candidate: 0 }]));
+for (const record of catalogue.records) {
+  const perRecord = new Map<string, boolean>();
+  for (const scope of record.scopes) {
+    for (const capability of positiveCapabilities(scope)) {
+      if (!methodCounts.has(capability.method)) continue;
+      if (documentedStatuses.has(capability.status)) perRecord.set(capability.method, true);
+      else if (candidateStatuses.has(capability.status) && !perRecord.has(capability.method)) perRecord.set(capability.method, false);
+    }
+  }
+  for (const [key, documented] of perRecord) {
+    const count = methodCounts.get(key)!;
+    if (documented) count.documented++;
+    else count.candidate++;
+  }
+}
+const integrationMethods = [...methodCounts.values()]
+  .map(method => ({ ...method, total: method.documented + method.candidate }))
+  .filter(method => method.total > 0)
+  .sort((a, b) => b.total - a.total || a.label.localeCompare(b.label));
+const chartMax = Math.max(1, ...integrationMethods.map(method => method.total));
+const vendors = [...new Map(catalogue.records.map(r => [r.vendorId, r.vendor])).entries()].sort((a,b) => a[1].localeCompare(b[1]));
+const types = [...new Set(catalogue.records.map(r => r.deviceType))].sort((a,b) => a.localeCompare(b));
+const canonical = "https://trustpoint-labs.com/device-compatibility/";
+const title = "Industrial device certificate management & compatibility | Trustpoint Labs";
+const description = "Find certificate management interfaces for industrial devices and software: EST, CMP, SCEP, OPC UA GDS Push, Web UI, SSH, SFTP and agent deployment candidates.";
+const schema = {"@context":"https://schema.org","@type":"CollectionPage",name:title,description,url:canonical,isPartOf:{"@type":"WebSite",name:"Trustpoint Labs",url:"https://trustpoint-labs.com/"}};
+---
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/png" href={trustpointFavicon} />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#004aad" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content="Trustpoint Labs" />
+    <meta property="og:image" content="https://trustpoint-labs.com/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  </head>
+  <body>
+    <SiteHeader />
+    <main class="compat-page">
+      <nav class="compat-breadcrumb shell" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/use-cases/">Use cases</a><span aria-hidden="true">/</span><span aria-current="page">Device compatibility</span></nav>
+      <section class="compat-hero shell">
+        <div class="section-label"><span class="square"></span> INDUSTRIAL DEVICE COMPATIBILITY</div>
+        <h1>Certificate management interfaces for industrial devices</h1>
+        <p class="compat-lede">Identify how certificates can be enrolled, installed and managed on your industrial controllers, network equipment, edge devices and software. Use the directory to assess integration with Trustpoint and identify where device-specific engineering may be required.</p>
+        <div class="actions compat-actions"><a class="button button-primary" href="#directory">Search the device directory <span aria-hidden="true">↓</span></a><a class="button button-secondary" href="/#contact">Discuss your integration <span aria-hidden="true">→</span></a></div>
+        <div class="compat-stats" aria-label="Catalogue coverage">
+          <div><strong>{stats.records}</strong><span>Device, application and SDK records</span></div>
+          <div><strong>{stats.vendors}</strong><span>Vendors and platforms</span></div>
+          <div><strong>{stats.scopes}</strong><span>Firmware and software scopes</span></div>
+        </div>
+        <p class="compat-caption">A record can cover several models. The catalogue describes certificate management interfaces and integration options for the listed versions.</p>
+        <figure class="compat-method-chart" aria-labelledby="compat-chart-title" aria-describedby="compat-chart-caption">
+          <h3 id="compat-chart-title">Integration methods in the catalogue</h3>
+          <p class="compat-chart-subtitle">Number of device and application records per method</p>
+          {integrationMethods.length > 0 ? (
+            <>
+              <div class="compat-chart-legend">
+                <span><i class="compat-chart-swatch compat-chart-documented" aria-hidden="true"></i> Documented (including optional and limited)</span>
+                <span><i class="compat-chart-swatch compat-chart-candidate" aria-hidden="true"></i> Integration candidates and access only</span>
+              </div>
+              <ul class="compat-chart-list" role="list">
+                {integrationMethods.map(method => (
+                  <li class="compat-chart-row" data-chart-method={method.key}>
+                    <span class="compat-chart-label">{method.label}</span>
+                    <span class="compat-chart-track" aria-hidden="true">
+                      <span class="compat-chart-documented" style={`width:${100 * method.documented / chartMax}%`}></span>
+                      <span class="compat-chart-candidate" style={`width:${100 * method.candidate / chartMax}%`}></span>
+                    </span>
+                    <span class="compat-chart-value">{method.total}</span>
+                    <span class="compat-chart-sr"> records: {method.documented} documented, {method.candidate} integration candidates or access only.</span>
+                  </li>
+                ))}
+              </ul>
+            </>
+          ) : <p class="compat-chart-subtitle">No integration methods are recorded.</p>}
+          <figcaption class="compat-caption" id="compat-chart-caption">Each catalogue record counts once per method, regardless of the number of firmware versions. A record may appear in several bars. Documented capabilities include native, limited, optional, manager-mediated and software-component interfaces.</figcaption>
+        </figure>
+      </section>
+
+      <section class="compat-section shell" id="directory">
+        <div class="section-label"><span class="square"></span> DEVICE DIRECTORY</div>
+        <h2>Search by device or certificate management interface</h2>
+        <p class="compat-intro">Search for a model or select a manufacturer, device type or integration method. Expand the relevant firmware or software entry to check certificate purposes, prerequisites, limitations and sources.</p>
+        <div class="compat-filters" id="compat-controls" hidden>
+          <div class="compat-search-field"><label for="compat-search">Search devices and applications</label><input id="compat-search" type="search" placeholder="e.g. SIPROTEC, S7-1500, GDS Push" autocomplete="off" /></div>
+          <div class="compat-filter-grid">
+            <div><label for="compat-vendor">Manufacturer or platform</label><select id="compat-vendor"><option value="">All manufacturers</option>{vendors.map(([id,name]) => <option value={id}>{name}</option>)}</select></div>
+            <div><label for="compat-type">Device type</label><select id="compat-type"><option value="">All types</option>{types.map(type => <option value={type}>{type}</option>)}</select></div>
+            <div><label for="compat-method">Integration method</label><select id="compat-method"><option value="">All methods</option>{Object.entries(catalogue.methodGroups).map(([group,keys]) => <optgroup label={group}>{keys.map(key => <option value={key}>{catalogue.methods[key]}</option>)}</optgroup>)}</select></div>
+            <div><label for="compat-level">Capability status</label><select id="compat-level"><option value="">All statuses</option><option value="documented">Documented (including limited and optional)</option><option value="candidate">Integration candidates and access only</option><option value="native">Native enrollment only</option></select></div>
+          </div>
+          <div class="compat-filter-footer"><p id="compat-count" role="status" aria-live="polite"></p><button id="compat-reset" type="button">Clear filters</button></div>
+        </div>
+        <noscript><p class="compat-caption">The full directory is available below. Use your browser’s Find function if JavaScript is disabled.</p></noscript>
+        <div id="compat-results" set:html={renderCatalogue(catalogue)}></div>
+        <div id="compat-empty" class="compat-empty" hidden><h3>No matching records</h3><p>Try another model name or remove a filter. An unlisted device may still be suitable for integration.</p><button type="button" id="compat-empty-reset">Clear filters</button></div>
+        <div class="compat-more"><button type="button" id="compat-more" hidden>Show more records <span aria-hidden="true">↓</span></button></div>
+        <p class="compat-caption">Before implementation, check the exact model, installed firmware, required licenses and certificate purpose. An unlisted capability has not been established by this catalogue.</p>
+      </section>
+
+      <section class="compat-section compat-band" id="integration-methods"><div class="shell">
+        <div class="section-label"><span class="square"></span> INTEGRATION METHODS</div><h2>Certificate management approaches</h2>
+        <p class="compat-intro">The available device interfaces determine how certificates can be managed. Native enrollment protocols can reduce integration effort. Other workflows may require a device-specific connector or custom engineering.</p>
+        <div class="compat-method-grid">
+          <article><span>STANDARD PROTOCOLS</span><h3>EST, CMP, SCEP and ACME</h3><p>Check whether the device enrolls directly, requires an optional client or relies on a vendor management system. Enrollment requires a compatible issuing service, authentication and initial trust configuration.</p></article>
+          <article><span>OPC UA</span><h3>GDS Push and Pull</h3><p>GDS Push allows a CertificateManager client to update certificates and trust lists on compatible endpoints. GDS Pull uses a different model. An SDK that implements these interfaces does not establish support in a product built with it.</p><a href="/opc-ua-gds/">OPC UA GDS Push integration →</a></article>
+          <article><span>DEVICE INTERFACES</span><h3>Web UI, APIs and vendor tools</h3><p>Device interfaces may allow CSR generation, certificate import or peer trust configuration. Browser automation and API connectors require validation of the supported operations and how changes take effect.</p></article>
+          <article><span>FILE AND PLATFORM ACCESS</span><h3>SSH, SFTP and agents</h3><p>SSH or SFTP access and the ability to deploy software can provide an integration path. Check where the application stores certificates and keys, which permissions are required and how certificate changes take effect.</p></article>
+        </div>
+      </div></section>
+      <section class="compat-section shell" id="evidence">
+        <div class="section-label"><span class="square"></span> INTERPRETING THE DATA</div><h2>How to interpret compatibility</h2>
+        <div class="compat-evidence-grid">
+          <article><h3>Vendor documentation</h3><p>The vendor describes an interface or operation for the listed product and version. Some entries cover only certificate inspection, peer trust management or manual import.</p></article>
+          <article><h3>Integration candidate</h3><p>An available interface, optional software or runtime provides a possible implementation path. Device-specific validation is required; agent deployment is not confirmed by runtime availability alone.</p></article>
+          <article><h3>Version and certificate purpose</h3><p>Each entry describes the applicable firmware or software version and certificate purpose, such as HTTPS, OPC UA or VPN authentication.</p></article>
+        </div>
+        <p class="compat-intro">An endpoint may support SCEP, ACME or GDS Pull without Trustpoint providing the corresponding service. Verify protocol compatibility, CA reachability, certificate profiles, trust configuration and device behavior for the intended deployment.</p>
+      </section>
+      <section class="compat-section compat-band" id="contact"><div class="shell compat-contact">
+        <div><div class="section-label"><span class="square"></span> ENGINEERING &amp; INTEGRATION</div><h2>Plan your device integration</h2><p class="compat-intro">Send us your device inventory, firmware versions, certificate purposes and existing PKI. Trustpoint Labs can assess the available interfaces, define a representative pilot and agree the scope and acceptance criteria for implementation.</p></div>
+        <div class="compat-contact-actions"><a class="button button-primary" href="/#contact">Discuss your project <span aria-hidden="true">→</span></a><a class="button button-secondary" href="/engineering-integration/">Engineering services <span aria-hidden="true">→</span></a></div>
+      </div></section>
+    </main>
+    <SiteFooter />
+    <script is:inline>
+      (() => {
+        const byId = id => document.getElementById(id);
+        const controls = byId('compat-controls');
+        const search = byId('compat-search'), vendor = byId('compat-vendor'), type = byId('compat-type'), method = byId('compat-method'), level = byId('compat-level');
+        const records = Array.from(document.querySelectorAll('[data-record]')).map(el => ({el, scopes:Array.from(el.querySelectorAll('[data-scope]')).map(scope => ({el:scope, text:scope.dataset.search.toLocaleLowerCase(), caps:scope.dataset.methods.split(' ').filter(Boolean).map(pair=>pair.split(':'))}))}));
+        const documented = new Set(['native','documented','limited','managed','optional','component']);
+        const candidate = new Set(['implementable','access_only','candidate']);
+        const pageSize = 20;
+        let limit = pageSize;
+        function statusMatches(status) {
+          return level.value === 'documented' ? documented.has(status) : level.value === 'candidate' ? candidate.has(status) : level.value === 'native' ? status === 'native' : true;
+        }
+        function render(resetLimit = false) {
+          if (resetLimit) limit = pageSize;
+          const terms = search.value.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
+          let matches = 0, scopes = 0, shown = 0;
+          for (const record of records) {
+            const group = (!vendor.value || vendor.value === record.el.dataset.vendor) && (!type.value || type.value === record.el.dataset.type);
+            let matchingScopes = 0;
+            for (const scope of record.scopes) {
+              const methodsMatch = (!method.value && !level.value) || scope.caps.some(([m,s])=>(!method.value || m===method.value) && statusMatches(s));
+              const matched = group && terms.every(term=>scope.text.includes(term)) && methodsMatch;
+              scope.el.hidden = !matched;
+              if (matched) matchingScopes++;
+              scope.el.querySelectorAll('[data-chip]').forEach(chip=>chip.classList.toggle('compat-chip-match', Boolean(method.value) && chip.dataset.chip===method.value && statusMatches(chip.dataset.status)));
+            }
+            if (matchingScopes) { matches++; scopes += matchingScopes; }
+            const visible = matchingScopes > 0 && matches <= limit;
+            record.el.hidden = !visible;
+            if (visible) shown++;
+          }
+          byId('compat-count').textContent = `${shown} of ${matches} matching records · ${scopes} matching version scopes`;
+          byId('compat-empty').hidden = matches !== 0;
+          byId('compat-more').hidden = shown >= matches;
+        }
+        function reset() { search.value = ''; vendor.value = ''; type.value = ''; method.value = ''; level.value = ''; render(true); search.focus(); }
+        search.addEventListener('input',()=>render(true));
+        [vendor,type,method,level].forEach(el=>el.addEventListener('change',()=>render(true)));
+        byId('compat-reset').addEventListener('click',reset);
+        byId('compat-empty-reset').addEventListener('click',reset);
+        byId('compat-more').addEventListener('click',()=>{limit+=pageSize;render();});
+        controls.hidden = false;
+        render();
+      })();
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  /* All rules are scoped to this page; generated catalogue HTML uses the same prefix. */
+  .compat-page { --compat-blue: var(--trustpoint-blue, #004aad); --compat-line: var(--line, #d9dce1); --compat-ink: var(--black, #111); --compat-muted: var(--muted, #5d6168); color: var(--compat-ink); }
+  .compat-page *, .compat-page *::before, .compat-page *::after { box-sizing: border-box; }
+  .compat-page [hidden] { display: none !important; }
+  .compat-page .compat-breadcrumb { display: flex; flex-wrap: wrap; gap: 8px; padding-block: 20px; font-size: 13px; color: var(--compat-muted); }
+  .compat-page a { overflow-wrap: anywhere; }
+  .compat-page .compat-breadcrumb a, .compat-page .compat-detail-block a, .compat-page .compat-method-grid a { color: var(--compat-blue); text-decoration: underline; text-underline-offset: 3px; }
+  .compat-page .compat-hero { padding-block: 56px 66px; }
+  .compat-page h1, .compat-page h2 { margin: 0; letter-spacing: -.035em; font-weight: 600; }
+  .compat-page h1 { font-size: clamp(36px, 5.5vw, 78px); line-height: 1.04; max-width: 1050px; overflow-wrap: break-word; }
+  .compat-page h2 { font-size: clamp(30px, 4vw, 52px); line-height: 1.12; max-width: 900px; overflow-wrap: break-word; }
+  .compat-page h3 { margin: 0; font-size: 20px; line-height: 1.3; letter-spacing: -.02em; }
+  .compat-page .compat-lede, .compat-page .compat-intro { color: var(--compat-muted); font-size: 18px; line-height: 1.65; max-width: 820px; margin: 22px 0 0; }
+  .compat-page .compat-lede { font-size: 20px; }
+  .compat-page .compat-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+  .compat-page .button { max-width: 100%; white-space: normal; }
+  .compat-page .compat-caption { font-size: 13px; line-height: 1.6; color: var(--compat-muted); margin: 16px 0 0; max-width: 950px; }
+  .compat-page .compat-stats { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); margin-top: 44px; border-top: 1px solid var(--compat-line); border-left: 1px solid var(--compat-line); max-width: 850px; }
+  .compat-page .compat-stats > div { min-width: 0; border-right: 1px solid var(--compat-line); border-bottom: 1px solid var(--compat-line); padding: 18px 22px; display: grid; gap: 6px; }
+  .compat-page .compat-stats strong { color: var(--compat-blue); font-size: clamp(28px,4vw,44px); font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .compat-page .compat-stats span { color: var(--compat-muted); font-size: 14px; line-height: 1.4; }
+  .compat-page .compat-method-chart { margin: 32px 0 0; max-width: 850px; border: 1px solid var(--compat-line); padding: 22px; background: #fff; }
+  .compat-page .compat-chart-subtitle { margin: 6px 0 0; font-size: 13px; line-height: 1.5; color: var(--compat-muted); }
+  .compat-page .compat-chart-legend { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 18px 0; font-size: 12px; line-height: 1.4; color: var(--compat-muted); }
+  .compat-page .compat-chart-legend > span { display: flex; align-items: center; gap: 7px; }
+  .compat-page .compat-chart-swatch { display: inline-block; flex: 0 0 13px; height: 13px; }
+  .compat-page .compat-chart-documented { background: var(--compat-blue); }
+  .compat-page .compat-chart-candidate { background: #9dbbe2; }
+  .compat-page .compat-chart-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+  .compat-page .compat-chart-row { display: grid; grid-template-columns: minmax(0, 172px) minmax(0, 1fr) 40px; align-items: center; gap: 12px; min-height: 22px; }
+  .compat-page .compat-chart-label { font-size: 13px; font-weight: 500; line-height: 1.3; overflow-wrap: anywhere; }
+  .compat-page .compat-chart-track { display: flex; height: 14px; min-width: 0; background: #edf0f4; overflow: hidden; }
+  .compat-page .compat-chart-track > span { display: block; flex-shrink: 0; height: 100%; }
+  .compat-page .compat-chart-value { font-size: 13px; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+  .compat-page .compat-chart-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+  @media (max-width: 480px) {
+    .compat-page .compat-method-chart { padding: 14px; }
+    .compat-page .compat-chart-row { grid-template-columns: minmax(0, 112px) minmax(0, 1fr) 30px; gap: 7px; }
+    .compat-page .compat-chart-label, .compat-page .compat-chart-value { font-size: 12px; }
+  }
+  .compat-page .compat-section { padding-block: 70px; border-top: 1px solid var(--compat-line); scroll-margin-top: 32px; }
+  .compat-page .compat-band { background: #f7f9fc; }
+  .compat-page .compat-filters { border: 1px solid var(--compat-line); background: #f7f9fc; padding: 22px; margin: 30px 0 24px; }
+  .compat-page .compat-filters label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 7px; color: var(--compat-ink); }
+  .compat-page .compat-filters input, .compat-page .compat-filters select { display: block; width: 100%; min-width: 0; max-width: 100%; font: inherit; font-size: 14px; border: 1px solid #aeb8c7; border-radius: 0; padding: 11px 12px; min-height: 44px; background: #fff; color: var(--compat-ink); }
+  .compat-page .compat-filter-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 14px; margin-top: 16px; }
+  .compat-page .compat-filter-grid > div { min-width: 0; }
+  .compat-page .compat-filter-footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-top: 18px; }
+  .compat-page .compat-filter-footer p { margin: 0; font-size: 13px; color: var(--compat-muted); font-variant-numeric: tabular-nums; }
+  .compat-page button { font: inherit; font-size: 14px; cursor: pointer; border: 1px solid var(--compat-blue); border-radius: 0; color: var(--compat-blue); background: white; padding: 9px 14px; min-height: 40px; }
+  .compat-page button:hover { background: #edf4fc; }
+  .compat-page :is(a, button, input, select, summary):focus-visible { outline: 2px solid var(--compat-blue); outline-offset: 3px; }
+  .compat-page #compat-results { border-top: 1px solid var(--compat-line); }
+  .compat-page .compat-record { display: grid; grid-template-columns: minmax(0, .35fr) minmax(0, .65fr); gap: 24px; padding: 22px 0; border-bottom: 1px solid var(--compat-line); }
+  .compat-page .compat-record-info, .compat-page .compat-scopes { min-width: 0; }
+  .compat-page .compat-vendor { display: block; color: var(--compat-blue); font-weight: 600; font-size: 13px; margin-bottom: 7px; overflow-wrap: anywhere; }
+  .compat-page .compat-record-info h3 { overflow-wrap: anywhere; font-size: clamp(17px,2vw,22px); }
+  .compat-page .compat-record-info p { margin: 7px 0; font-size: 14px; line-height: 1.5; color: var(--compat-muted); overflow-wrap: anywhere; }
+  .compat-page .compat-type { display: inline-block; font-size: 12px; color: var(--compat-muted); margin-top: 7px; }
+  .compat-page .compat-hw { font-size: 12px !important; }
+  .compat-page .compat-scopes { display: grid; gap: 10px; align-content: start; }
+  .compat-page .compat-scope { border: 1px solid var(--compat-line); background: white; min-width: 0; }
+  .compat-page .compat-scope summary { list-style: none; cursor: pointer; padding: 14px; }
+  .compat-page .compat-scope summary::-webkit-details-marker { display:none; }
+  .compat-page .compat-scope summary:hover { background: #f8fafc; }
+  .compat-page .compat-scope-head, .compat-page .compat-scope-foot { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 5px 12px; }
+  .compat-page .compat-version { font-size: 14px; font-weight: 600; overflow-wrap: anywhere; line-height: 1.5; }
+  .compat-page .compat-evidence { color: var(--compat-muted); font-size: 11px; line-height: 1.5; }
+  .compat-page .compat-methods { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0; }
+  .compat-page .compat-chip { display: inline-flex; flex-direction: column; justify-content: center; border: 1px solid #d5dce6; color: var(--compat-ink); background: #f5f7fa; padding: 6px 9px; font-size: 13px; font-weight: 600; line-height: 1.25; max-width: 100%; overflow-wrap: anywhere; }
+  .compat-page .compat-chip small { display: block; font-size: 10px; font-weight: 400; color: var(--compat-muted); margin-top: 3px; line-height: 1.3; }
+  .compat-page .compat-chip[data-status="native"], .compat-page .compat-chip[data-status="documented"] { border-color: #b6cce6; background: #edf4fc; color: var(--compat-blue); }
+  .compat-page .compat-chip[data-status="access_only"], .compat-page .compat-chip[data-status="implementable"], .compat-page .compat-chip[data-status="candidate"] { border-style: dashed; background: #fff; }
+  .compat-page .compat-chip.compat-chip-match { outline: 2px solid var(--compat-blue); outline-offset: -2px; }
+  .compat-page .compat-no-method { color: var(--compat-muted); font-size: 13px; }
+  .compat-page .compat-scope-foot { justify-content: flex-end; border-top: 1px solid var(--compat-line); padding-top: 9px; color: var(--compat-muted); font-size: 12px; line-height: 1.5; }
+  .compat-page .compat-scope-foot > span { color: var(--compat-blue); font-weight: 500; }
+  .compat-page .compat-caret { display: inline-block; font-size: 16px; line-height: 1; margin-left: 3px; }
+  .compat-page details[open] .compat-caret { transform: rotate(45deg); }
+  .compat-page .compat-details { border-top: 1px solid var(--compat-line); padding: 16px; font-size: 14px; line-height: 1.6; color: var(--compat-muted); overflow-wrap: anywhere; }
+  .compat-page .compat-detail-block + .compat-detail-block { margin-top: 14px; }
+  .compat-page .compat-details h4 { margin: 0 0 5px; font-size: 13px; color: var(--compat-ink); }
+  .compat-page .compat-details p { margin: 5px 0; }
+  .compat-page .compat-details ul, .compat-page .compat-details ol { padding-left: 18px; margin: 5px 0; }
+  .compat-page .compat-details li + li { margin-top: 5px; }
+  .compat-page .compat-source-list a { font-weight: 600; }
+  .compat-page .compat-empty { padding: 28px 20px; border: 1px solid var(--compat-line); }
+  .compat-page .compat-empty p { color: var(--compat-muted); font-size: 15px; line-height: 1.5; }
+  .compat-page .compat-more { display: flex; justify-content: center; margin: 24px 0 0; }
+  .compat-page .compat-method-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; margin-top: 30px; }
+  .compat-page .compat-method-grid article, .compat-page .compat-evidence-grid article { border: 1px solid var(--compat-line); background: white; padding: 22px; min-width: 0; }
+  .compat-page .compat-method-grid article > span { display: block; color: var(--compat-blue); font-size: 12px; font-weight: 600; margin-bottom: 12px; }
+  .compat-page .compat-method-grid p, .compat-page .compat-evidence-grid p { margin: 12px 0 0; font-size: 15px; line-height: 1.6; color: var(--compat-muted); }
+  .compat-page .compat-method-grid a { display: inline-block; margin-top: 12px; font-size: 14px; }
+  .compat-page .compat-evidence-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; margin-top: 28px; }
+  .compat-page .compat-contact { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,270px); gap: 28px; align-items: center; }
+  .compat-page .compat-contact-actions { display: flex; flex-direction: column; gap: 12px; align-items: stretch; }
+  @media (max-width: 1000px) { .compat-page .compat-filter-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+  @media (max-width: 750px) { .compat-page .compat-record { grid-template-columns: minmax(0,1fr); gap: 13px; } .compat-page .compat-evidence-grid, .compat-page .compat-contact { grid-template-columns: minmax(0,1fr); } .compat-page .compat-section { padding-block: 48px; } .compat-page .compat-hero { padding-block: 35px 48px; } .compat-page .compat-contact-actions { align-items: flex-start; } }
+  @media (max-width: 480px) { .compat-page .compat-method-grid, .compat-page .compat-filter-grid { grid-template-columns: minmax(0,1fr); } .compat-page .compat-filters { padding: 14px; } .compat-page .compat-stats { grid-template-columns: minmax(0,1fr); } .compat-page .compat-stats > div { grid-template-columns: 72px 1fr; align-items: center; padding: 12px; } .compat-page .compat-lede, .compat-page .compat-intro { font-size: 16px; } .compat-page .compat-scope summary { padding: 12px; } }
+</style>
